@@ -178,10 +178,6 @@ body.layout #ppa-content-loading .ppa-spinner {
 	border-top-color: var(--bs-primary);
 }
 
-/** SQL modal (js/sqlmodal.js) **/
-body #ppa-sql-overlay .ppa-sql-dialog { border: 1px solid var(--bs-border-color); border-radius: var(--bs-border-radius-lg); overflow: hidden; }
-body #ppa-sql-overlay .ppa-sql-head { background: var(--bs-tertiary-bg); border-color: var(--bs-border-color); font: 600 .875rem var(--bs-body-font-family); }
-
 /* ------------------------------------------------------------------ *
  * Modern layer: soft surfaces, cards, pill navigation.
  * ------------------------------------------------------------------ */
@@ -256,10 +252,28 @@ input[type=submit], input[type=button], input[type=reset], button:not([id^=ppa-]
 ul.navlink a, a.pagenav { padding: .4rem .9rem; border-radius: .625rem; font-weight: 500; transition: all .12s; }
 ul.navlink a { background: #fff; border-color: var(--ppa-line); box-shadow: var(--ppa-shadow); }
 td.opbutton1 a, td.opbutton2 a { border: 0; border-radius: 50rem; background: var(--bs-primary-bg-subtle); font-weight: 500; }
-td.opbutton1 a[href*="drop"], td.opbutton2 a[href*="drop"], td.opbutton1 a[href*="del"], td.opbutton2 a[href*="del"] {
+td.opbutton1 a[href*="action=confirm_drop"],
+td.opbutton1 a[href*="action=drop"],
+td.opbutton1 a[href*="action=confirm_empty"],
+td.opbutton1 a[href*="action=confdel"],
+td.opbutton1 a[href*="action=confclear"],
+td.opbutton2 a[href*="action=confirm_drop"],
+td.opbutton2 a[href*="action=drop"],
+td.opbutton2 a[href*="action=confirm_empty"],
+td.opbutton2 a[href*="action=confdel"],
+td.opbutton2 a[href*="action=confclear"] {
 	background: var(--bs-danger-bg-subtle); color: var(--bs-danger);
 }
-td.opbutton1 a[href*="drop"]:hover, td.opbutton2 a[href*="drop"]:hover, td.opbutton1 a[href*="del"]:hover, td.opbutton2 a[href*="del"]:hover {
+td.opbutton1 a[href*="action=confirm_drop"]:hover,
+td.opbutton1 a[href*="action=drop"]:hover,
+td.opbutton1 a[href*="action=confirm_empty"]:hover,
+td.opbutton1 a[href*="action=confdel"]:hover,
+td.opbutton1 a[href*="action=confclear"]:hover,
+td.opbutton2 a[href*="action=confirm_drop"]:hover,
+td.opbutton2 a[href*="action=drop"]:hover,
+td.opbutton2 a[href*="action=confirm_empty"]:hover,
+td.opbutton2 a[href*="action=confdel"]:hover,
+td.opbutton2 a[href*="action=confclear"]:hover {
 	background: var(--bs-danger); color: #fff;
 }
 p.message, p.errmsg { border-radius: .75rem; }
@@ -436,10 +450,28 @@ body td.opbutton1 a, body td.opbutton2 a {
 	color: #41546b; font-weight: 500;
 }
 body td.opbutton1 a:hover, body td.opbutton2 a:hover { background: var(--ppa-ink); color: #fff; }
-body td.opbutton1 a[href*="drop"], body td.opbutton2 a[href*="drop"], body td.opbutton1 a[href*="del"], body td.opbutton2 a[href*="del"] {
+body td.opbutton1 a[href*="action=confirm_drop"],
+body td.opbutton1 a[href*="action=drop"],
+body td.opbutton1 a[href*="action=confirm_empty"],
+body td.opbutton1 a[href*="action=confdel"],
+body td.opbutton1 a[href*="action=confclear"],
+body td.opbutton2 a[href*="action=confirm_drop"],
+body td.opbutton2 a[href*="action=drop"],
+body td.opbutton2 a[href*="action=confirm_empty"],
+body td.opbutton2 a[href*="action=confdel"],
+body td.opbutton2 a[href*="action=confclear"] {
 	background: transparent; color: #b02a37;
 }
-body td.opbutton1 a[href*="drop"]:hover, body td.opbutton2 a[href*="drop"]:hover, body td.opbutton1 a[href*="del"]:hover, body td.opbutton2 a[href*="del"]:hover {
+body td.opbutton1 a[href*="action=confirm_drop"]:hover,
+body td.opbutton1 a[href*="action=drop"]:hover,
+body td.opbutton1 a[href*="action=confirm_empty"]:hover,
+body td.opbutton1 a[href*="action=confdel"]:hover,
+body td.opbutton1 a[href*="action=confclear"]:hover,
+body td.opbutton2 a[href*="action=confirm_drop"]:hover,
+body td.opbutton2 a[href*="action=drop"]:hover,
+body td.opbutton2 a[href*="action=confirm_empty"]:hover,
+body td.opbutton2 a[href*="action=confdel"]:hover,
+body td.opbutton2 a[href*="action=confclear"]:hover {
 	background: #b02a37; color: #fff;
 }
 
@@ -525,9 +557,17 @@ body input[type=submit], body input[type=button], body input[type=reset], ul.nav
 body input[type=submit]:hover, body input[type=button]:hover, body input[type=reset]:hover, ul.navlink a:hover { background: #eef4fa; border-color: var(--ppa-slab); color: var(--ppa-ink); filter: none; }
 body input[type=submit]:not([name=cancel]):not([name=insertandrepeat]), ul.navlink a[href*="create"] { background: var(--ppa-ink); border-color: var(--ppa-ink); color: #fff; }
 body input[type=submit]:not([name=cancel]):not([name=insertandrepeat]):hover, ul.navlink a[href*="create"]:hover { background: var(--ppa-slab); border-color: var(--ppa-slab); color: #fff; }
-body input[type=submit][name=drop], body input[type=submit][name=empty], body input[type=submit][name^=delete] { background: #b02a37 !important; border-color: #b02a37 !important; color: #fff !important; }
-ul.navlink a[href*="drop"], ul.navlink a[href*="empty"] { color: #b02a37; }
-ul.navlink a[href*="drop"]:hover, ul.navlink a[href*="empty"]:hover { background: #b02a37; border-color: #b02a37; color: #fff; }
+body form:has(input[name=action][value^=del]) input[type=submit][name=yes], body input[type=submit][name=drop], body input[type=submit][name=empty], body input[type=submit][name^=delete] { background: #b02a37 !important; border-color: #b02a37 !important; color: #fff !important; }
+ul.navlink a[href*="action=confirm_drop"],
+ul.navlink a[href*="action=drop"],
+ul.navlink a[href*="action=confirm_empty"],
+ul.navlink a[href*="action=confdel"],
+ul.navlink a[href*="action=confclear"] { color: #b02a37; }
+ul.navlink a[href*="action=confirm_drop"]:hover,
+ul.navlink a[href*="action=drop"]:hover,
+ul.navlink a[href*="action=confirm_empty"]:hover,
+ul.navlink a[href*="action=confdel"]:hover,
+ul.navlink a[href*="action=confclear"]:hover { background: #b02a37; border-color: #b02a37; color: #fff; }
 body .ppa-login input[type=submit] { width: 100%; min-height: 48px; }
 body input[type=submit]:disabled, body input[type=button]:disabled { opacity: .5; cursor: not-allowed; }
 ul.navlink { margin: .75rem 0; }
@@ -539,3 +579,167 @@ th.data { text-transform: none; letter-spacing: 0; font-size: .8125rem; }
 #multi_form > table ~ table tr.row1 > td { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
 table input[type=text], table input:not([type]) { max-width: 18rem; min-width: 0; }
 table:has(> tbody > tr:first-child > th.data + th.data) input:not([type=checkbox]):not([type=radio]) { width: 100%; }
+
+/* ---------- SQL / Find / History modal (js/sqlmodal.js) ---------- */
+body #ppa-sql-overlay { background: rgba(20, 38, 58, .55); }
+body #ppa-sql-overlay .ppa-sql-dialog { width: 94%; max-width: 62rem; height: 90%; max-height: 46rem; border: 0; border-radius: .5rem; overflow: hidden; box-shadow: 0 1rem 3rem rgba(20, 38, 58, .35); }
+body #ppa-sql-overlay .ppa-sql-head { padding: .5rem .75rem .5rem 1.25rem; background: var(--ppa-slab); border: 0; color: #fff; font: 700 1rem var(--bs-body-font-family); }
+body #ppa-sql-overlay .ppa-sql-close { width: 36px; height: 36px; padding: 0; border-radius: .375rem; color: #fff; }
+body #ppa-sql-overlay .ppa-sql-close:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+
+/* pages loaded inside it are the only ones printing <body onload> */
+body[onload] { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100vh; padding: .75rem 1.25rem 0; background: #fff; }
+body[onload] a.help, body[onload] .bottom_link { display: none !important; }
+body[onload] table.tabs { padding: 0; margin-bottom: 1rem; }
+body[onload] table.tabs .tab a { min-height: 40px; border-radius: 0; border-bottom: 3px solid transparent; }
+body[onload] table.tabs .tab.active a { background: transparent; color: var(--ppa-ink); border-bottom-color: var(--ppa-slab); }
+body[onload] table.tabs .tab.active .icon img { filter: none; }
+body[onload] form { display: flex; flex-direction: column; }
+body[onload] form:has(textarea[name=query]) { flex: 1; }
+body[onload] form > br { display: none; }
+body[onload] form > table:first-of-type { display: block; width: 100%; margin: 0 0 .75rem; }
+body[onload] form > table:first-of-type tbody, body[onload] form > table:first-of-type tr { display: flex; flex-wrap: wrap; gap: .75rem; width: 100%; }
+body[onload] form > table:first-of-type td { display: block; flex: 1 1 14rem; padding: 0; text-align: left !important; font-weight: 600; }
+body[onload] form > table:first-of-type select { display: block; width: 100%; margin-top: .25rem; font-weight: 400; }
+body[onload] form p { margin-bottom: .75rem; }
+body[onload] form p > label { font-weight: 600; }
+body[onload] input[name=search_path] { display: block; width: 100%; margin-top: .25rem; font-weight: 400; }
+body[onload] textarea[name=query] { flex: 1; width: 100% !important; min-height: 9rem; }
+body[onload] input[type=file] { width: 100%; margin-top: .25rem; }
+/* actions stay reachable however short the window is */
+body[onload] form > p:has(input[name=execute]) { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: .5rem; margin: 0 -1.25rem; padding: .75rem 1.25rem; background: #f4f6f9; border-top: 1px solid var(--ppa-line); }
+input[type=file]::file-selector-button { margin: -.375rem .75rem -.375rem -.75rem; padding: .375rem .75rem; border: 0; border-right: 1px solid #ced4da; background: #f8f9fa; color: inherit; cursor: pointer; }
+input[type=file]::file-selector-button:hover { background: #e9ecef; }
+body[onload] form p > label { display: block; }
+body[onload] ul.navlink { margin-top: 0; }
+
+/* ---------- Export forms: pick one of three, its options light up ---------- */
+form[data-async=export] { max-width: 42rem; }
+body form[data-async=export] > table:has(> tbody > tr:first-child > th.data) {
+	width: 100%; margin-bottom: 1.5rem; border-collapse: collapse; border-bottom: 1px solid var(--ppa-line);
+}
+body form[data-async=export] > table > tbody > tr:first-child { display: none; }
+body form[data-async=export] > table th.data.left {
+	width: 50%; padding: .75rem 1rem; vertical-align: top;
+	background: transparent; border: 0; border-top: 1px solid var(--ppa-line); font-size: .9375rem;
+}
+form[data-async=export] th.data.left:has(input:checked) { background: #eef4fa !important; box-shadow: inset 0 0 0 2px var(--ppa-slab); }
+form[data-async=export] th.data.left label { display: inline; font-weight: 600; }
+form[data-async=export] > table td { padding: .5rem .75rem; border: 0; vertical-align: middle; }
+form[data-async=export] > table tr:has(> th) > td { border-top: 1px solid var(--ppa-line); }
+form[data-async=export] td select { width: 100%; min-width: 7rem; }
+/* options of the choices that are not selected fade back */
+form[data-async=export]:has(#what1:not(:checked)) [name^=d_],
+form[data-async=export]:has(#what2:not(:checked)) [name^=s_],
+form[data-async=export]:has(#what3:not(:checked)) [name^=sd_] { opacity: .4; }
+form[data-async=export] h3 { margin-bottom: .5rem; font-size: .9375rem; }
+form[data-async=export] h3 + p { line-height: 2; }
+form[data-async=export] input[type=submit] { min-width: 9rem; }
+
+/* ---------- Browse: query editor, result grid, empty state ---------- */
+body:not([onload]) form:has(> textarea[name=query]) {
+	margin-bottom: 1rem; overflow: hidden; text-align: right;
+	border: 1px solid #ced4da; border-radius: .5rem; background: #f4f6f9;
+}
+body:not([onload]) form:has(> textarea[name=query]):focus-within { border-color: var(--ppa-slab); box-shadow: 0 0 0 .25rem rgba(51, 103, 145, .2); }
+body:not([onload]) form > textarea[name=query] {
+	field-sizing: content; min-height: 4.5rem; max-height: 20rem; margin: 0; padding: .875rem 1rem;
+	border: 0; border-bottom: 1px solid var(--ppa-line); border-radius: 0; box-shadow: none; text-align: left;
+}
+body:not([onload]) form > textarea[name=query] + br { display: none; }
+body:not([onload]) form > textarea[name=query] ~ input[type=submit] { margin: .5rem; min-width: 7rem; }
+
+form:has(> textarea[name=query]) + p:not([style]) {
+	margin: 0; padding: 3rem 1rem; text-align: center; font-size: 1rem; color: #526071;
+	border: 2px dashed #d5dae3; border-radius: .5rem;
+}
+
+table#data { display: block; width: max-content !important; max-width: 100%; max-height: 70vh; overflow: auto !important; margin-bottom: .5rem; }
+table#data th.data { position: sticky; top: 0; z-index: 1; background: var(--ppa-slab); color: #fff; white-space: nowrap; }
+table#data tr.data1 > td, table#data tr.data2 > td { white-space: nowrap; font-family: var(--bs-font-monospace); font-size: .8125rem; border-bottom: 1px solid var(--ppa-line); }
+table#data tr.data1 > td[class^=opbutton], table#data tr.data2 > td[class^=opbutton] { font-family: var(--bs-body-font-family); }
+table#data + p { color: #526071; font-size: .8125rem; }
+a.pagenav { min-height: 32px; margin: 0 .125rem; }
+
+/* definitions of views, functions, rules and the like */
+pre.data, td > pre, body > pre { margin: 0; padding: .75rem 1rem; white-space: pre-wrap; font-size: .8125rem; background: #f4f6f9; border-radius: .375rem; }
+ul.navlink { gap: .375rem; }
+
+/* ---------- Create and alter forms: label column, full-width fields ---------- */
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) { width: 100%; max-width: 48rem; margin-bottom: 0; border: 1px solid var(--ppa-line); border-bottom: 0; border-radius: .5rem .5rem 0 0; box-shadow: none; }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) > tbody > tr > th.data.left { width: 12rem; padding: .875rem 1rem; vertical-align: top; line-height: 2; border-bottom: 1px solid var(--ppa-line); }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) > tbody > tr > th.data.left + td { padding: .875rem 1rem; border-bottom: 1px solid var(--ppa-line); line-height: 2; }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) th.required { text-decoration: none; }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) th.required::after { content: " *"; color: #b02a37; }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) input:not([type]):not([size="4"]):not([size="5"]):not([size="8"]),
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) input[type=text]:not([size="4"]):not([size="5"]):not([size="8"]) { width: 100%; max-width: 100%; }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) textarea { width: 100%; height: 7rem; }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) select { min-width: 12rem; max-width: 100%; }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) input[name=where], body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) input[name=raction], body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) input[name=definition], body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) input[name=formDefinition] { font-family: var(--bs-font-monospace); }
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) label { margin: 0; }
+
+/* the form's buttons close the card */
+body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) ~ p:last-of-type { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; max-width: 48rem; padding: .75rem 1rem; background: #f4f6f9; border: 1px solid var(--ppa-line); border-radius: 0 0 .5rem .5rem; }
+
+@media (max-width: 700px) {
+	body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) > tbody, body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) > tbody > tr, body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) > tbody > tr > th.data.left, body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) > tbody > tr > th.data.left + td { display: block; width: 100%; }
+	body form:not([data-async=export]):not(.ppa-settings):not(#login_form) > table:has(> tbody > tr > th.data.left + td) > tbody > tr > th.data.left { border-bottom: 0; padding-bottom: 0; }
+}
+table td input[size="5"] { field-sizing: content; min-width: 7rem; }
+
+/* ---------- Column picker: available on the left, chosen on the right ---------- */
+body form table:has(#IndexColumnList) {
+	display: block; width: 100%; max-width: 48rem; margin-bottom: .75rem; padding: .25rem 1rem 1rem;
+	border: 1px solid var(--ppa-line); border-radius: .5rem; box-shadow: none;
+}
+body form table:has(#IndexColumnList) > tbody { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 1rem; }
+body form table:has(#IndexColumnList) tr { display: contents; }
+body form table:has(#IndexColumnList) th, body form table:has(#IndexColumnList) td {
+	display: block; min-width: 0; padding: 0; border: 0; background: transparent; text-align: left; color: var(--ppa-ink);
+}
+body form table:has(#IndexColumnList) th { padding: .75rem 0 .375rem; font-size: .875rem; }
+body form table:has(#IndexColumnList) [colspan="3"] { grid-column: 1 / -1; }
+body form table:has(#IndexColumnList) input[type=text] { width: 100%; max-width: none; }
+body form table:has(#IndexColumnList) select[multiple] { width: 100% !important; max-width: none; min-height: 14rem; font-family: var(--bs-font-monospace); }
+body form table:has(#IndexColumnList) td:has(> button) { display: flex; flex-direction: column-reverse; justify-content: center; gap: .5rem; }
+body form table:has(#IndexColumnList) td > button { min-width: 3rem; min-height: 38px; border-radius: .375rem; border: 1px solid #ced4da; background: #fff; color: var(--ppa-ink); }
+body form table:has(#IndexColumnList) td > button:hover { border-color: var(--ppa-slab); background: #eef4fa; }
+
+/* ---------- "( ... )" inputs, like .input-group ---------- */
+.ppa-group { display: inline-flex; align-items: stretch; width: 100%; max-width: 36rem; }
+input[type=radio] + .ppa-group { width: calc(100% - 1.75rem); vertical-align: middle; }
+.ppa-group > span {
+	display: flex; align-items: center; padding: .375rem .75rem; white-space: nowrap;
+	font-family: var(--bs-font-monospace); font-size: .875rem; color: #495057;
+	background: #f8f9fa; border: 1px solid #ced4da;
+}
+.ppa-group > span:first-child { border-right: 0; border-radius: .375rem 0 0 .375rem; }
+.ppa-group > span:last-child { border-left: 0; border-radius: 0 .375rem .375rem 0; }
+body form .ppa-group > input { flex: 1 1 auto; width: 1% !important; max-width: none !important; min-width: 0; margin: 0; border-radius: 0; font-family: var(--bs-font-monospace); }
+.ppa-group > input:focus { position: relative; z-index: 1; }
+
+/* ---------- Import ---------- */
+p:has(+ form[data-async=import]) { font-size: .875rem; color: #6c757d; margin-bottom: .5rem; }
+form[data-async=import] td br { display: none; }
+form[data-async=import] td label { display: inline-flex; align-items: center; gap: .4rem; margin-right: 1.25rem; }
+form[data-async=import] input[type=file] { width: 100%; max-width: 100%; }
+body form[data-async=import] td label > input[type=checkbox] { float: none; margin: 0; flex: none; }
+
+/* ---------- Find: one search bar, results in cards ---------- */
+body form > p:has(> input[name=term]) { display: flex; align-items: stretch; max-width: 48rem; margin-bottom: 1.5rem; }
+body form > p:has(> input[name=term]) > input[name=term] { flex: 1 1 auto; width: 1%; max-width: none; min-width: 0; margin: 0; min-height: 2.75rem; border-radius: .5rem 0 0 .5rem; }
+body form > p > input[name=term] ~ select { flex: 0 0 auto; width: auto; margin: 0 0 0 -1px; border-radius: 0; background-color: #f8f9fa; }
+body form > p > input[name=term] ~ input[type=submit] { margin: 0 0 0 -1px; padding-inline: 1.5rem; border-radius: 0 .5rem .5rem 0; }
+body form > p > input[name=term] ~ :focus { position: relative; z-index: 1; }
+
+form:has(> p > input[name=term]) ~ h3 { max-width: 48rem; margin: 1.25rem 0 0; padding: .6rem 1rem; font-size: .9375rem; color: #fff; background: var(--ppa-slab); border-radius: .5rem .5rem 0 0; }
+form:has(> p > input[name=term]) ~ ul { max-width: 48rem; margin: 0; padding: 0; list-style: none; border: 1px solid var(--ppa-line); border-top: 0; border-radius: 0 0 .5rem .5rem; }
+form:has(> p > input[name=term]) ~ ul > li { padding: .5rem 1rem; overflow-wrap: anywhere; }
+form:has(> p > input[name=term]) ~ ul > li + li { border-top: 1px solid var(--ppa-line); }
+
+@media (max-width: 500px) {
+	body form > p:has(> input[name=term]) { flex-wrap: wrap; gap: .5rem; }
+	body form > p:has(> input[name=term]) > input[name=term] { flex-basis: 100%; border-radius: .5rem; }
+	body form > p > input[name=term] ~ select { flex: 1; margin: 0; border-radius: .5rem; }
+	body form > p > input[name=term] ~ input[type=submit] { margin: 0; border-radius: .5rem; }
+}

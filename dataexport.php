@@ -334,11 +334,11 @@
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
 		echo "<input type=\"hidden\" name=\"what\" value=\"dataonly\" />\n";
 		if (isset($_REQUEST['table'])) {
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 		}
 		echo "<input type=\"hidden\" name=\"query\" value=\"", htmlspecialchars(urlencode($_REQUEST['query'])), "\" />\n";
 		if (isset($_REQUEST['search_path'])) {
-			echo "<input type=\"hidden\" name=\"search_path\" value=\"", htmlspecialchars($_REQUEST['search_path']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"search_path\" value=\"", htmlspecialchars((string)$_REQUEST['search_path']), "\" />\n";
 		}
 		echo $misc->form;
 		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";

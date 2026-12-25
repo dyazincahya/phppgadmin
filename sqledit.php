@@ -53,7 +53,7 @@
 		
 		echo "<form action=\"database.php\" method=\"post\" target=\"detail\">\n";
 		_printConnection();
-		echo "<p><input name=\"term\" value=\"", htmlspecialchars($_REQUEST['term']), 
+		echo "<p><input name=\"term\" aria-label=\"{$lang['strfind']}\" placeholder=\"{$lang['strfind']}...\" value=\"", htmlspecialchars((string)$_REQUEST['term']), 
 			"\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" />\n";
 			
 		// Output list of filters.  This is complex due to all the 'has' and 'conf' feature possibilities
@@ -113,7 +113,7 @@
 		echo "<p><label>";
 		$misc->printHelp($lang['strsearchpath'], 'pg.schema.search_path');
 		echo ": <input type=\"text\" name=\"search_path\" size=\"50\" value=\"",
-			htmlspecialchars($_REQUEST['search_path']), "\" /></label></p>\n";
+			htmlspecialchars((string)$_REQUEST['search_path']), "\" /></label></p>\n";
 		
 		echo "<textarea style=\"width:98%;\" rows=\"10\" cols=\"50\" name=\"query\">",
 			htmlspecialchars($_SESSION['sqlquery']), "</textarea>\n";

@@ -73,11 +73,11 @@
 					echo "<td style=\"white-space:nowrap;\">", $misc->printVal($attrs->fields['attname']), "</td>";
 					echo "<td style=\"white-space:nowrap;\">\n";
 					echo $misc->printVal($data->formatType($attrs->fields['type'], $attrs->fields['atttypmod']));
-					echo "<input type=\"hidden\" name=\"types[", htmlspecialchars($attrs->fields['attname']), "]\" value=\"", 
-						htmlspecialchars($attrs->fields['type']), "\" /></td>";
+					echo "<input type=\"hidden\" name=\"types[", htmlspecialchars((string)$attrs->fields['attname']), "]\" value=\"", 
+						htmlspecialchars((string)$attrs->fields['type']), "\" /></td>";
 					$elements++;
 					echo "<td style=\"white-space:nowrap;\">\n";
-					echo "<select name=\"format[", htmlspecialchars($attrs->fields['attname']), "]\">\n";
+					echo "<select name=\"format[", htmlspecialchars((string)$attrs->fields['attname']), "]\">\n";
 					echo "<option value=\"VALUE\"", ($_REQUEST['format'][$attrs->fields['attname']] == 'VALUE') ? ' selected="selected"' : '', ">{$lang['strvalue']}</option>\n";
 					echo "<option value=\"EXPRESSION\"", ($_REQUEST['format'][$attrs->fields['attname']] == 'EXPRESSION') ? ' selected="selected"' : '', ">{$lang['strexpression']}</option>\n";
 					echo "</select>\n</td>\n";
@@ -135,19 +135,19 @@
 			echo "<input type=\"hidden\" name=\"action\" value=\"editrow\" />\n";
 			echo $misc->form;
 			if (isset($_REQUEST['table']))
-				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			if (isset($_REQUEST['subject']))
-				echo "<input type=\"hidden\" name=\"subject\" value=\"", htmlspecialchars($_REQUEST['subject']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"subject\" value=\"", htmlspecialchars((string)$_REQUEST['subject']), "\" />\n";
 			if (isset($_REQUEST['query']))
-				echo "<input type=\"hidden\" name=\"query\" value=\"", htmlspecialchars($_REQUEST['query']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"query\" value=\"", htmlspecialchars((string)$_REQUEST['query']), "\" />\n";
 			if (isset($_REQUEST['count']))
-				echo "<input type=\"hidden\" name=\"count\" value=\"", htmlspecialchars($_REQUEST['count']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"count\" value=\"", htmlspecialchars((string)$_REQUEST['count']), "\" />\n";
 			if (isset($_REQUEST['return']))
-				echo "<input type=\"hidden\" name=\"return\" value=\"", htmlspecialchars($_REQUEST['return']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"page\" value=\"", htmlspecialchars($_REQUEST['page']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"sortkey\" value=\"", htmlspecialchars($_REQUEST['sortkey']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"sortdir\" value=\"", htmlspecialchars($_REQUEST['sortdir']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"strings\" value=\"", htmlspecialchars($_REQUEST['strings']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"return\" value=\"", htmlspecialchars((string)$_REQUEST['return']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"page\" value=\"", htmlspecialchars((string)$_REQUEST['page']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"sortkey\" value=\"", htmlspecialchars($_REQUEST['sortkey'] ?? ''), "\" />\n";
+			echo "<input type=\"hidden\" name=\"sortdir\" value=\"", htmlspecialchars($_REQUEST['sortdir'] ?? ''), "\" />\n";
+			echo "<input type=\"hidden\" name=\"strings\" value=\"", htmlspecialchars((string)$_REQUEST['strings']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"key\" value=\"", htmlspecialchars(urlencode(serialize($key))), "\" />\n";
 			echo "<p>";
 			if (!$error) echo "<input type=\"submit\" name=\"save\" accesskey=\"r\" value=\"{$lang['strsave']}\" />\n";
@@ -221,19 +221,19 @@
 				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			}
 			if (isset($_REQUEST['table']))
-				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			if (isset($_REQUEST['subject']))
-				echo "<input type=\"hidden\" name=\"subject\" value=\"", htmlspecialchars($_REQUEST['subject']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"subject\" value=\"", htmlspecialchars((string)$_REQUEST['subject']), "\" />\n";
 			if (isset($_REQUEST['query']))
-				echo "<input type=\"hidden\" name=\"query\" value=\"", htmlspecialchars($_REQUEST['query']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"query\" value=\"", htmlspecialchars((string)$_REQUEST['query']), "\" />\n";
 			if (isset($_REQUEST['count']))
-				echo "<input type=\"hidden\" name=\"count\" value=\"", htmlspecialchars($_REQUEST['count']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"count\" value=\"", htmlspecialchars((string)$_REQUEST['count']), "\" />\n";
 			if (isset($_REQUEST['return']))
-				echo "<input type=\"hidden\" name=\"return\" value=\"", htmlspecialchars($_REQUEST['return']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"page\" value=\"", htmlspecialchars($_REQUEST['page']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"sortkey\" value=\"", htmlspecialchars($_REQUEST['sortkey']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"sortdir\" value=\"", htmlspecialchars($_REQUEST['sortdir']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"strings\" value=\"", htmlspecialchars($_REQUEST['strings']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"return\" value=\"", htmlspecialchars((string)$_REQUEST['return']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"page\" value=\"", htmlspecialchars((string)$_REQUEST['page']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"sortkey\" value=\"", htmlspecialchars($_REQUEST['sortkey'] ?? ''), "\" />\n";
+			echo "<input type=\"hidden\" name=\"sortdir\" value=\"", htmlspecialchars($_REQUEST['sortdir'] ?? ''), "\" />\n";
+			echo "<input type=\"hidden\" name=\"strings\" value=\"", htmlspecialchars((string)$_REQUEST['strings']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"key\" value=\"", htmlspecialchars(urlencode(serialize($_REQUEST['key']))), "\" />\n";
 			echo "</form>\n";
 		}

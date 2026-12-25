@@ -206,11 +206,11 @@
 		function setForm() {
 			$this->form = '';
 			if (isset($_REQUEST['server'])) {
-				$this->form .= "<input type=\"hidden\" name=\"server\" value=\"" . htmlspecialchars($_REQUEST['server']) . "\" />\n";
+				$this->form .= "<input type=\"hidden\" name=\"server\" value=\"" . htmlspecialchars((string)$_REQUEST['server']) . "\" />\n";
 				if (isset($_REQUEST['database'])) {
-					$this->form .= "<input type=\"hidden\" name=\"database\" value=\"" . htmlspecialchars($_REQUEST['database']) . "\" />\n";
+					$this->form .= "<input type=\"hidden\" name=\"database\" value=\"" . htmlspecialchars((string)$_REQUEST['database']) . "\" />\n";
 					if (isset($_REQUEST['schema'])) {
-						$this->form .= "<input type=\"hidden\" name=\"schema\" value=\"" . htmlspecialchars($_REQUEST['schema']) . "\" />\n";
+						$this->form .= "<input type=\"hidden\" name=\"schema\" value=\"" . htmlspecialchars((string)$_REQUEST['schema']) . "\" />\n";
 					}
 				}
 			}
@@ -1805,7 +1805,7 @@
 		function setWindowName($name, $addServer = true) {
 			echo "<script type=\"text/javascript\">\n";
 			echo "//<![CDATA[\n";
-			echo "   window.name = '{$name}", ($addServer ? ':'.htmlspecialchars($_REQUEST['server']) : ''), "';\n";
+			echo "   window.name = '{$name}", ($addServer ? ':'.htmlspecialchars((string)$_REQUEST['server']) : ''), "';\n";
 			echo "//]]>\n";
 			echo "</script>\n";
 		}
@@ -2695,8 +2695,8 @@
 				}
 
 				$fksprops['code'] .= "var table='". addslashes(htmlentities($table, ENT_QUOTES, 'UTF-8')) ."';";
-				$fksprops['code'] .= "var server='". htmlentities($_REQUEST['server'], ENT_QUOTES, 'UTF-8') ."';";
-				$fksprops['code'] .= "var database='". addslashes(htmlentities($_REQUEST['database'], ENT_QUOTES, 'UTF-8')) ."';";
+				$fksprops['code'] .= "var server='". htmlentities((string)$_REQUEST['server'], ENT_QUOTES, 'UTF-8') ."';";
+				$fksprops['code'] .= "var database='". addslashes(htmlentities((string)$_REQUEST['database'], ENT_QUOTES, 'UTF-8')) ."';";
 				$fksprops['code'] .= "</script>\n";
 
 				$fksprops['code'] .= '<div id="fkbg"></div>';

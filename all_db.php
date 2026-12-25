@@ -28,7 +28,7 @@
 			echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
 			echo "<td class=\"data1\">";
 			echo "<input name=\"newname\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-				htmlspecialchars($_REQUEST['alterdatabase']), "\" /></td></tr>\n";
+				htmlspecialchars((string)$_REQUEST['alterdatabase']), "\" /></td></tr>\n";
 
 			if ($data->hasAlterDatabaseOwner() && $data->isSuperUser()) {
 				// Fetch all users
@@ -59,7 +59,7 @@
 			echo "<input type=\"hidden\" name=\"action\" value=\"alter\" />\n";
 			echo $misc->form;
 			echo "<input type=\"hidden\" name=\"oldname\" value=\"",
-				htmlspecialchars($_REQUEST['alterdatabase']), "\" />\n";
+				htmlspecialchars((string)$_REQUEST['alterdatabase']), "\" />\n";
 			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
 			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
@@ -105,7 +105,7 @@
 
 			} else {
 		            echo "<p>", sprintf($lang['strconfdropdatabase'], $misc->printVal($_REQUEST['dropdatabase'])), "</p>\n";
-			        echo "<input type=\"hidden\" name=\"dropdatabase\" value=\"", htmlspecialchars($_REQUEST['dropdatabase']), "\" />\n";
+			        echo "<input type=\"hidden\" name=\"dropdatabase\" value=\"", htmlspecialchars((string)$_REQUEST['dropdatabase']), "\" />\n";
             }// END if multi drop
 
 			echo "<input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
@@ -172,7 +172,7 @@
 		echo "<table>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
 		echo "\t\t<td class=\"data1\"><input name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-			htmlspecialchars($_POST['formName']), "\" /></td>\n\t</tr>\n";
+			htmlspecialchars((string)$_POST['formName']), "\" /></td>\n\t</tr>\n";
 
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strtemplatedb']}</th>\n";
 		echo "\t\t<td class=\"data1\">\n";
@@ -183,7 +183,7 @@
 		echo "\t\t\t\t<option value=\"template1\"",
 			($_POST['formTemplate'] == 'template1') ? ' selected="selected"' : '', ">template1</option>\n";
 		while (!$templatedbs->EOF) {
-			$dbname = htmlspecialchars($templatedbs->fields['datname']);
+			$dbname = htmlspecialchars((string)$templatedbs->fields['datname']);
 			if ($dbname != 'template1') { 
 				// filter out for $conf[show_system] users so we don't get duplicates 
 				echo "\t\t\t\t<option value=\"{$dbname}\"",
@@ -214,13 +214,13 @@
 			// LC_COLLATE
 			echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcollation']}</th>\n";
 			echo "\t\t<td class=\"data1\">\n";
-			echo "\t\t\t<input name=\"formCollate\" value=\"", htmlspecialchars($_POST['formCollate']), "\" />\n";
+			echo "\t\t\t<input name=\"formCollate\" value=\"", htmlspecialchars((string)$_POST['formCollate']), "\" />\n";
 			echo "\t\t</td>\n\t</tr>\n";
 
 			// LC_CTYPE
 			echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strctype']}</th>\n";
 			echo "\t\t<td class=\"data1\">\n";
-			echo "\t\t\t<input name=\"formCType\" value=\"", htmlspecialchars($_POST['formCType']), "\" />\n";
+			echo "\t\t\t<input name=\"formCType\" value=\"", htmlspecialchars((string)$_POST['formCType']), "\" />\n";
 			echo "\t\t</td>\n\t</tr>\n";
 		}
 
@@ -233,7 +233,7 @@
 				($_POST['formSpc'] == '') ? ' selected="selected"' : '', "></option>\n";
 			// Display all other tablespaces
 			while (!$tablespaces->EOF) {
-				$spcname = htmlspecialchars($tablespaces->fields['spcname']);
+				$spcname = htmlspecialchars((string)$tablespaces->fields['spcname']);
 				echo "\t\t\t\t<option value=\"{$spcname}\"",
 					($spcname == $_POST['formSpc']) ? ' selected="selected"' : '', ">{$spcname}</option>\n";
 				$tablespaces->moveNext();
@@ -245,7 +245,7 @@
 		if ($data->hasSharedComments()) {
 			echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
 			echo "\t\t<td><textarea name=\"formComment\" rows=\"3\" cols=\"32\">",
-				htmlspecialchars($_POST['formComment']), "</textarea></td>\n\t</tr>\n";
+				htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n\t</tr>\n";
 		}
 
 		echo "</table>\n";

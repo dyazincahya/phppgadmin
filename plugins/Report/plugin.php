@@ -378,7 +378,7 @@ class Report extends Plugin {
 		echo "<table style=\"width: 100%\">\n";
 		echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
 		echo "<td class=\"data1\"><input name=\"report_name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-			htmlspecialchars($_POST['report_name']), "\" /></td></tr>\n";
+			htmlspecialchars((string)$_POST['report_name']), "\" /></td></tr>\n";
 		echo "<tr><th class=\"data left required\">{$lang['strdatabase']}</th>\n";
 		echo "<td class=\"data1\"><select name=\"db_name\">\n";
 		while (!$databases->EOF) {
@@ -391,10 +391,10 @@ class Report extends Plugin {
 		echo "</select></td></tr>\n";
 		echo "<tr><th class=\"data left\">{$lang['strcomment']}</th>\n";
 		echo "<td class=\"data1\"><textarea style=\"width:100%;\" rows=\"5\" cols=\"50\" name=\"descr\">",
-			htmlspecialchars($_POST['descr']), "</textarea></td></tr>\n";
+			htmlspecialchars((string)$_POST['descr']), "</textarea></td></tr>\n";
 		echo "<tr><th class=\"data left required\">{$lang['strsql']}</th>\n";
 		echo "<td class=\"data1\"><textarea style=\"width:100%;\" rows=\"15\" cols=\"50\" name=\"report_sql\">",
-			htmlspecialchars($_POST['report_sql']), "</textarea></td></tr>\n";
+			htmlspecialchars((string)$_POST['report_sql']), "</textarea></td></tr>\n";
 		echo "</table>\n";
 		echo "<label for=\"paginate\"><input type=\"checkbox\" id=\"paginate\" name=\"paginate\"", (isset($_POST['paginate']) ? ' checked="checked"' : ''), " />&nbsp;{$lang['strpaginate']}</label>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_edit\" />\n";
@@ -569,7 +569,7 @@ class Report extends Plugin {
 		echo "<table style=\"width: 100%\">\n";
 		echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
 		echo "<td class=\"data1\"><input name=\"report_name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-			htmlspecialchars($_REQUEST['report_name']), "\" /></td></tr>\n";
+			htmlspecialchars((string)$_REQUEST['report_name']), "\" /></td></tr>\n";
 		echo "<tr><th class=\"data left required\">{$lang['strdatabase']}</th>\n";
 		echo "<td class=\"data1\"><select name=\"db_name\">\n";
 		while (!$databases->EOF) {
@@ -582,10 +582,10 @@ class Report extends Plugin {
 		echo "</select></td></tr>\n";
 		echo "<tr><th class=\"data left\">{$lang['strcomment']}</th>\n";
 		echo "<td class=\"data1\"><textarea style=\"width:100%;\" rows=\"5\" cols=\"50\" name=\"descr\">",
-			htmlspecialchars($_REQUEST['descr']), "</textarea></td></tr>\n";
+			htmlspecialchars((string)$_REQUEST['descr']), "</textarea></td></tr>\n";
 		echo "<tr><th class=\"data left required\">{$lang['strsql']}</th>\n";
 		echo "<td class=\"data1\"><textarea style=\"width:100%;\" rows=\"15\" cols=\"50\" name=\"report_sql\">",
-			htmlspecialchars($_REQUEST['report_sql']), "</textarea></td></tr>\n";
+			htmlspecialchars((string)$_REQUEST['report_sql']), "</textarea></td></tr>\n";
 		echo "</table>\n";
 		echo "<label for=\"paginate\"><input type=\"checkbox\" id=\"paginate\" name=\"paginate\"", (isset($_REQUEST['paginate']) ? ' checked="checked"' : ''), " />&nbsp;{$lang['strpaginate']}</label>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_create\" />\n";
@@ -657,7 +657,7 @@ class Report extends Plugin {
 			echo "<form action=\"plugin.php?plugin={$this->name}\" method=\"post\">\n";
 			echo $misc->form;
 			echo "<input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
-			echo "<input type=\"hidden\" name=\"report_id\" value=\"", htmlspecialchars($_REQUEST['report_id']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"report_id\" value=\"", htmlspecialchars((string)$_REQUEST['report_id']), "\" />\n";
 			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
 			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";

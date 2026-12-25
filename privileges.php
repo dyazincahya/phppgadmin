@@ -49,7 +49,7 @@
 			echo "<tr><th class=\"data left\">{$lang['strusers']}</th>\n";
 			echo "<td class=\"data1\"><select name=\"username[]\" multiple=\"multiple\" size=\"", min(6, $users->recordCount()), "\">\n";
 			while (!$users->EOF) {
-				$uname = htmlspecialchars($users->fields['usename']);
+				$uname = htmlspecialchars((string)$users->fields['usename']);
 				echo "<option value=\"{$uname}\"",
 					in_array($users->fields['usename'], $_REQUEST['username']) ? ' selected="selected"' : '', ">{$uname}</option>\n";
 				$users->moveNext();
@@ -62,7 +62,7 @@
 			if ($groups->recordCount() > 0) {
 				echo "<br /><select name=\"groupname[]\" multiple=\"multiple\" size=\"", min(6, $groups->recordCount()), "\">\n";
 				while (!$groups->EOF) {
-					$gname = htmlspecialchars($groups->fields['groname']);
+					$gname = htmlspecialchars((string)$groups->fields['groname']);
 					echo "<option value=\"{$gname}\"",
 						in_array($groups->fields['groname'], $_REQUEST['groupname']) ? ' selected="selected"' : '', ">{$gname}</option>\n";
 					$groups->moveNext();
@@ -98,15 +98,15 @@
 
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"save\" />\n";
 			echo "<input type=\"hidden\" name=\"mode\" value=\"", htmlspecialchars($mode), "\" />\n";
-			echo "<input type=\"hidden\" name=\"subject\" value=\"", htmlspecialchars($_REQUEST['subject']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"subject\" value=\"", htmlspecialchars((string)$_REQUEST['subject']), "\" />\n";
 			if (isset($_REQUEST[$_REQUEST['subject'].'_oid']))
 				echo "<input type=\"hidden\" name=\"", htmlspecialchars($_REQUEST['subject'].'_oid'),
-					"\" value=\"", htmlspecialchars($_REQUEST[$_REQUEST['subject'].'_oid']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"", htmlspecialchars($_REQUEST['subject']),
-				"\" value=\"", htmlspecialchars($_REQUEST[$_REQUEST['subject']]), "\" />\n";
+					"\" value=\"", htmlspecialchars((string)$_REQUEST[$_REQUEST['subject'].'_oid']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"", htmlspecialchars((string)$_REQUEST['subject']),
+				"\" value=\"", htmlspecialchars((string)$_REQUEST[$_REQUEST['subject']]), "\" />\n";
 			if ($_REQUEST['subject'] == 'column')
 				echo "<input type=\"hidden\" name=\"table\" value=\"",
-					htmlspecialchars($_REQUEST['table']), "\" />\n";
+					htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			echo $misc->form;
 			if ($mode == 'grant')
 				echo "<input type=\"submit\" name=\"grant\" value=\"{$lang['strgrant']}\" />\n";

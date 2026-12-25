@@ -68,11 +68,11 @@
 		echo "<input type=\"hidden\" name=\"", htmlspecialchars($key), "\" value=\"", htmlspecialchars($val), "\" />\n";
 	}
 ?>
-	<input type="hidden" name="loginServer" value="<?php echo htmlspecialchars($_REQUEST['server']); ?>" />
+	<input type="hidden" name="loginServer" value="<?php echo htmlspecialchars((string)$_REQUEST['server']); ?>" />
 	<table class="navbar" border="0" cellpadding="5" cellspacing="3">
 		<tr>
 			<td><label for="loginUsername"><?php echo $lang['strusername']; ?></label></td>
-			<td><input type="text" id="loginUsername" autocomplete="username" name="loginUsername" value="<?php if (isset($_POST['loginUsername'])) echo htmlspecialchars($_POST['loginUsername']); ?>" size="24" /></td>
+			<td><input type="text" id="loginUsername" autocomplete="username" name="loginUsername" value="<?php if (isset($_POST['loginUsername'])) echo htmlspecialchars((string)$_POST['loginUsername']); ?>" size="24" /></td>
 		</tr>
 		<tr>
 			<td><label for="loginPassword"><?php echo $lang['strpassword']; ?></label></td>

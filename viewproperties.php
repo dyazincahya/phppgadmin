@@ -48,13 +48,13 @@
 			echo "<table style=\"width: 100%\">\n";
 			echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strdefinition']}</th>\n";
 			echo "\t\t<td class=\"data1\"><textarea style=\"width: 100%;\" rows=\"20\" cols=\"50\" name=\"formDefinition\">", 
-				htmlspecialchars($_POST['formDefinition']), "</textarea></td>\n\t</tr>\n";
+				htmlspecialchars((string)$_POST['formDefinition']), "</textarea></td>\n\t</tr>\n";
 			echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
 			echo "\t\t<td class=\"data1\"><textarea rows=\"3\" cols=\"32\" name=\"formComment\">", 
-				htmlspecialchars($_POST['formComment']), "</textarea></td>\n\t</tr>\n";
+				htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n\t</tr>\n";
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"save_edit\" />\n";
-			echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars($_REQUEST['view']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
 			echo $misc->form;
 			echo "<input type=\"submit\" value=\"{$lang['stralter']}\" />\n";
 			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
@@ -119,7 +119,7 @@
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
 		echo $misc->form;
 		echo "<input type=\"hidden\" name=\"subject\" value=\"view\" />\n";
-		echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars($_REQUEST['view']), "\" />\n";
+		echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
 		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";
 		echo "</form>\n";
 	}
@@ -200,21 +200,21 @@
 				}
 
 				echo "<tr><td><input name=\"field\" size=\"32\" value=\"",
-					htmlspecialchars($_REQUEST['field']), "\" /></td>";
+					htmlspecialchars((string)$_REQUEST['field']), "\" /></td>";
 				
 				echo "<td>", $misc->printVal($data->formatType($column->fields['type'], $column->fields['atttypmod'])), "</td>";
 				echo "<td><input name=\"default\" size=\"20\" value=\"", 
-					htmlspecialchars($_REQUEST['default']), "\" /></td>";
+					htmlspecialchars((string)$_REQUEST['default']), "\" /></td>";
 				echo "<td><input name=\"comment\" size=\"32\" value=\"", 
-					htmlspecialchars($_REQUEST['comment']), "\" /></td>";
+					htmlspecialchars((string)$_REQUEST['comment']), "\" /></td>";
 				
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"properties\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"2\" />\n";
 				echo $misc->form;
-				echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars($_REQUEST['view']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"column\" value=\"", htmlspecialchars($_REQUEST['column']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"olddefault\" value=\"", htmlspecialchars($_REQUEST['olddefault']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"column\" value=\"", htmlspecialchars((string)$_REQUEST['column']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"olddefault\" value=\"", htmlspecialchars((string)$_REQUEST['olddefault']), "\" />\n";
 				echo "<input type=\"submit\" value=\"{$lang['stralter']}\" />\n";
 				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
@@ -269,7 +269,7 @@
 	            echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
 				echo "<td class=\"data1\">";
 				echo "<input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-					htmlspecialchars($_POST['name']), "\" /></td></tr>\n";
+					htmlspecialchars((string)$_POST['name']), "\" /></td></tr>\n";
 
 				if ($data->isSuperUser()) {
 
@@ -303,10 +303,10 @@
 				echo "<tr><th class=\"data left\">{$lang['strcomment']}</th>\n";
 				echo "<td class=\"data1\">";
 				echo "<textarea rows=\"3\" cols=\"32\" name=\"comment\">",
-	                htmlspecialchars($_POST['comment']), "</textarea></td></tr>\n";
+	                htmlspecialchars((string)$_POST['comment']), "</textarea></td></tr>\n";
 				echo "</table>\n";
 				echo "<input type=\"hidden\" name=\"action\" value=\"alter\" />\n";
-				echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars($_REQUEST['view']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
 				echo $misc->form;
 				echo "<p><input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
 	            echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
