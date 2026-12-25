@@ -2265,6 +2265,7 @@
 			if (is_string($icon)) {
 				global $conf;
 				$path = "images/themes/{$conf['theme']}/{$icon}";
+				if (file_exists($path.'.svg')) return $path.'.svg';
 				if (file_exists($path.'.png')) return $path.'.png';
 				if (file_exists($path.'.gif')) return $path.'.gif';
 				$path = "images/themes/default/{$icon}";

@@ -18,9 +18,13 @@
 	$misc->printTabs('root','intro');
 ?>
 
-<h1><?php echo "$appName $appVersion (PHP ". phpversion() .')' ?></h1>
+<div class="ppa-intro">
+<div class="ppa-hero">
+<h1><?php echo "$appName $appVersion" ?> <span class="ppa-badge">(PHP <?php echo phpversion() ?>)</span></h1>
+<p><?php echo $lang['strintro'] ?></p>
+</div>
 
-<form method="get" action="intro.php">
+<form class="ppa-settings" method="get" action="intro.php">
 <table>
 	<tr class="data1">
 		<th class="data"><?php echo $lang['strlanguage'] ?></th>
@@ -55,8 +59,6 @@
 <noscript><p><input type="submit" value="<?php echo $lang['stralter'] ?>" /></p></noscript>
 </form>
 
-<p><?php echo $lang['strintro'] ?></p>
-
 <ul class="intro">
 	<li><a href="http://phppgadmin.sourceforge.net/"><?php echo $lang['strppahome'] ?></a></li>
 	<li><a href="<?php echo $lang['strpgsqlhome_url'] ?>"><?php echo $lang['strpgsqlhome'] ?></a></li>
@@ -64,6 +66,7 @@
 	<li><a href="<?php echo $lang['strviewfaq_url'] ?>"><?php echo $lang['strviewfaq'] ?></a></li>
 	<li><a target="_top" href="tests/selenium/selenium-lib/core/TestRunner.html?test=..%2F..%2FTestSuite.php&resultsUrl=..%2FpostResults">Selenium tests</a></li>
 </ul>
+</div>
 
 <?php
 	if (isset($_GET['language'])) $_reload_browser = true;

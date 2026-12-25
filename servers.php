@@ -34,6 +34,7 @@
 		
 		$misc->printTabs('root','servers');
 		$misc->printMsg($msg);
+		echo '<div class="ppa-servers">';
 		$group = isset($_GET['group']) ? $_GET['group'] : false;
 		
 		$groups = $misc->getServersGroups(true,$group);
@@ -106,6 +107,7 @@
 		}
 
 		$misc->printTable($servers, $columns, $actions, 'servers-servers', $lang['strnoobjects'], 'svPre');
+		echo '</div>';
 	}
 	
 	function doTree() {
