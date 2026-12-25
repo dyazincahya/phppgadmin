@@ -41,7 +41,7 @@
 				echo "//]]>\n";
 				echo "</script>\n";
 	
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 				// Output table header
 				echo "<tr><th class=\"data\">{$lang['strshow']}</th><th class=\"data\">{$lang['strcolumn']}</th>";
@@ -60,12 +60,12 @@
 					$id = (($i % 2) == 0 ? '1' : '2');
 					echo "<tr class=\"data{$id}\">\n";
 					echo "<td style=\"white-space:nowrap;\">";
-					echo "<input type=\"checkbox\" name=\"show[", htmlspecialchars($attrs->fields['attname']), "]\"",
+					echo "<input class=\"form-check-input\" type=\"checkbox\" name=\"show[", htmlspecialchars((string)$attrs->fields['attname']), "]\"",
 						isset($_REQUEST['show'][$attrs->fields['attname']]) ? ' checked="checked"' : '', " /></td>";
 					echo "<td style=\"white-space:nowrap;\">", $misc->printVal($attrs->fields['attname']), "</td>";
 					echo "<td style=\"white-space:nowrap;\">", $misc->printVal($data->formatType($attrs->fields['type'], $attrs->fields['atttypmod'])), "</td>";
 					echo "<td style=\"white-space:nowrap;\">";
-					echo "<select name=\"ops[{$attrs->fields['attname']}]\">\n";
+					echo "<select class=\"form-select form-select-sm\" name=\"ops[{$attrs->fields['attname']}]\">\n";
 					foreach (array_keys($data->selectOps) as $v) {
 						echo "<option value=\"", htmlspecialchars($v), "\"", ($v == $_REQUEST['ops'][$attrs->fields['attname']]) ? ' selected="selected"' : '', 
 						">", htmlspecialchars($v), "</option>\n";
@@ -78,17 +78,17 @@
 					$attrs->moveNext();
 				}
 				// Select all checkbox
-				echo "<tr><td colspan=\"5\"><input type=\"checkbox\" id=\"selectall\" name=\"selectall\" accesskey=\"a\" onclick=\"javascript:selectAll()\" /><label for=\"selectall\">{$lang['strselectallfields']}</label></td></tr>";
+				echo "<tr><td colspan=\"5\"><input class=\"form-check-input\" type=\"checkbox\" id=\"selectall\" name=\"selectall\" accesskey=\"a\" onclick=\"javascript:selectAll()\" /><label for=\"selectall\">{$lang['strselectallfields']}</label></td></tr>";
 				echo "</table>\n";
 			}
 			else echo "<p>{$lang['strinvalidparam']}</p>\n";
 
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"selectrows\" />\n";
-			echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars($_REQUEST['view']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"subject\" value=\"view\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"select\" accesskey=\"r\" value=\"{$lang['strselect']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"select\" accesskey=\"r\" value=\"{$lang['strselect']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -148,15 +148,15 @@
 			}
 			else {
 				echo "<p>", sprintf($lang['strconfdropview'], $misc->printVal($_REQUEST['view'])), "</p>\n";
-				echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars($_REQUEST['view']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
 			}
 			
 			echo "<input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
 			
 			echo $misc->form;
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		}
 		else {
@@ -250,32 +250,32 @@
 			asort($arrFields);
 			
 			echo "<form action=\"views.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data\">{$lang['strviewname']}</th></tr>";
 			echo "<tr>\n<td class=\"data1\">\n";
 			// View name
-			echo "<input name=\"formView\" value=\"", htmlspecialchars($_REQUEST['formView']), "\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" />\n";
+			echo "<input class=\"form-control form-control-sm\" name=\"formView\" value=\"", htmlspecialchars((string)$_REQUEST['formView']), "\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" />\n";
 			echo "</td>\n</tr>\n";
 			echo "<tr><th class=\"data\">{$lang['strcomment']}</th></tr>";
 			echo "<tr>\n<td class=\"data1\">\n";
 			// View comments
-			echo "<textarea name=\"formComment\" rows=\"3\" cols=\"32\">", 
-				htmlspecialchars($_REQUEST['formComment']), "</textarea>\n";
+			echo "<textarea class=\"form-control form-control-sm\" name=\"formComment\" rows=\"3\" cols=\"32\">", 
+				htmlspecialchars((string)$_REQUEST['formComment']), "</textarea>\n";
 			echo "</td>\n</tr>\n";
 			echo "</table>\n";
 			
 			// Output selector for fields to be retrieved from view
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data\">{$lang['strcolumns']}</th></tr>";
 			echo "<tr>\n<td class=\"data1\">\n";
 			echo GUI::printCombo($arrFields, 'formFields[]', false, '', true);
 			echo "</td>\n</tr>";
-			echo "<tr><td><input type=\"radio\" name=\"dblFldMeth\" id=\"dblFldMeth1\" value=\"rename\" /><label for=\"dblFldMeth1\">{$lang['strrenamedupfields']}</label>";
-			echo "<br /><input type=\"radio\" name=\"dblFldMeth\" id=\"dblFldMeth2\" value=\"drop\" /><label for=\"dblFldMeth2\">{$lang['strdropdupfields']}</label>";
-			echo "<br /><input type=\"radio\" name=\"dblFldMeth\" id=\"dblFldMeth3\" value=\"\" checked=\"checked\" /><label for=\"dblFldMeth3\">{$lang['strerrordupfields']}</label></td></tr></table><br />";
+			echo "<tr><td><input class=\"form-check-input\" type=\"radio\" name=\"dblFldMeth\" id=\"dblFldMeth1\" value=\"rename\" /><label for=\"dblFldMeth1\">{$lang['strrenamedupfields']}</label>";
+			echo "<br /><input class=\"form-check-input\" type=\"radio\" name=\"dblFldMeth\" id=\"dblFldMeth2\" value=\"drop\" /><label for=\"dblFldMeth2\">{$lang['strdropdupfields']}</label>";
+			echo "<br /><input class=\"form-check-input\" type=\"radio\" name=\"dblFldMeth\" id=\"dblFldMeth3\" value=\"\" checked=\"checked\" /><label for=\"dblFldMeth3\">{$lang['strerrordupfields']}</label></td></tr></table><br />";
 			
 			// Output the Linking keys combo boxes
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data\">{$lang['strviewlink']}</th></tr>";
 			$rowClass = 'data1';
 			for ($i = 0; $i < $linkCount; $i++) {
@@ -309,14 +309,14 @@
 
 			// Output additional conditions, note that this portion of the wizard treats the right hand side as literal values 
 			//(not as database objects) so field names will be treated as strings, use the above linking keys section to perform joins
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data\">{$lang['strviewconditions']}</th></tr>";
 			$rowClass = 'data1';
 			for ($i = 0; $i < $linkCount; $i++) {
 				echo "<tr>\n<td class=\"$rowClass\">\n";
 				echo GUI::printCombo($arrFields, "formCondition[$i][field]");
 				echo GUI::printCombo($arrOperators, "formCondition[$i][operator]", false, false);
-				echo "<input type=\"text\" name=\"formCondition[$i][txt]\" />\n";
+				echo "<input class=\"form-control form-control-sm\" type=\"text\" name=\"formCondition[$i][txt]\" />\n";
 				echo "</td>\n</tr>\n";
 				$rowClass = $rowClass == 'data1' ? 'data2' : 'data1';
 			}
@@ -328,8 +328,8 @@
 			}
 			
 			echo $misc->form;
-			echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 	}
@@ -348,7 +348,7 @@
 		$misc->printMsg($msg);
 		
 		echo "<form action=\"views.php\" method=\"post\">\n";
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 		echo "<tr><th class=\"data\">{$lang['strtables']}</th></tr>";		
 		echo "<tr>\n<td class=\"data1\">\n";		
 		
@@ -366,8 +366,8 @@
 		echo "</table>\n";		
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"set_params_create\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strnext']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strnext']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		echo "</form>\n";
 	}
 	
@@ -391,21 +391,21 @@
 		$misc->printMsg($msg);
 		
 		echo "<form action=\"views.php\" method=\"post\">\n";
-		echo "<table style=\"width: 100%\">\n";
+		echo "<table class=\"table table-sm align-middle w-auto\" style=\"width: 100%\">\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-		echo "\t<td class=\"data1\"><input name=\"formView\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
-			htmlspecialchars($_REQUEST['formView']), "\" /></td>\n\t</tr>\n";
+		echo "\t<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formView\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+			htmlspecialchars((string)$_REQUEST['formView']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strdefinition']}</th>\n";
-		echo "\t<td class=\"data1\"><textarea style=\"width:100%;\" rows=\"10\" cols=\"50\" name=\"formDefinition\">", 
-			htmlspecialchars($_REQUEST['formDefinition']), "</textarea></td>\n\t</tr>\n";
+		echo "\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" style=\"width:100%;\" rows=\"10\" cols=\"50\" name=\"formDefinition\">", 
+			htmlspecialchars((string)$_REQUEST['formDefinition']), "</textarea></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-		echo "\t\t<td class=\"data1\"><textarea name=\"formComment\" rows=\"3\" cols=\"32\">", 
-			htmlspecialchars($_REQUEST['formComment']), "</textarea></td>\n\t</tr>\n";
+		echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" name=\"formComment\" rows=\"3\" cols=\"32\">", 
+			htmlspecialchars((string)$_REQUEST['formComment']), "</textarea></td>\n\t</tr>\n";
 		echo "</table>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_create\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		echo "</form>\n";
 	}
 	

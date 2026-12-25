@@ -61,7 +61,7 @@
 				$vals = $data->getEnumValues($typedata->fields['typname']);
 			default:
 				$byval = $data->phpBool($typedata->fields['typbyval']);
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "<tr><th class=\"data left\">{$lang['strname']}</th>\n";
 				echo "<td class=\"data1\">", $misc->printVal($typedata->fields['typname']), "</td></tr>\n";
 				echo "<tr><th class=\"data left\">{$lang['strinputfn']}</th>\n";
@@ -116,12 +116,12 @@
 			echo "<p>", sprintf($lang['strconfdroptype'], $misc->printVal($_REQUEST['type'])), "</p>\n";
 
 			echo "<form action=\"types.php\" method=\"post\">\n";
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
-			echo "<input type=\"hidden\" name=\"type\" value=\"", htmlspecialchars($_REQUEST['type']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"type\" value=\"", htmlspecialchars((string)$_REQUEST['type']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -153,24 +153,24 @@
 				$misc->printMsg($msg);
 				
 				echo "<form action=\"types.php\" method=\"post\">\n";
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-				echo "\t\t<td class=\"data\"><input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
-					htmlspecialchars($_REQUEST['name']), "\" /></td>\n\t</tr>\n";
+				echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+					htmlspecialchars((string)$_REQUEST['name']), "\" /></td>\n\t</tr>\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strnumfields']}</th>\n";
-				echo "\t\t<td class=\"data\"><input name=\"fields\" size=\"5\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
-					htmlspecialchars($_REQUEST['fields']), "\" /></td>\n\t</tr>\n";
+				echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"fields\" size=\"5\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+					htmlspecialchars((string)$_REQUEST['fields']), "\" /></td>\n\t</tr>\n";
 
 				echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-				echo "\t\t<td><textarea name=\"typcomment\" rows=\"3\" cols=\"32\">", 
-					htmlspecialchars($_REQUEST['typcomment']), "</textarea></td>\n\t</tr>\n";
+				echo "\t\t<td><textarea class=\"form-control form-control-sm\" name=\"typcomment\" rows=\"3\" cols=\"32\">", 
+					htmlspecialchars((string)$_REQUEST['typcomment']), "</textarea></td>\n\t</tr>\n";
 
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"create_comp\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"2\" />\n";
 				echo $misc->form;
-				echo "<input type=\"submit\" value=\"{$lang['strnext']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strnext']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 				break;
 			case 2:
@@ -198,7 +198,7 @@
 				echo "<form action=\"types.php\" method=\"post\">\n";
 
 				// Output table header
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "\t<tr><th colspan=\"2\" class=\"data required\">{$lang['strfield']}</th><th colspan=\"2\" class=\"data required\">{$lang['strtype']}</th>";
 				echo"<th class=\"data\">{$lang['strlength']}</th><th class=\"data\">{$lang['strcomment']}</th></tr>\n";
 				
@@ -208,9 +208,9 @@
 					if (!isset($_REQUEST['colcomment'][$i])) $_REQUEST['colcomment'][$i] = '';
 
 					echo "\t<tr>\n\t\t<td>", $i + 1, ".&nbsp;</td>\n";
-					echo "\t\t<td><input name=\"field[{$i}]\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-						htmlspecialchars($_REQUEST['field'][$i]), "\" /></td>\n";
-					echo "\t\t<td>\n\t\t\t<select name=\"type[{$i}]\">\n";
+					echo "\t\t<td><input class=\"form-control form-control-sm\" name=\"field[{$i}]\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+						htmlspecialchars((string)$_REQUEST['field'][$i]), "\" /></td>\n";
+					echo "\t\t<td>\n\t\t\t<select class=\"form-select form-select-sm\" name=\"type[{$i}]\">\n";
 					$types->moveFirst();
 					while (!$types->EOF) {
 						$typname = $types->fields['typname'];
@@ -222,25 +222,25 @@
 					echo "\t\t\t</select>\n\t\t</td>\n";
 					
 					// Output array type selector
-					echo "\t\t<td>\n\t\t\t<select name=\"array[{$i}]\">\n";
+					echo "\t\t<td>\n\t\t\t<select class=\"form-select form-select-sm\" name=\"array[{$i}]\">\n";
 					echo "\t\t\t\t<option value=\"\"", (isset($_REQUEST['array'][$i]) && $_REQUEST['array'][$i] == '') ? ' selected="selected"' : '', "></option>\n";
 					echo "\t\t\t\t<option value=\"[]\"", (isset($_REQUEST['array'][$i]) && $_REQUEST['array'][$i] == '[]') ? ' selected="selected"' : '', ">[ ]</option>\n";
 					echo "\t\t\t</select>\n\t\t</td>\n";
 					
-					echo "\t\t<td><input name=\"length[{$i}]\" size=\"10\" value=\"", 
-						htmlspecialchars($_REQUEST['length'][$i]), "\" /></td>\n";
-					echo "\t\t<td><input name=\"colcomment[{$i}]\" size=\"40\" value=\"", 
-						htmlspecialchars($_REQUEST['colcomment'][$i]), "\" /></td>\n\t</tr>\n";
+					echo "\t\t<td><input class=\"form-control form-control-sm\" name=\"length[{$i}]\" size=\"10\" value=\"", 
+						htmlspecialchars((string)$_REQUEST['length'][$i]), "\" /></td>\n";
+					echo "\t\t<td><input class=\"form-control form-control-sm\" name=\"colcomment[{$i}]\" size=\"40\" value=\"", 
+						htmlspecialchars((string)$_REQUEST['colcomment'][$i]), "\" /></td>\n\t</tr>\n";
 				}	
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"create_comp\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"3\" />\n";
 				echo $misc->form;
-				echo "<input type=\"hidden\" name=\"name\" value=\"", htmlspecialchars($_REQUEST['name']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"fields\" value=\"", htmlspecialchars($_REQUEST['fields']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"typcomment\" value=\"", htmlspecialchars($_REQUEST['typcomment']), "\" />\n";
-				echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input type=\"hidden\" name=\"name\" value=\"", htmlspecialchars((string)$_REQUEST['name']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"fields\" value=\"", htmlspecialchars((string)$_REQUEST['fields']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"typcomment\" value=\"", htmlspecialchars((string)$_REQUEST['typcomment']), "\" />\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 								
 				break;
@@ -301,24 +301,24 @@
 				$misc->printMsg($msg);
 				
 				echo "<form action=\"types.php\" method=\"post\">\n";
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-				echo "\t\t<td class=\"data\"><input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
-					htmlspecialchars($_REQUEST['name']), "\" /></td>\n\t</tr>\n";
+				echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+					htmlspecialchars((string)$_REQUEST['name']), "\" /></td>\n\t</tr>\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strnumvalues']}</th>\n";
-				echo "\t\t<td class=\"data\"><input name=\"values\" size=\"5\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
-					htmlspecialchars($_REQUEST['values']), "\" /></td>\n\t</tr>\n";
+				echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"values\" size=\"5\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+					htmlspecialchars((string)$_REQUEST['values']), "\" /></td>\n\t</tr>\n";
 
 				echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-				echo "\t\t<td><textarea name=\"typcomment\" rows=\"3\" cols=\"32\">", 
-					htmlspecialchars($_REQUEST['typcomment']), "</textarea></td>\n\t</tr>\n";
+				echo "\t\t<td><textarea class=\"form-control form-control-sm\" name=\"typcomment\" rows=\"3\" cols=\"32\">", 
+					htmlspecialchars((string)$_REQUEST['typcomment']), "</textarea></td>\n\t</tr>\n";
 
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"create_enum\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"2\" />\n";
 				echo $misc->form;
-				echo "<input type=\"submit\" value=\"{$lang['strnext']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strnext']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 				break;
 			case 2:
@@ -344,25 +344,25 @@
 				echo "<form action=\"types.php\" method=\"post\">\n";
 
 				// Output table header
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "\t<tr><th colspan=\"2\" class=\"data required\">{$lang['strvalue']}</th></tr>\n";
 				
 				for ($i = 0; $i < $_REQUEST['values']; $i++) {
 					if (!isset($_REQUEST['value'][$i])) $_REQUEST['value'][$i] = '';
 
 					echo "\t<tr>\n\t\t<td>", $i + 1, ".&nbsp;</td>\n";
-					echo "\t\t<td><input name=\"value[{$i}]\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-						htmlspecialchars($_REQUEST['value'][$i]), "\" /></td>\n\t</tr>\n";
+					echo "\t\t<td><input class=\"form-control form-control-sm\" name=\"value[{$i}]\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+						htmlspecialchars((string)$_REQUEST['value'][$i]), "\" /></td>\n\t</tr>\n";
 				}	
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"create_enum\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"3\" />\n";
 				echo $misc->form;
-				echo "<input type=\"hidden\" name=\"name\" value=\"", htmlspecialchars($_REQUEST['name']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"values\" value=\"", htmlspecialchars($_REQUEST['values']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"typcomment\" value=\"", htmlspecialchars($_REQUEST['typcomment']), "\" />\n";
-				echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input type=\"hidden\" name=\"name\" value=\"", htmlspecialchars((string)$_REQUEST['name']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"values\" value=\"", htmlspecialchars((string)$_REQUEST['values']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"typcomment\" value=\"", htmlspecialchars((string)$_REQUEST['typcomment']), "\" />\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 
 				break;
@@ -428,60 +428,60 @@
 		$misc->printMsg($msg);
 
 		echo "<form action=\"types.php\" method=\"post\">\n";
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 		echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"typname\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-			htmlspecialchars($_POST['typname']), "\" /></td></tr>\n";
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"typname\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			htmlspecialchars((string)$_POST['typname']), "\" /></td></tr>\n";
 		echo "<tr><th class=\"data left required\">{$lang['strinputfn']}</th>\n";
-		echo "<td class=\"data1\"><select name=\"typin\">";
+		echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"typin\">";
 		while (!$funcs->EOF) {
-			$proname = htmlspecialchars($funcs->fields['proname']);
+			$proname = htmlspecialchars((string)$funcs->fields['proname']);
 			echo "<option value=\"{$proname}\"",
 				($proname == $_POST['typin']) ? ' selected="selected"' : '', ">{$proname}</option>\n";
 			$funcs->moveNext();
 		}
 		echo "</select></td></tr>\n";
 		echo "<tr><th class=\"data left required\">{$lang['stroutputfn']}</th>\n";
-		echo "<td class=\"data1\"><select name=\"typout\">";
+		echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"typout\">";
 		$funcs->moveFirst();
 		while (!$funcs->EOF) {
-			$proname = htmlspecialchars($funcs->fields['proname']);
+			$proname = htmlspecialchars((string)$funcs->fields['proname']);
 			echo "<option value=\"{$proname}\"",
 				($proname == $_POST['typout']) ? ' selected="selected"' : '', ">{$proname}</option>\n";
 			$funcs->moveNext();
 		}
 		echo "</select></td></tr>\n";
 		echo "<tr><th class=\"data left" . (version_compare($data->major_version, '7.4', '<') ? ' required' : '') . "\">{$lang['strlength']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"typlen\" size=\"8\" value=\"",
-			htmlspecialchars($_POST['typlen']), "\" /></td></tr>";
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"typlen\" size=\"8\" value=\"",
+			htmlspecialchars((string)$_POST['typlen']), "\" /></td></tr>";
 		echo "<tr><th class=\"data left\">{$lang['strdefault']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"typdef\" size=\"8\" value=\"",
-			htmlspecialchars($_POST['typdef']), "\" /></td></tr>";
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"typdef\" size=\"8\" value=\"",
+			htmlspecialchars((string)$_POST['typdef']), "\" /></td></tr>";
 		echo "<tr><th class=\"data left\">{$lang['strelement']}</th>\n";
-		echo "<td class=\"data1\"><select name=\"typelem\">";
+		echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"typelem\">";
 		echo "<option value=\"\"></option>\n";
 		while (!$types->EOF) {
-			$currname = htmlspecialchars($types->fields['typname']);
+			$currname = htmlspecialchars((string)$types->fields['typname']);
 			echo "<option value=\"{$currname}\"",
 				($currname == $_POST['typelem']) ? ' selected="selected"' : '', ">{$currname}</option>\n";
 			$types->moveNext();
 		}
 		echo "</select></td></tr>\n";
 		echo "<tr><th class=\"data left\">{$lang['strdelimiter']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"typdelim\" size=\"1\" maxlength=\"1\" value=\"",
-			htmlspecialchars($_POST['typdelim']), "\" /></td></tr>";
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"typdelim\" size=\"1\" maxlength=\"1\" value=\"",
+			htmlspecialchars((string)$_POST['typdelim']), "\" /></td></tr>";
 		echo "<tr><th class=\"data left\"><label for=\"typbyval\">{$lang['strpassbyval']}</label></th>\n";
-		echo "<td class=\"data1\"><input type=\"checkbox\" id=\"typbyval\" name=\"typbyval\"", 
+		echo "<td class=\"data1\"><input class=\"form-check-input\" type=\"checkbox\" id=\"typbyval\" name=\"typbyval\"", 
 			isset($_POST['typbyval']) ? ' checked="checked"' : '', " /></td></tr>";
 		echo "<tr><th class=\"data left\">{$lang['stralignment']}</th>\n";
-		echo "<td class=\"data1\"><select name=\"typalign\">";
+		echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"typalign\">";
 		foreach ($data->typAligns as $v) {
 			echo "<option value=\"{$v}\"",
 				($v == $_POST['typalign']) ? ' selected="selected"' : '', ">{$v}</option>\n";
 		}
 		echo "</select></td></tr>\n";
 		echo "<tr><th class=\"data left\">{$lang['strstorage']}</th>\n";
-		echo "<td class=\"data1\"><select name=\"typstorage\">";
+		echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"typstorage\">";
 		foreach ($data->typStorages as $v) {
 			echo "<option value=\"{$v}\"",
 				($v == $_POST['typstorage']) ? ' selected="selected"' : '', ">{$v}</option>\n";
@@ -490,8 +490,8 @@
 		echo "</table>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_create\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		echo "</form>\n";
 	}
 	

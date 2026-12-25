@@ -313,8 +313,8 @@
 		if (isset($msg)) $misc->printMsg($msg);
 
 		echo "<form action=\"dataexport.php\" method=\"post\" data-async=\"export\">\n";
-		echo "<table>\n";
-		echo "<tr><th class=\"data\">{$lang['strformat']}:</th><td><select name=\"d_format\">\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
+		echo "<tr><th class=\"data\">{$lang['strformat']}:</th><td><select class=\"form-select form-select-sm\" name=\"d_format\">\n";
 		// COPY and SQL require a table
 		if (isset($_REQUEST['table'])) {
 			echo "<option value=\"copy\">COPY</option>\n";
@@ -328,20 +328,20 @@
 		echo "</table>\n";
 
 		echo "<h3>{$lang['stroptions']}</h3>\n";
-		echo "<p><input type=\"radio\" id=\"output1\" name=\"output\" value=\"show\" checked=\"checked\" /><label for=\"output1\">{$lang['strshow']}</label>\n";
-		echo "<br/><input type=\"radio\" id=\"output2\" name=\"output\" value=\"download\" /><label for=\"output2\">{$lang['strdownload']}</label></p>\n";
+		echo "<p><input class=\"form-check-input\" type=\"radio\" id=\"output1\" name=\"output\" value=\"show\" checked=\"checked\" /><label for=\"output1\">{$lang['strshow']}</label>\n";
+		echo "<br/><input class=\"form-check-input\" type=\"radio\" id=\"output2\" name=\"output\" value=\"download\" /><label for=\"output2\">{$lang['strdownload']}</label></p>\n";
 
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
 		echo "<input type=\"hidden\" name=\"what\" value=\"dataonly\" />\n";
 		if (isset($_REQUEST['table'])) {
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 		}
 		echo "<input type=\"hidden\" name=\"query\" value=\"", htmlspecialchars(urlencode($_REQUEST['query'])), "\" />\n";
 		if (isset($_REQUEST['search_path'])) {
-			echo "<input type=\"hidden\" name=\"search_path\" value=\"", htmlspecialchars($_REQUEST['search_path']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"search_path\" value=\"", htmlspecialchars((string)$_REQUEST['search_path']), "\" />\n";
 		}
 		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";
 		echo "</form>\n";
 		
 		$misc->printFooter();

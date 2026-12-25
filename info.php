@@ -39,12 +39,12 @@
 				&& $parents->recordCount() == 0 && $children->recordCount() == 0
 				&& ($tablestatstups->recordCount() == 0 && $tablestatsio->recordCount() == 0
 				&& $indexstatstups->recordCount() == 0 && $indexstatsio->recordCount() == 0)) {
-			$misc->printMsg($lang['strnoinfo']);
+			$misc->printEmpty($lang['strnoinfo']);
 		}
 		else {
 			// Referring foreign tables
 			if ($referrers !== -99 && $referrers->recordCount() > 0) {
-				echo "<h3>{$lang['strreferringtables']}</h3>\n";
+				echo "<h2 class=\"h6 fw-semibold mt-3\">{$lang['strreferringtables']}</h2>\n";
 
 				$columns = array (
 					'schema' => array (
@@ -88,7 +88,7 @@
 			
 			// Parent tables
 			if ($parents->recordCount() > 0) {
-				echo "<h3>{$lang['strparenttables']}</h3>\n";
+				echo "<h2 class=\"h6 fw-semibold mt-3\">{$lang['strparenttables']}</h2>\n";
 
 				$columns = array (
 					'schema' => array (
@@ -124,7 +124,7 @@
 	
 			// Child tables
 			if ($children->recordCount() > 0) {
-				echo "<h3>{$lang['strchildtables']}</h3>\n";
+				echo "<h2 class=\"h6 fw-semibold mt-3\">{$lang['strchildtables']}</h2>\n";
 
 				$columns = array (
 					'schema' => array (
@@ -159,170 +159,85 @@
 
 			}
 
-			// Row performance
+			// Row activity
 			if ($tablestatstups->recordCount() > 0) {
-				echo "<h3>{$lang['strrowperf']}</h3>\n";
-
-				echo "<table>\n";
-				echo "\t<tr>\n";
-				echo "\t\t<th class=\"data\" colspan=\"2\">{$lang['strsequential']}</th>\n";
-				echo "\t\t<th class=\"data\" colspan=\"2\">{$lang['strindex']}</th>\n";
-				echo "\t\t<th class=\"data\" colspan=\"3\">{$lang['strrows2']}</th>\n";
-				echo "\t</tr>\n";
-				echo "\t<tr>\n";
-				echo "\t\t<th class=\"data\">{$lang['strscan']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strread']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strscan']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strfetch']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strinsert']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strupdate']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strdelete']}</th>\n";
-				echo "\t</tr>\n";
-				$i = 0;
-				
-				while (!$tablestatstups->EOF) {
-					$id = ( ($i % 2 ) == 0 ? '1' : '2' );
-					echo "\t<tr class=\"data{$id}\">\n";
-					echo "\t\t<td>", $misc->printVal($tablestatstups->fields['seq_scan'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatstups->fields['seq_tup_read'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatstups->fields['idx_scan'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatstups->fields['idx_tup_fetch'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatstups->fields['n_tup_ins'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatstups->fields['n_tup_upd'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatstups->fields['n_tup_del'], 'int4', $shownull), "</td>\n";
-					echo "\t</tr>\n";
-					$tablestatstups->movenext();
-					$i++;
-				}
-	
-				echo "</table>\n";
+				$row = $tablestatstups->fields;
+				echo "<h2 class=\"h6 fw-semibold mt-4\">{$lang['strrowperf']}</h2>\n";
+				echo "<div class=\"ppa-stats\">\n";
+				printStatGroup($lang['strsequential'], array(
+					$lang['strscan'] => $row['seq_scan'], $lang['strread'] => $row['seq_tup_read']));
+				printStatGroup($lang['strindex'], array(
+					$lang['strscan'] => $row['idx_scan'], $lang['strfetch'] => $row['idx_tup_fetch']));
+				printStatGroup($lang['strrows2'], array(
+					$lang['strinsert'] => $row['n_tup_ins'], $lang['strupdate'] => $row['n_tup_upd'], $lang['strdelete'] => $row['n_tup_del']));
+				echo "</div>\n";
 			}
 
-			// I/O performance
+			// I/O: how much of what was read came from the cache
 			if ($tablestatsio->recordCount() > 0) {
-				echo "<h3>{$lang['strioperf']}</h3>\n";
-
-				echo "<table>\n";
-				echo "\t<tr>\n";
-				echo "\t\t<th class=\"data\" colspan=\"3\">{$lang['strheap']}</th>\n";
-				echo "\t\t<th class=\"data\" colspan=\"3\">{$lang['strindex']}</th>\n";
-				echo "\t\t<th class=\"data\" colspan=\"3\">{$lang['strtoast']}</th>\n";
-				echo "\t\t<th class=\"data\" colspan=\"3\">{$lang['strtoastindex']}</th>\n";
-				echo "\t</tr>\n";
-				echo "\t<tr>\n";
-				echo "\t\t<th class=\"data\">{$lang['strdisk']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strcache']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strpercent']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strdisk']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strcache']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strpercent']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strdisk']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strcache']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strpercent']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strdisk']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strcache']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strpercent']}</th>\n";
-				echo "\t</tr>\n";
-				$i = 0;
-				
-				while (!$tablestatsio->EOF) {
-					$id = ( ($i % 2 ) == 0 ? '1' : '2' );
-					echo "\t<tr class=\"data{$id}\">\n";
-
-					$total = $tablestatsio->fields['heap_blks_hit'] + $tablestatsio->fields['heap_blks_read'];
-					if ($total > 0)	$percentage = round(($tablestatsio->fields['heap_blks_hit'] / $total) * 100);
-					else $percentage = 0;
-					echo "\t\t<td>", $misc->printVal($tablestatsio->fields['heap_blks_read'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatsio->fields['heap_blks_hit'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>({$percentage}{$lang['strpercent']})</td>\n";
-
-					$total = $tablestatsio->fields['idx_blks_hit'] + $tablestatsio->fields['idx_blks_read'];
-					if ($total > 0)	$percentage = round(($tablestatsio->fields['idx_blks_hit'] / $total) * 100);
-					else $percentage = 0;
-					echo "\t\t<td>", $misc->printVal($tablestatsio->fields['idx_blks_read'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatsio->fields['idx_blks_hit'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>({$percentage}{$lang['strpercent']})</td>\n";
-
-					$total = $tablestatsio->fields['toast_blks_hit'] + $tablestatsio->fields['toast_blks_read'];
-					if ($total > 0)	$percentage = round(($tablestatsio->fields['toast_blks_hit'] / $total) * 100);
-					else $percentage = 0;
-					echo "\t\t<td>", $misc->printVal($tablestatsio->fields['toast_blks_read'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatsio->fields['toast_blks_hit'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>({$percentage}{$lang['strpercent']})</td>\n";
-
-					$total = $tablestatsio->fields['tidx_blks_hit'] + $tablestatsio->fields['tidx_blks_read'];
-					if ($total > 0)	$percentage = round(($tablestatsio->fields['tidx_blks_hit'] / $total) * 100);
-					else $percentage = 0;
-					echo "\t\t<td>", $misc->printVal($tablestatsio->fields['tidx_blks_read'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($tablestatsio->fields['tidx_blks_hit'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>({$percentage}{$lang['strpercent']})</td>\n";
-					echo "\t</tr>\n";
-					$tablestatsio->movenext();
-					$i++;
+				$row = $tablestatsio->fields;
+				echo "<h2 class=\"h6 fw-semibold mt-4\">{$lang['strioperf']}</h2>\n";
+				echo "<div class=\"ppa-stat-table\">\n<table class=\"table table-sm align-middle mb-0\">\n";
+				echo "<thead><tr><th></th><th class=\"text-end\">{$lang['strdisk']}</th><th class=\"text-end\">{$lang['strcache']}</th><th>{$lang['strhitrate']}</th></tr></thead>\n<tbody>\n";
+				$areas = array('heap' => $lang['strheap'], 'idx' => $lang['strindex'], 'toast' => $lang['strtoast'], 'tidx' => $lang['strtoastindex']);
+				foreach ($areas as $key => $title) {
+					echo "<tr><th scope=\"row\" class=\"fw-normal\">{$title}</th>";
+					echo "<td class=\"text-end\">", formatStat($row["{$key}_blks_read"]), "</td>";
+					echo "<td class=\"text-end\">", formatStat($row["{$key}_blks_hit"]), "</td>";
+					echo "<td>", hitRate($row["{$key}_blks_read"], $row["{$key}_blks_hit"]), "</td></tr>\n";
 				}
-	
-				echo "</table>\n";
+				echo "</tbody>\n</table>\n</div>\n";
 			}
 
-			// Index row performance
-			if ($indexstatstups->recordCount() > 0) {
-				echo "<h3>{$lang['stridxrowperf']}</h3>\n";
-
-				echo "<table>\n";
-				echo "\t<tr>\n";
-				echo "\t\t<th class=\"data\">{$lang['strindex']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strscan']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strread']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strfetch']}</th>\n";
-				echo "\t</tr>\n";
-				$i = 0;
-				
-				while (!$indexstatstups->EOF) {
-					$id = ( ($i % 2 ) == 0 ? '1' : '2' );
-					echo "\t<tr class=\"data{$id}\">\n";
-					echo "\t\t<td>", $misc->printVal($indexstatstups->fields['indexrelname']), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($indexstatstups->fields['idx_scan'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($indexstatstups->fields['idx_tup_read'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($indexstatstups->fields['idx_tup_fetch'], 'int4', $shownull), "</td>\n";
-					echo "\t</tr>\n";
-					$indexstatstups->movenext();
-					$i++;
+			// Indexes: row activity and I/O of each in one table
+			if ($indexstatstups->recordCount() > 0 || $indexstatsio->recordCount() > 0) {
+				$indexes = array();
+				foreach (array($indexstatstups, $indexstatsio) as $stats) {
+					while (!$stats->EOF) {
+						$name = $stats->fields['indexrelname'];
+						$indexes[$name] = (isset($indexes[$name]) ? $indexes[$name] : array()) + $stats->fields;
+						$stats->movenext();
+					}
 				}
-	
-				echo "</table>\n";
-			}
 
-			// Index I/0 performance
-			if ($indexstatsio->recordCount() > 0) {
-				echo "<h3>{$lang['stridxioperf']}</h3>\n";
-
-				echo "<table>\n";
-				echo "\t<tr>\n";
-				echo "\t\t<th class=\"data\">{$lang['strindex']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strdisk']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strcache']}</th>\n";
-				echo "\t\t<th class=\"data\">{$lang['strpercent']}</th>\n";
-				echo "\t</tr>\n";
-				$i = 0;
-				
-				while (!$indexstatsio->EOF) {
-					$id = ( ($i % 2 ) == 0 ? '1' : '2' );
-					echo "\t<tr class=\"data{$id}\">\n";
-					$total = $indexstatsio->fields['idx_blks_hit'] + $indexstatsio->fields['idx_blks_read'];
-					if ($total > 0)	$percentage = round(($indexstatsio->fields['idx_blks_hit'] / $total) * 100);
-					else $percentage = 0;
-					echo "\t\t<td>", $misc->printVal($indexstatsio->fields['indexrelname']), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($indexstatsio->fields['idx_blks_read'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>", $misc->printVal($indexstatsio->fields['idx_blks_hit'], 'int4', $shownull), "</td>\n";
-					echo "\t\t<td>({$percentage}{$lang['strpercent']})</td>\n";
-					echo "\t</tr>\n";
-					$indexstatsio->movenext();
-					$i++;
+				echo "<h2 class=\"h6 fw-semibold mt-4\">{$lang['strindexes']}</h2>\n";
+				echo "<div class=\"ppa-stat-table ppa-stat-table-wide\">\n<table class=\"table table-sm align-middle mb-0\">\n<thead><tr><th>{$lang['strindex']}</th>";
+				foreach (array('strscan', 'strread', 'strfetch', 'strdisk', 'strcache') as $key)
+					echo "<th class=\"text-end\">{$lang[$key]}</th>";
+				echo "<th>{$lang['strhitrate']}</th></tr></thead>\n<tbody>\n";
+				foreach ($indexes as $name => $row) {
+					echo "<tr><th scope=\"row\" class=\"fw-normal\">", $misc->copyable($misc->printVal($name), $name), "</th>";
+					foreach (array('idx_scan', 'idx_tup_read', 'idx_tup_fetch', 'idx_blks_read', 'idx_blks_hit') as $key)
+						echo "<td class=\"text-end\">", formatStat(isset($row[$key]) ? $row[$key] : null), "</td>";
+					echo "<td>", hitRate(isset($row['idx_blks_read']) ? $row['idx_blks_read'] : null, isset($row['idx_blks_hit']) ? $row['idx_blks_hit'] : null), "</td></tr>\n";
 				}
-	
-				echo "</table>\n";
+				echo "</tbody>\n</table>\n</div>\n";
 			}
 		}
+	}
+
+	/* A counter from pg_stat_*; a dash where the server has none. */
+	function formatStat($value) {
+		return ($value === null || $value === '') ? '<span class="text-secondary">&ndash;</span>' : number_format((float)$value);
+	}
+
+	function printStatGroup($title, $values) {
+		echo "<section class=\"card ppa-stat\">\n<h3 class=\"card-header\">{$title}</h3>\n<dl class=\"card-body\">\n";
+		foreach ($values as $label => $value)
+			echo "<div><dt>{$label}</dt><dd>", formatStat($value), "</dd></div>\n";
+		echo "</dl>\n</section>\n";
+	}
+
+	/* Share of block reads answered by the cache. Nothing read is not 0%. */
+	function hitRate($read, $hit) {
+		global $lang;
+
+		$total = (float)$read + (float)$hit;
+		if ($total == 0) return "<span class=\"small text-secondary\">{$lang['strnoreads']}</span>";
+
+		$rate = round((float)$hit / $total * 100);
+		return "<div class=\"ppa-rate\"><div class=\"progress\" role=\"progressbar\" aria-label=\"{$lang['strhitrate']}\" aria-valuenow=\"{$rate}\" aria-valuemin=\"0\" aria-valuemax=\"100\">"
+			. "<div class=\"progress-bar\" style=\"width: {$rate}%\"></div></div><span>{$rate}%</span></div>";
 	}
 
 	$misc->printHeader($lang['strtables'] . ' - ' . $_REQUEST['table'] . ' - ' . $lang['strinfo']);

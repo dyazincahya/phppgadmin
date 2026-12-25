@@ -38,13 +38,13 @@
 			
 			echo "<form action=\"tablespaces.php\" method=\"post\">\n";
 			echo $misc->form;
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
 			echo "<td class=\"data1\">";
-			echo "<input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
-				htmlspecialchars($_POST['name']), "\" /></td></tr>\n";
+			echo "<input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+				htmlspecialchars((string)$_POST['name']), "\" /></td></tr>\n";
 			echo "<tr><th class=\"data left required\">{$lang['strowner']}</th>\n";
-			echo "<td class=\"data1\"><select name=\"owner\">";
+			echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"owner\">";
 			while (!$users->EOF) {
 				$uname = $users->fields['usename'];
 				echo "<option value=\"", htmlspecialchars($uname), "\"",
@@ -55,17 +55,17 @@
 			if ($data->hasSharedComments()){
 				echo "<tr><th class=\"data left\">{$lang['strcomment']}</th>\n";
 				echo "<td class=\"data1\">";
-				echo "<textarea rows=\"3\" cols=\"32\" name=\"comment\">",
-					htmlspecialchars($_POST['comment']), "</textarea></td></tr>\n";
+				echo "<textarea class=\"form-control form-control-sm\" rows=\"3\" cols=\"32\" name=\"comment\">",
+					htmlspecialchars((string)$_POST['comment']), "</textarea></td></tr>\n";
 			}
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"save_edit\" />\n";
-			echo "<input type=\"hidden\" name=\"tablespace\" value=\"", htmlspecialchars($_REQUEST['tablespace']), "\" />\n";
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input type=\"hidden\" name=\"tablespace\" value=\"", htmlspecialchars((string)$_REQUEST['tablespace']), "\" />\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 	}
 
 	/** 
@@ -108,9 +108,9 @@
 			echo "<form action=\"tablespaces.php\" method=\"post\">\n";
 			echo $misc->form;
 			echo "<input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
-			echo "<input type=\"hidden\" name=\"tablespace\" value=\"", htmlspecialchars($_REQUEST['tablespace']), "\" />\n";
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<input type=\"hidden\" name=\"tablespace\" value=\"", htmlspecialchars((string)$_REQUEST['tablespace']), "\" />\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		}
 		else {
@@ -145,11 +145,11 @@
 
 		echo "<form action=\"tablespaces.php\" method=\"post\">\n";
 		echo $misc->form;
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-		echo "\t\t<td class=\"data1\"><input size=\"32\" name=\"formSpcname\" maxlength=\"{$data->_maxNameLen}\" value=\"", htmlspecialchars($_POST['formSpcname']), "\" /></td>\n\t</tr>\n";
+		echo "\t\t<td class=\"data1\"><input class=\"form-control form-control-sm\" size=\"32\" name=\"formSpcname\" maxlength=\"{$data->_maxNameLen}\" value=\"", htmlspecialchars((string)$_POST['formSpcname']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strowner']}</th>\n";
-		echo "\t\t<td class=\"data1\"><select name=\"formOwner\">\n";
+		echo "\t\t<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"formOwner\">\n";
 		while (!$users->EOF) {
 			$uname = $users->fields['usename'];
 			echo "\t\t\t<option value=\"", htmlspecialchars($uname), "\"",
@@ -158,17 +158,17 @@
 		}
 		echo "\t\t</select></td>\n\t</tr>\n";				
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strlocation']}</th>\n";
-		echo "\t\t<td class=\"data1\"><input size=\"32\" name=\"formLoc\" value=\"", htmlspecialchars($_POST['formLoc']), "\" /></td>\n\t</tr>\n";
+		echo "\t\t<td class=\"data1\"><input class=\"form-control form-control-sm\" size=\"32\" name=\"formLoc\" value=\"", htmlspecialchars((string)$_POST['formLoc']), "\" /></td>\n\t</tr>\n";
 		// Comments (if available)
 		if ($data->hasSharedComments()) {
 			echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-			echo "\t\t<td><textarea name=\"formComment\" rows=\"3\" cols=\"32\">", 
-				htmlspecialchars($_POST['formComment']), "</textarea></td>\n\t</tr>\n";
+			echo "\t\t<td><textarea class=\"form-control form-control-sm\" name=\"formComment\" rows=\"3\" cols=\"32\">", 
+				htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n\t</tr>\n";
 		}
 		echo "</table>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_create\" />\n";
-		echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		echo "</form>\n";
 	}
 	

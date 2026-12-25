@@ -206,11 +206,11 @@
 		function setForm() {
 			$this->form = '';
 			if (isset($_REQUEST['server'])) {
-				$this->form .= "<input type=\"hidden\" name=\"server\" value=\"" . htmlspecialchars($_REQUEST['server']) . "\" />\n";
+				$this->form .= "<input type=\"hidden\" name=\"server\" value=\"" . htmlspecialchars((string)$_REQUEST['server']) . "\" />\n";
 				if (isset($_REQUEST['database'])) {
-					$this->form .= "<input type=\"hidden\" name=\"database\" value=\"" . htmlspecialchars($_REQUEST['database']) . "\" />\n";
+					$this->form .= "<input type=\"hidden\" name=\"database\" value=\"" . htmlspecialchars((string)$_REQUEST['database']) . "\" />\n";
 					if (isset($_REQUEST['schema'])) {
-						$this->form .= "<input type=\"hidden\" name=\"schema\" value=\"" . htmlspecialchars($_REQUEST['schema']) . "\" />\n";
+						$this->form .= "<input type=\"hidden\" name=\"schema\" value=\"" . htmlspecialchars((string)$_REQUEST['schema']) . "\" />\n";
 					}
 				}
 			}
@@ -394,7 +394,7 @@
 				$lines = explode("\n", $str);
 				$num = count($lines);
 				if ($num > 0) {
-					$temp = "<table>\n<tr><td class=\"{$class}\" style=\"vertical-align: top; padding-right: 10px;\"><pre class=\"{$class}\">";
+					$temp = "<table class=\"table table-sm align-middle w-auto\">\n<tr><td class=\"{$class}\" style=\"vertical-align: top; padding-right: 10px;\"><pre class=\"{$class}\">";
 					for ($i = 1; $i <= $num; $i++) {
 						$temp .= $i . "\n";
 					}
@@ -439,9 +439,140 @@
 		function printTitle($title, $help = null) {
 			global $data, $lang;
 
-			echo "<h2>";
+			echo "<h2 class=\"h4 mb-3\">";
 			$this->printHelp($title, $help);
 			echo "</h2>\n";
+		}
+
+		/**
+		 * A value with an inline copy button (js/ui.js)
+		 * @param $html What is shown, already escaped
+		 * @param $value What gets copied, raw
+		 * @param $focusable False where there are too many to tab through
+		 */
+		function copyable($html, $value, $focusable = true) {
+			global $lang;
+
+			if ($value === null || $value === '') return $html;
+
+			$tag = preg_match('/^<(div|pre|table)\b/', $html) ? 'div' : 'span';
+			return "<{$tag} class=\"ppa-copy\">{$html}<button type=\"button\" class=\"ppa-copy-btn\""
+				. ($focusable ? '' : ' tabindex="-1"')
+				. " data-copy=\"" . htmlspecialchars((string)$value, ENT_QUOTES) . "\""
+				. " title=\"{$lang['strcopy']}\" aria-label=\"{$lang['strcopy']}\"></button></{$tag}>";
+		}
+
+		/**
+		 * The state shown when there is nothing to list
+		 * @param $title What is missing, already escaped
+		 * @param $options 'description' (escaped), 'command' (raw SQL, copyable),
+		 *        'actions' (printLink arrays), 'size' (sm, base, lg)
+		 */
+		function printEmpty($title, $options = array()) {
+			$size = isset($options['size']) ? $options['size'] : 'base';
+
+			echo "<div class=\"ppa-empty ppa-empty-{$size}\">\n";
+			echo "<span class=\"ppa-empty-icon\" aria-hidden=\"true\"></span>\n";
+			echo "<h3 class=\"ppa-empty-title\">{$title}</h3>\n";
+			if (isset($options['description']))
+				echo "<p class=\"ppa-empty-description\">{$options['description']}</p>\n";
+			if (isset($options['command'])) {
+				$command = htmlspecialchars($options['command']);
+				echo "<div class=\"ppa-command\">", $this->copyable("<code>{$command}</code>", $options['command']), "</div>\n";
+			}
+			if (!empty($options['actions'])) {
+				echo "<div class=\"ppa-empty-actions\">\n";
+				foreach ($options['actions'] as $action) $this->printLink($action);
+				echo "</div>\n";
+			}
+			echo "</div>\n";
+		}
+
+		/**
+		 * The export form of a server, database, schema, table or view.
+		 * @param $script Page that produces the dump
+		 * @param $choices Keys 'data', 'structure', 'both'; each an array with
+		 *        'formats' (value => label), 'clean' and 'oids' (booleans)
+		 * @param $hidden Request fields identifying what to export
+		 * @param $gzip Offer a compressed download
+		 */
+		function printExportForm($script, $choices, $hidden, $gzip = false) {
+			global $lang;
+
+			$kinds = array(
+				'data' => array('what1', 'dataonly', 'd', $lang['strdataonly'], $lang['strexportdatahint']),
+				'structure' => array('what2', 'structureonly', 's', $lang['strstructureonly'], $lang['strexportstructurehint']),
+				'both' => array('what3', 'structureanddata', 'sd', $lang['strstructureanddata'], $lang['strexportbothhint']),
+			);
+
+			echo "<form class=\"ppa-export card\" action=\"{$script}\" method=\"post\" data-async=\"export\">\n<div class=\"card-body\">\n";
+			echo "<fieldset>\n<legend>{$lang['strexportwhat']}</legend>\n<div class=\"ppa-choices\">\n";
+			$checked = ' checked="checked"';
+			foreach ($choices as $kind => $choice) {
+				list($id, $value, , $title, $hint) = $kinds[$kind];
+				echo "<label class=\"ppa-choice\" for=\"{$id}\"><input class=\"form-check-input\" type=\"radio\" id=\"{$id}\" name=\"what\" value=\"{$value}\"{$checked} />",
+					"<span><span class=\"fw-semibold d-block\">{$title}</span><span class=\"small text-secondary\">{$hint}</span></span></label>\n";
+				$checked = '';
+			}
+			echo "</div>\n</fieldset>\n";
+
+			// only the options of the chosen kind are shown (global.css)
+			foreach ($choices as $kind => $choice) {
+				list($id, , $prefix) = $kinds[$kind];
+				if (empty($choice['formats']) && empty($choice['clean']) && empty($choice['oids'])) continue;
+
+				echo "<div class=\"ppa-export-opts ppa-for-{$id}\">\n";
+				if (!empty($choice['formats'])) {
+					echo "<label class=\"ppa-export-format\">{$lang['strformat']} <select class=\"form-select form-select-sm\" name=\"{$prefix}_format\">\n";
+					foreach ($choice['formats'] as $value => $label)
+						echo "<option value=\"{$value}\">{$label}</option>\n";
+					echo "</select></label>\n";
+				}
+				foreach (array('clean' => $lang['strdrop'], 'oids' => $lang['stroids']) as $option => $label) {
+					if (empty($choice[$option])) continue;
+					echo "<div class=\"form-check\"><input class=\"form-check-input\" type=\"checkbox\" id=\"{$prefix}_{$option}\" name=\"{$prefix}_{$option}\" />",
+						"<label class=\"form-check-label\" for=\"{$prefix}_{$option}\">{$label}</label></div>\n";
+				}
+				echo "</div>\n";
+			}
+
+			$outputs = array('show' => $lang['strshow'], 'download' => $lang['strdownload']);
+			if ($gzip) $outputs['gzipped'] = $lang['strdownloadgzipped'];
+
+			echo "<fieldset>\n<legend>{$lang['stroutput']}</legend>\n<div class=\"btn-group\">\n";
+			$checked = ' checked="checked"';
+			$n = 1;
+			foreach ($outputs as $value => $label) {
+				echo "<input class=\"btn-check\" type=\"radio\" id=\"output{$n}\" name=\"output\" value=\"{$value}\"{$checked} />",
+					"<label class=\"btn btn-sm btn-outline-primary\" for=\"output{$n}\">{$label}</label>\n";
+				$checked = '';
+				$n++;
+			}
+			echo "</div>\n</fieldset>\n</div>\n";
+
+			echo "<div class=\"card-footer\">\n<input type=\"hidden\" name=\"action\" value=\"export\" />\n";
+			foreach ($hidden as $name => $value)
+				echo "<input type=\"hidden\" name=\"{$name}\" value=\"", htmlspecialchars((string)$value), "\" />\n";
+			echo $this->form;
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strexport']}\" />\n</div>\n</form>\n";
+		}
+
+		/**
+		 * Options for the empty state of a list: the SQL that would fill it
+		 */
+		function getEmptyOptions($place) {
+			global $lang;
+
+			$schema = isset($_REQUEST['schema']) ? '"' . str_replace('"', '""', $_REQUEST['schema']) . '".' : '';
+			$commands = array(
+				'tables-tables' => "CREATE TABLE {$schema}new_table (id serial PRIMARY KEY);",
+				'views-views' => "CREATE VIEW {$schema}new_view AS SELECT 1 AS one;",
+				'sequences-sequences' => "CREATE SEQUENCE {$schema}new_sequence;",
+				'schemas-schemas' => "CREATE SCHEMA new_schema;",
+			);
+
+			if (!isset($commands[$place])) return array();
+			return array('description' => $lang['stremptyhint'], 'command' => $commands[$place]);
 		}
 
 		/**
@@ -449,7 +580,7 @@
 		 * @param $msg The message to print
 		 */
 		function printMsg($msg) {
-			if ($msg != '') echo "<p class=\"message\">{$msg}</p>\n";
+			if ($msg != '') echo "<p class=\"message alert alert-info\" role=\"status\">{$msg}</p>\n";
 		}
 
 		/**
@@ -500,6 +631,7 @@
 			// connection.
 			include_once('./classes/database/' . $_type . '.php');
 			$data = new $_type($_connection->conn);
+			if ((float)$_connection->conn->pgVersion >= 17) $data->enableMaintainPrivilege();
 			$data->platform = $_connection->platform;
 
 			/* we work on UTF-8 only encoding */
@@ -524,26 +656,21 @@
 
 			if (!isset($_no_output)) {
 				header("Content-Type: text/html; charset=utf-8");
-				// Send XHTML headers, or regular XHTML strict headers
-				echo "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
-				if ($frameset == true) {
-					echo "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Frameset//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd\">\n";
-				} else if (isset($conf['use_xhtml_strict']) && $conf['use_xhtml_strict']) {
-					echo "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-Strict.dtd\">\n";
-				} else {
-					echo "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n";
-				}
+				echo "<!DOCTYPE html>\n";
 				echo "<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"{$lang['applocale']}\" lang=\"{$lang['applocale']}\"";
 				if (strcasecmp($lang['applangdir'], 'ltr') != 0) echo " dir=\"", htmlspecialchars($lang['applangdir']), "\"";
 				echo ">\n";
 
 				echo "<head>\n";
 				echo "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n";
+				echo "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n";
 				// Theme
-				echo "<link rel=\"stylesheet\" href=\"themes/{$conf['theme']}/global.css\" type=\"text/css\" id=\"csstheme\" />\n";
+				foreach (array('bootstrap.min.css', 'global.css') as $css)
+					echo "<link rel=\"stylesheet\" href=\"themes/{$conf['theme']}/{$css}?v=", filemtime(__DIR__ . "/../themes/{$conf['theme']}/{$css}"), "\" />\n";
 				echo "<link rel=\"shortcut icon\" href=\"images/themes/{$conf['theme']}/Favicon.ico\" type=\"image/vnd.microsoft.icon\" />\n";
 				echo "<link rel=\"icon\" type=\"image/png\" href=\"images/themes/{$conf['theme']}/Introduction.png\" />\n";
 				echo "<script type=\"text/javascript\" src=\"libraries/js/jquery.js\"></script>";
+				echo "<script type=\"text/javascript\" src=\"themes/{$conf['theme']}/bootstrap.bundle.min.js\"></script>";
 				echo "<script type=\"text/javascript\">var PPAAsync = {loading: '",
 				str_replace("'", "\\'", $lang['strloading']), "', importLog: '",
 				str_replace("'", "\\'", $lang['strimportlog']), "', exportResult: '",
@@ -560,16 +687,18 @@
 				str_replace("'", "\\'", $lang['strimportaborted']), "'};</script>\n";
 				echo "<script type=\"text/javascript\">var PPASQL = {close: '",
 					str_replace("'", "\\'", $lang['strclose']), "'};</script>\n";
+				echo "<script type=\"text/javascript\">var PPAUI = ", json_encode(array('copy' => $lang['strcopy'], 'copied' => $lang['strcopied'],
+					'choosedate' => $lang['strchoosedate'], 'prevmonth' => $lang['strprevmonth'], 'nextmonth' => $lang['strnextmonth'],
+					'month' => $lang['strmonth'], 'year' => $lang['stryear'], 'time' => $lang['strtime'],
+					'today' => $lang['strtoday'], 'cleardate' => $lang['strcleardate']), JSON_HEX_TAG), ";</script>\n";
+				echo "<script type=\"text/javascript\" src=\"js/ui.js?v=", filemtime(__DIR__ . '/../js/ui.js'), "\"></script>";
+				echo "<script type=\"text/javascript\" src=\"js/scrollbar.js?v=", filemtime(__DIR__ . '/../js/scrollbar.js'), "\"></script>";
+				echo "<script type=\"text/javascript\" src=\"js/datepicker.js?v=", filemtime(__DIR__ . '/../js/datepicker.js'), "\"></script>";
 				echo "<script type=\"text/javascript\" src=\"js/asyncform.js\"></script>";
 				echo "<script type=\"text/javascript\" src=\"js/sqlmodal.js?v=", filemtime(__DIR__ . '/../js/sqlmodal.js'), "\"></script>";
 				if (!isset($conf['autocomplete']) || $conf['autocomplete'] != 'disable') {
 					echo "<script type=\"text/javascript\" src=\"js/sqlautocomplete.js\"></script>";
 				}
-				echo "<script type=\"text/javascript\">// <!-- \n";
-				echo "$(function() { \n";
-				echo "  if (window.parent.frames.length > 1)\n";
-				echo "    $('#csstheme', window.parent.frames[0].document).attr('href','themes/{$conf['theme']}/global.css');\n";
-				echo "}); // --></script>\n";
 				// Any page opened outside the main layout (deep link, new tab,
 				// bookmark) is pulled back into the layout so the sidebar is
 				// always available.
@@ -612,7 +741,7 @@
 				elseif (isset($_reload_drop_database)) $this->printReload(true);
 				elseif (isset($_reload_detail)) $this->printReload(false, false, true);
 				if (!isset($_no_bottom_link)) 
-					echo "<a href=\"#\" class=\"bottom_link\">".$lang['strgotoppage']."</a>";
+					echo "<a href=\"#\" class=\"bottom_link btn btn-sm btn-light border\">".$lang['strgotoppage']."</a>";
 
 				echo "</body>\n";
 			}
@@ -692,6 +821,26 @@
 		}
 
 		/**
+		 * Append CSS classes to a link definition used by printLink
+		 */
+		function addLinkClass($link, $class) {
+			$old = isset($link['attr']['class']) ? $link['attr']['class'] . ' ' : '';
+			$link['attr']['class'] = $old . $class;
+			return $link;
+		}
+
+		/**
+		 * True when a link leads to an action that destroys data
+		 */
+		function isDestructiveLink($link) {
+			$href = isset($link['attr']['href']) ? $link['attr']['href'] : '';
+			$action = is_array($href)
+				? (isset($href['urlvars']['action']) && is_string($href['urlvars']['action']) ? $href['urlvars']['action'] : '')
+				: (preg_match('/[?&]action=([a-z_]+)/i', (string)$href, $m) ? $m[1] : '');
+			return (bool)preg_match('/^(confirm_)?(drop|empty|del|delete|confdel|confclear|clear)(_|$)|^confdel|^confclear/i', $action);
+		}
+
+		/**
 		 * Display a list of links
 		 * @param $links An associative array of links to print. See printLink function for
 		 *               the links array format.
@@ -721,41 +870,30 @@
 				$tabs = $this->getNavTabs($tabs);
 			}
 
-			echo "<table class=\"tabs\"><tr>\n";
-			#echo "<div class=\"tabs\">\n";
-
-			if (count($tabs) > 0) 
-				$width = (int)(100 / count($tabs)).'%';
-			else
-				$width = 1;
+			echo "<ul class=\"nav nav-tabs tabs\">\n";
 
 			foreach ($tabs as $tab_id => $tab) {
-				$active = ($tab_id == $activetab) ? ' active' : '';
+				if (isset($tab['hide']) && $tab['hide'] === true) continue;
 
-				if (!isset($tab['hide']) || $tab['hide'] !== true) {
+				$active = ($tab_id == $activetab);
+				$tablink = '<a class="nav-link' . ($active ? ' active" aria-current="page' : '') . '" href="' . htmlentities($this->getActionUrl($tab, $_REQUEST)) . '">';
 
-					$tablink = '<a href="' . htmlentities($this->getActionUrl($tab, $_REQUEST)) . '">';
+				if (isset($tab['icon']) && $icon = $this->icon($tab['icon']))
+					$tablink .= "<span class=\"icon\"><img src=\"{$icon}\" alt=\"\" /></span>";
 
-					if (isset($tab['icon']) && $icon = $this->icon($tab['icon']))
-						$tablink .= "<span class=\"icon\"><img src=\"{$icon}\" alt=\"{$tab['title']}\" /></span>";
+				$tablink .= "<span class=\"label\">{$tab['title']}</span></a>";
 
-					$tablink .= "<span class=\"label\">{$tab['title']}</span></a>";
+				echo '<li class="nav-item tab', ($active ? ' active' : ''), '">';
 
-					echo "<td style=\"width: {$width}\" class=\"tab{$active}\">";
-					#echo "<span class=\"tab{$active}\" style=\"white-space:nowrap;\">";
+				if (isset($tab['help']))
+					$this->printHelp($tablink, $tab['help']);
+				else
+					echo $tablink;
 
-					if (isset($tab['help']))
-						$this->printHelp($tablink, $tab['help']);
-					else
-						echo $tablink;
-
-					echo "</td>\n";
-					#echo "</span>\n";
-				}
+				echo "</li>\n";
 			}
 
-			echo "</tr></table>\n";
-			#echo "</div>\n";
+			echo "</ul>\n";
 		}
 
 		/**
@@ -1376,7 +1514,7 @@
 			$server_info = $this->getServerInfo();
 			$reqvars = $this->getRequestVars('table');
 
-			echo "<div class=\"topbar\"><table style=\"width: 100%\"><tr><td>";
+			echo "<div class=\"topbar d-flex flex-wrap align-items-center justify-content-between gap-2\"><div>";
 
 			if ($server_info && isset($server_info['platform']) && isset($server_info['username'])) {
 				/* top left information when connected */
@@ -1386,7 +1524,7 @@
 					'<span class="port">'.htmlspecialchars($server_info['port']).'</span>',
 					'<span class="username">'.htmlspecialchars($server_info['username']).'</span>');
 
-				echo "</td>";
+				echo "</div>";
 
 				/* top right information when connected */
 
@@ -1451,9 +1589,9 @@
 
 				$plugin_manager->do_hook('toplinks', $plugin_functions_parameters);
 
-				echo "<td style=\"text-align: right\">";
-				$this->printLinksList($toplinks, 'toplink');
-				echo "</td>";
+				foreach ($toplinks as $k => $v)
+					$toplinks[$k] = $this->addLinkClass($v, 'nav-link px-2 py-1');
+				$this->printLinksList($toplinks, 'toplink nav');
 
 				if (isset($_SESSION['sharedUsername'])) {
 					printf("<script type=\"text/javascript\">
@@ -1464,7 +1602,7 @@
 				}
 			}
 			else {
-				echo "<span class=\"appname\">{$appName}</span> <span class=\"version\">{$appVersion}</span>";
+				echo "<span class=\"appname fw-semibold\">{$appName}</span> <span class=\"version\">{$appVersion}</span></div>";
 			}
 /*
 			echo "<td style=\"text-align: right; width: 1%\">";
@@ -1486,7 +1624,7 @@
 
 			echo "</td>";
 */
-			echo "</tr></table></div>\n";
+			echo "</div>\n";
 		}
 
 		/**
@@ -1501,10 +1639,10 @@
 				$trail = $this->getTrail($trail);
 			}
 
-			echo "<div class=\"trail\"><table><tr>";
+			echo "<nav class=\"trail\" aria-label=\"breadcrumb\"><ol class=\"breadcrumb\">";
 
 			foreach ($trail as $crumb) {
-				echo "<td class=\"crumb\">";
+				echo "<li class=\"breadcrumb-item crumb\">";
 				$crumblink = "<a";
 
 				if (isset($crumb['url']))
@@ -1530,11 +1668,10 @@
 				else
 					echo $crumblink;
 
-				echo "{$lang['strseparator']}";
-				echo "</td>";
+				echo "</li>";
 			}
 
-			echo "</tr></table></div>\n";
+			echo "</ol></nav>\n";
 		}
 
 		/**
@@ -1704,7 +1841,15 @@
 			$plugin_manager->do_hook('navlinks', $plugin_functions_parameters);
 
 			if (count($navlinks) > 0) {
-				$this->printLinksList($navlinks, 'navlink');
+				$primary = true;
+				foreach ($navlinks as $k => $v) {
+					if (isset($v['attr']['class'])) continue; // styled by the caller
+					if ($this->isDestructiveLink($v)) $style = 'btn-outline-danger';
+					elseif ($primary) { $style = 'btn-primary'; $primary = false; }
+					else $style = 'btn-outline-secondary';
+					$navlinks[$k] = $this->addLinkClass($v, "btn btn-sm {$style}");
+				}
+				$this->printLinksList($navlinks, 'navlink nav gap-2');
 			}
 		}
 
@@ -1729,12 +1874,9 @@
 			$url = http_build_query($gets);
 
 			if ($pages > 1) {
-				echo "<p style=\"text-align: center\">\n";
-				if ($page != 1) {
-					echo "<a class=\"pagenav\" href=\"?{$url}&amp;page=1\">{$lang['strfirst']}</a>\n";
-					$temp = $page - 1;
-					echo "<a class=\"pagenav\" href=\"?{$url}&amp;page={$temp}\">{$lang['strprev']}</a>\n";
-				}
+				$item = function ($target, $label, $state = '') use ($url) {
+					echo "<li class=\"page-item{$state}\"><a class=\"page-link pagenav\" href=\"display.php?{$url}&amp;page={$target}\">{$label}</a></li>\n";
+				};
 
 				if ($page <= $window) {
 					$min_page = 1;
@@ -1754,17 +1896,18 @@
 				$min_page = max($min_page, 1);
 				$max_page = min($max_page, $pages);
 
-				for ($i = $min_page; $i <= $max_page; $i++) {
-					#if ($i != $page) echo "<a class=\"pagenav\" href=\"?{$url}&amp;page={$i}\">$i</a>\n";
-					if ($i != $page) echo "<a class=\"pagenav\" href=\"display.php?{$url}&amp;page={$i}\">$i</a>\n";
-					else echo "$i\n";
+				echo "<nav><ul class=\"pagination pagination-sm flex-wrap justify-content-center\">\n";
+				if ($page != 1) {
+					$item(1, $lang['strfirst']);
+					$item($page - 1, $lang['strprev']);
 				}
+				for ($i = $min_page; $i <= $max_page; $i++)
+					$item($i, $i, ($i == $page) ? ' active' : '');
 				if ($page != $pages) {
-					$temp = $page + 1;
-					echo "<a class=\"pagenav\" href=\"display.php?{$url}&amp;page={$temp}\">{$lang['strnext']}</a>\n";
-					echo "<a class=\"pagenav\" href=\"display.php?{$url}&amp;page={$pages}\">{$lang['strlast']}</a>\n";
+					$item($page + 1, $lang['strnext']);
+					$item($pages, $lang['strlast']);
 				}
-				echo "</p>\n";
+				echo "</ul></nav>\n";
 			}
 		}
 
@@ -1803,7 +1946,7 @@
 		function setWindowName($name, $addServer = true) {
 			echo "<script type=\"text/javascript\">\n";
 			echo "//<![CDATA[\n";
-			echo "   window.name = '{$name}", ($addServer ? ':'.htmlspecialchars($_REQUEST['server']) : ''), "';\n";
+			echo "   window.name = '{$name}", ($addServer ? ':'.htmlspecialchars((string)$_REQUEST['server']) : ''), "';\n";
 			echo "//]]>\n";
 			echo "</script>\n";
 		}
@@ -2022,7 +2165,8 @@
 							echo "<input type=\"hidden\" name=\"$k\" value=\"$v\" />";
 				}
 
-				echo "<table>\n";
+				echo "<div class=\"table-responsive ppa-list-wrap\">\n";
+				echo "<table class=\"table table-hover table-sm align-middle ppa-list\">\n";
 				echo "<tr>\n";
 
                 // Handle cases where no class has been passed 
@@ -2033,7 +2177,7 @@
                 }
 
 				// Display column headings
-				if ($has_ma) echo "<th></th>";
+				if ($has_ma) echo "<th class=\"data ppa-check\"></th>";
 				foreach ($columns as $column_id => $column) {
 					switch ($column_id) {
 						case 'actions':
@@ -2065,10 +2209,11 @@
 						foreach ($ma['keycols'] as $k => $v)
 							$a[$k] = $tabledata->fields[$v];
 						echo "<td>";
-						echo "<input type=\"checkbox\" name=\"ma[]\" value=\"". htmlentities(serialize($a), ENT_COMPAT, 'UTF-8') ."\" />";
+						echo "<input class=\"form-check-input\" type=\"checkbox\" name=\"ma[]\" value=\"". htmlentities(serialize($a), ENT_COMPAT, 'UTF-8') ."\" />";
 						echo "</td>\n";
 					}
 
+					$is_name = ($place != 'servers-servers');
 					foreach ($columns as $column_id => $column) {
 
 						// Apply default values for missing parameters
@@ -2082,7 +2227,8 @@
 									} else {
 										echo "<td class=\"opbutton{$id} {$class}\">";
 										$action['fields'] = $tabledata->fields;
-										$this->printLink($action);
+										$this->printLink($this->addLinkClass($action,
+											'btn btn-sm ppa-action' . ($this->isDestructiveLink($action) ? ' ppa-danger' : '')));
 										echo "</td>\n";
 									}
 								}
@@ -2099,16 +2245,18 @@
 								echo "<td{$class}>";
 								$val = value($column['field'], $tabledata->fields);
 								if (!is_null($val)) {
-									if (isset($column['url'])) {
-										echo "<a href=\"{$column['url']}";
-										$misc->printUrlVars($column['vars'], $tabledata->fields);
-										echo "\">";
-									}
 									$type = isset($column['type']) ? $column['type'] : null;
 									$params = isset($column['params']) ? $column['params'] : array();
-									echo $misc->printVal($val, $type, $params);
-									if (isset($column['url'])) echo "</a>";
+									$cell = $misc->printVal($val, $type, $params);
+									if (isset($column['url'])) {
+										ob_start();
+										$misc->printUrlVars($column['vars'], $tabledata->fields);
+										$cell = "<a href=\"{$column['url']}" . ob_get_clean() . "\">{$cell}</a>";
+									}
+									// only the first column names the object
+									echo $is_name ? $misc->copyable($cell, $val) : $cell;
 								}
+								$is_name = false;
 
 								echo "</td>\n";
 								break;
@@ -2119,43 +2267,34 @@
 					$tabledata->moveNext();
 					$i++;
 				}
-				echo "</table>\n";
+				echo "</table>\n</div>\n";
 
-				// Multi action table footer w/ options & [un]check'em all
+				// Multi action toolbar w/ options & [un]check'em all
 				if ($has_ma) {
 					// if default is not set or doesn't exist, set it to null
 					if (!isset($ma['default']) || !isset($actions[$ma['default']]))
 						$ma['default'] = null;
-					echo "<br />\n";
-					echo "<table>\n";
-					echo "<tr>\n";
-					echo "<th class=\"data\" style=\"text-align: left\" colspan=\"3\">{$lang['stractionsonmultiplelines']}</th>\n";
-					echo "</tr>\n";
-					echo "<tr class=\"row1\">\n";
-					echo "<td>";
-					echo "<a href=\"#\" onclick=\"javascript:checkAll(true);\">{$lang['strselectall']}</a> / ";
-					echo "<a href=\"#\" onclick=\"javascript:checkAll(false);\">{$lang['strunselectall']}</a></td>\n";
-					echo "<td>&nbsp;--->&nbsp;</td>\n";
-					echo "<td>\n";
-					echo "\t<select name=\"action\">\n";
+					echo "<div class=\"ppa-bulk d-flex flex-wrap align-items-center gap-2\">\n";
+					echo "<span class=\"text-body-secondary\">{$lang['stractionsonmultiplelines']}</span>\n";
+					echo "<a class=\"btn btn-sm btn-link\" href=\"#\" onclick=\"javascript:checkAll(true);\">{$lang['strselectall']}</a>\n";
+					echo "<a class=\"btn btn-sm btn-link\" href=\"#\" onclick=\"javascript:checkAll(false);\">{$lang['strunselectall']}</a>\n";
+					echo "<select class=\"form-select form-select-sm w-auto\" name=\"action\">\n";
 					if ($ma['default'] == null)
-						echo "\t\t<option value=\"\">--</option>\n";
+						echo "\t<option value=\"\">--</option>\n";
 					foreach($actions as $k => $a)
 						if (isset($a['multiaction']))
-							echo "\t\t<option value=\"{$a['multiaction']}\"", ($ma['default']  == $k? ' selected="selected"': ''), ">{$a['content']}</option>\n";
-					echo "\t</select>\n";
-					echo "<input type=\"submit\" value=\"{$lang['strexecute']}\" />\n";
+							echo "\t<option value=\"{$a['multiaction']}\"", ($ma['default']  == $k? ' selected="selected"': ''), ">{$a['content']}</option>\n";
+					echo "</select>\n";
+					echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" value=\"{$lang['strexecute']}\" />\n";
 					echo $misc->form;
-					echo "</td>\n";
-					echo "</tr>\n";
-					echo "</table>\n";
+					echo "</div>\n";
 					echo '</form>';
 				};
 
 				return true;
 			} else {
 				if (!is_null($nodata)) {
-					echo "<p>{$nodata}</p>\n";
+					$this->printEmpty($nodata, $this->getEmptyOptions($place));
 				}
 				return false;
 			}
@@ -2265,9 +2404,7 @@
 			if (is_string($icon)) {
 				global $conf;
 				$path = "images/themes/{$conf['theme']}/{$icon}";
-				if (file_exists($path.'.png')) return $path.'.png';
-				if (file_exists($path.'.gif')) return $path.'.gif';
-				$path = "images/themes/default/{$icon}";
+				if (file_exists($path.'.svg')) return $path.'.svg';
 				if (file_exists($path.'.png')) return $path.'.png';
 				if (file_exists($path.'.gif')) return $path.'.gif';
 			}
@@ -2559,11 +2696,11 @@
 		function printConnection($onchange) {
 			global $data, $lang, $misc;
 
-			echo "<table style=\"width: 100%\"><tr><td>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\" style=\"width: 100%\"><tr><td>\n";
 			echo "<label>";
 			$misc->printHelp($lang['strserver'], 'pg.server');
 			echo "</label>";
-			echo ": <select name=\"server\" {$onchange}>\n";
+			echo ": <select class=\"form-select form-select-sm\" name=\"server\" {$onchange}>\n";
 			
 			$servers = $misc->getServers();
 			foreach($servers as $info) {
@@ -2581,7 +2718,7 @@
 
 				echo "<label>";
 				$misc->printHelp($lang['strdatabase'], 'pg.database');
-				echo ": <select name=\"database\" {$onchange}>\n";
+				echo ": <select class=\"form-select form-select-sm\" name=\"database\" {$onchange}>\n";
 				
 				//if no database was selected, user should select one
 				if (!isset($_REQUEST['database']))
@@ -2692,8 +2829,8 @@
 				}
 
 				$fksprops['code'] .= "var table='". addslashes(htmlentities($table, ENT_QUOTES, 'UTF-8')) ."';";
-				$fksprops['code'] .= "var server='". htmlentities($_REQUEST['server'], ENT_QUOTES, 'UTF-8') ."';";
-				$fksprops['code'] .= "var database='". addslashes(htmlentities($_REQUEST['database'], ENT_QUOTES, 'UTF-8')) ."';";
+				$fksprops['code'] .= "var server='". htmlentities((string)$_REQUEST['server'], ENT_QUOTES, 'UTF-8') ."';";
+				$fksprops['code'] .= "var database='". addslashes(htmlentities((string)$_REQUEST['database'], ENT_QUOTES, 'UTF-8')) ."';";
 				$fksprops['code'] .= "</script>\n";
 
 				$fksprops['code'] .= '<div id="fkbg"></div>';

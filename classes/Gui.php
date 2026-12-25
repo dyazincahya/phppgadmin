@@ -24,9 +24,9 @@
 		static function printCombo(&$arrOptions, $szName, $bBlankEntry = true, $szDefault = '', $bMultiple = false, $iSize = 10) {
 			$htmlOut = '';
 			if ($bMultiple) // If multiple select combo
-				$htmlOut .= "<select name=\"$szName\" id=\"$szName\" multiple=\"multiple\" size=\"$iSize\">\n";
+				$htmlOut .= "<select class=\"form-select form-select-sm\" name=\"$szName\" id=\"$szName\" multiple=\"multiple\" size=\"$iSize\">\n";
 			else
-				$htmlOut .= "<select name=\"$szName\" id=\"$szName\">\n";
+				$htmlOut .= "<select class=\"form-select form-select-sm\" name=\"$szName\" id=\"$szName\">\n";
 			if ($bBlankEntry)
 				$htmlOut .= "<option value=\"\"></option>\n";				
 			

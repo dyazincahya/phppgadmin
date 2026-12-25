@@ -50,26 +50,6 @@
 		});
 	}
 
-	function ensureStyles() {
-		if (document.getElementById('ppa-sql-ac-styles')) return;
-		var css = '' +
-			'#ppa-sql-ac{position:fixed;z-index:10000;margin:0;padding:2px 0;list-style:none;' +
-			'background:#fff;border:1px solid #c3ccb8;border-radius:4px;' +
-			'box-shadow:0 2px 8px rgba(0,0,0,0.25);min-width:140px;max-width:340px;' +
-			'max-height:220px;overflow:auto;font-size:13px;color:#333;}' +
-			'#ppa-sql-ac li{padding:3px 10px;cursor:pointer;white-space:nowrap;overflow:hidden;' +
-			'text-overflow:ellipsis;}' +
-			'#ppa-sql-ac li.sel{background:#3d80df;color:#fff;}' +
-			'#ppa-sql-ac li .ppa-ac-type{margin-left:12px;color:#8a9a72;font-size:11px;}' +
-			'#ppa-sql-ac li.sel .ppa-ac-type{color:#dfe7f5;}';
-		var style = document.createElement('style');
-		style.id = 'ppa-sql-ac-styles';
-		style.type = 'text/css';
-		if (style.styleSheet) style.styleSheet.textContent = css;
-		else style.appendChild(document.createTextNode(css));
-		document.getElementsByTagName('head')[0].appendChild(style);
-	}
-
 	function listEl() {
 		if ($list) return $list;
 		$list = $('<ul id="ppa-sql-ac"></ul>').css('display', 'none').appendTo('body');
@@ -297,7 +277,6 @@
 	$(function () {
 		var $editors = $('textarea[name="query"]');
 		if (!$editors.length) return;
-		ensureStyles();
 		$editors.each(function () {
 			var $ta = $(this);
 			$ta.attr('autocomplete', 'off')

@@ -107,8 +107,8 @@ class Postgres extends ADODB_base {
 	// List of all legal privileges that can be applied to different types
 	// of objects.
 	var $privlist = array(
-  		'table' => array('SELECT', 'INSERT', 'UPDATE', 'DELETE', 'REFERENCES', 'TRIGGER', 'ALL PRIVILEGES'),
-  		'view' => array('SELECT', 'INSERT', 'UPDATE', 'DELETE', 'REFERENCES', 'TRIGGER', 'ALL PRIVILEGES'),
+  		'table' => array('SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER', 'ALL PRIVILEGES'),
+  		'view' => array('SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER', 'ALL PRIVILEGES'),
   		'sequence' => array('USAGE', 'SELECT', 'UPDATE', 'ALL PRIVILEGES'),
   		'database' => array('CREATE', 'TEMPORARY', 'CONNECT', 'ALL PRIVILEGES'),
   		'function' => array('EXECUTE', 'ALL PRIVILEGES'),
@@ -132,7 +132,8 @@ class Postgres extends ADODB_base {
   		'U' => 'USAGE',
   		'C' => 'CREATE',
   		'T' => 'TEMPORARY',
-  		'c' => 'CONNECT'
+  		'c' => 'CONNECT',
+  		'm' => 'MAINTAIN'
 	);
 	// Rule action types
 	var $rule_events = array('SELECT', 'INSERT', 'UPDATE', 'DELETE');
@@ -171,6 +172,12 @@ class Postgres extends ADODB_base {
 	 */
  	function __construct($conn) {
  		parent::__construct($conn);
+	}
+
+	/* PostgreSQL 17 added MAINTAIN (vacuum, analyze ...) on tables and views */
+	function enableMaintainPrivilege() {
+		foreach (array('table', 'view') as $type)
+			array_splice($this->privlist[$type], -1, 0, 'MAINTAIN');
 	}
 
 	// Formatting functions
@@ -247,6 +254,10 @@ class Postgres extends ADODB_base {
 		if ($value === null) $value = '';
 
 		// Determine actions string
+		// dates get a calendar (js/datepicker.js); arrays stay plain text
+		if (preg_match('/^(date|timestamp(\(\d\))?( with(out)? time zone)?)$/', $type, $match))
+			$extras['data-date'] = isset($match[1]) && $match[1] !== 'date' ? 'datetime' : 'date';
+
 		$extra_str = '';
 		foreach ($extras as $k => $v) {
 			$extra_str .= " {$k}=\"" . htmlspecialchars($v) . "\"";
@@ -261,14 +272,14 @@ class Postgres extends ADODB_base {
 
 				// If value is null, 't' or 'f'...
 				if ($value === null || $value == 't' || $value == 'f') {
-					echo "<select name=\"", htmlspecialchars($name), "\"{$extra_str}>\n";
+					echo "<select class=\"form-select form-select-sm\" name=\"", htmlspecialchars($name), "\"{$extra_str}>\n";
 					echo "<option value=\"\"", ($value === null) ? ' selected="selected"' : '', "></option>\n";
 					echo "<option value=\"t\"", ($value == 't') ? ' selected="selected"' : '', ">{$lang['strtrue']}</option>\n";
 					echo "<option value=\"f\"", ($value == 'f') ? ' selected="selected"' : '', ">{$lang['strfalse']}</option>\n";
 					echo "</select>\n";
 				}
 				else {
-					echo "<input name=\"", htmlspecialchars($name), "\" value=\"", htmlspecialchars($value), "\" size=\"35\"{$extra_str} />\n";
+					echo "<input class=\"form-control form-control-sm\" name=\"", htmlspecialchars($name), "\" value=\"", htmlspecialchars($value), "\" size=\"35\"{$extra_str} />\n";
 				}
 				break;
 			case 'bytea':
@@ -285,7 +296,7 @@ class Postgres extends ADODB_base {
 				$n = substr_count($value, "\n");
 				$n = $n < 5 ? 5 : $n;
 				$n = $n > 20 ? 20 : $n;
-				echo "<textarea name=\"", htmlspecialchars($name), "\" rows=\"{$n}\" cols=\"75\"{$extra_str}>\n";
+				echo "<textarea class=\"form-control form-control-sm\" name=\"", htmlspecialchars($name), "\" rows=\"{$n}\" cols=\"75\"{$extra_str}>\n";
 				echo htmlspecialchars($value);
 				echo "</textarea>\n";
 				break;
@@ -294,12 +305,12 @@ class Postgres extends ADODB_base {
 				$n = substr_count($value, "\n");
 				$n = $n < 5 ? 5 : $n;
 				$n = $n > 20 ? 20 : $n;
-				echo "<textarea name=\"", htmlspecialchars($name), "\" rows=\"{$n}\" cols=\"35\"{$extra_str}>\n";
+				echo "<textarea class=\"form-control form-control-sm\" name=\"", htmlspecialchars($name), "\" rows=\"{$n}\" cols=\"35\"{$extra_str}>\n";
 				echo htmlspecialchars($value);
 				echo "</textarea>\n";
 				break;
 			default:
-				echo "<input name=\"", htmlspecialchars($name), "\" value=\"", htmlspecialchars($value), "\" size=\"35\"{$extra_str} />\n";
+				echo "<input class=\"form-control form-control-sm\" name=\"", htmlspecialchars($name), "\" value=\"", htmlspecialchars($value), "\" size=\"35\"{$extra_str} />\n";
 				break;
 		}
 	}
@@ -2496,7 +2507,7 @@ class Postgres extends ADODB_base {
 			// Build clause
 			if (count($values) > 0) {
 				// Escape all field names
-				$fields = array_map(array('Postgres','fieldClean'), $fields);
+				$this->fieldArrayClean($fields);
 				$f_schema = $this->_schema;
 				$this->fieldClean($table);
 				$this->fieldClean($f_schema);

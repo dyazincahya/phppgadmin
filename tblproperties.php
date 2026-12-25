@@ -72,15 +72,15 @@
 			if ($data->hasTablespaces() && !isset($_POST['tablespace'])) $_POST['tablespace'] = $table->fields['tablespace'];
 
 			echo "<form action=\"tblproperties.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
 			echo "<td class=\"data1\">";
-			echo "<input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-				htmlspecialchars($_POST['name'], ENT_QUOTES), "\" /></td></tr>\n";
+			echo "<input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+				htmlspecialchars((string)$_POST['name'], ENT_QUOTES), "\" /></td></tr>\n";
 
 			if ($data->isSuperUser()) {
 				echo "<tr><th class=\"data left required\">{$lang['strowner']}</th>\n";
-				echo "<td class=\"data1\"><select name=\"owner\">";
+				echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"owner\">";
 				while (!$users->EOF) {
 					$uname = $users->fields['usename'];
 					echo "<option value=\"", htmlspecialchars($uname), "\"",
@@ -93,7 +93,7 @@
 			if ($data->hasAlterTableSchema()) {
 				$schemas = $data->getSchemas();
 				echo "<tr><th class=\"data left required\">{$lang['strschema']}</th>\n";
-				echo "<td class=\"data1\"><select name=\"newschema\">";
+				echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"newschema\">";
 				while (!$schemas->EOF) {
 					$schema = $schemas->fields['nspname'];
 					echo "<option value=\"", htmlspecialchars($schema), "\"",
@@ -106,13 +106,13 @@
 			// Tablespace (if there are any)
 			if ($data->hasTablespaces() && $tablespaces->recordCount() > 0) {
 				echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strtablespace']}</th>\n";
-				echo "\t\t<td class=\"data1\">\n\t\t\t<select name=\"tablespace\">\n";
+				echo "\t\t<td class=\"data1\">\n\t\t\t<select class=\"form-select form-select-sm\" name=\"tablespace\">\n";
 				// Always offer the default (empty) option
 				echo "\t\t\t\t<option value=\"\"",
 					($_POST['tablespace'] == '') ? ' selected="selected"' : '', "></option>\n";
 				// Display all other tablespaces
 				while (!$tablespaces->EOF) {
-					$spcname = htmlspecialchars($tablespaces->fields['spcname']);
+					$spcname = htmlspecialchars((string)$tablespaces->fields['spcname']);
 					echo "\t\t\t\t<option value=\"{$spcname}\"",
 						($spcname == $_POST['tablespace']) ? ' selected="selected"' : '', ">{$spcname}</option>\n";
 					$tablespaces->moveNext();
@@ -122,17 +122,17 @@
 
 			echo "<tr><th class=\"data left\">{$lang['strcomment']}</th>\n";
 			echo "<td class=\"data1\">";
-			echo "<textarea rows=\"3\" cols=\"32\" name=\"comment\">",
-				htmlspecialchars($_POST['comment']), "</textarea></td></tr>\n";
+			echo "<textarea class=\"form-control form-control-sm\" rows=\"3\" cols=\"32\" name=\"comment\">",
+				htmlspecialchars((string)$_POST['comment']), "</textarea></td></tr>\n";
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"alter\" />\n";
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 	}
 
 	function doExport($msg = '') {
@@ -146,51 +146,11 @@
 		$misc->printTabs('table','export');
 		$misc->printMsg($msg);
 
-		echo "<form action=\"dataexport.php\" method=\"post\" data-async=\"export\">\n";
-		echo "<table>\n";
-		echo "<tr><th class=\"data\">{$lang['strformat']}</th><th class=\"data\" colspan=\"2\">{$lang['stroptions']}</th></tr>\n";
-		// Data only
-		echo "<tr><th class=\"data left\" rowspan=\"", ($hasID) ? 2 : 1, "\">";
-		echo "<input type=\"radio\" id=\"what1\" name=\"what\" value=\"dataonly\" checked=\"checked\" /><label for=\"what1\">{$lang['strdataonly']}</label></th>\n";
-		echo "<td>{$lang['strformat']}</td>\n";
-		echo "<td><select name=\"d_format\">\n";
-		echo "<option value=\"copy\">COPY</option>\n";
-		echo "<option value=\"sql\">SQL</option>\n";
-		echo "<option value=\"csv\">CSV</option>\n";
-		echo "<option value=\"tab\">{$lang['strtabbed']}</option>\n";
-		echo "<option value=\"html\">XHTML</option>\n";
-		echo "<option value=\"xml\">XML</option>\n";
-		echo "</select>\n</td>\n</tr>\n";
-		if ($hasID) {
-			echo "<tr><td><label for=\"d_oids\">{$lang['stroids']}</td><td><input type=\"checkbox\" id=\"d_oids\" name=\"d_oids\" /></td>\n</tr>\n";
-		}
-		// Structure only
-		echo "<tr><th class=\"data left\"><input type=\"radio\" id=\"what2\" name=\"what\" value=\"structureonly\" /><label for=\"what2\">{$lang['strstructureonly']}</label></th>\n";
-		echo "<td><label for=\"s_clean\">{$lang['strdrop']}</label></td><td><input type=\"checkbox\" id=\"s_clean\" name=\"s_clean\" /></td>\n</tr>\n";
-		// Structure and data
-		echo "<tr><th class=\"data left\" rowspan=\"", ($hasID) ? 3 : 2, "\">";
-		echo "<input type=\"radio\" id=\"what3\" name=\"what\" value=\"structureanddata\" /><label for=\"what3\">{$lang['strstructureanddata']}</label></th>\n";
-		echo "<td>{$lang['strformat']}</td>\n";
-		echo "<td><select name=\"sd_format\">\n";
-		echo "<option value=\"copy\">COPY</option>\n";
-		echo "<option value=\"sql\">SQL</option>\n";
-		echo "</select>\n</td>\n</tr>\n";
-		echo "<tr><td><label for=\"sd_clean\">{$lang['strdrop']}</label></td><td><input type=\"checkbox\" id=\"sd_clean\" name=\"sd_clean\" /></td>\n</tr>\n";
-		if ($hasID) {
-			echo "<tr><td><label for=\"sd_oids\">{$lang['stroids']}</label></td><td><input type=\"checkbox\" id=\"sd_oids\" name=\"sd_oids\" /></td>\n</tr>\n";
-		}
-		echo "</table>\n";
-
-		echo "<h3>{$lang['stroptions']}</h3>\n";
-		echo "<p><input type=\"radio\" id=\"output1\" name=\"output\" value=\"show\" checked=\"checked\" /><label for=\"output1\">{$lang['strshow']}</label>\n";
-		echo "<br/><input type=\"radio\" id=\"output2\" name=\"output\" value=\"download\" /><label for=\"output2\">{$lang['strdownload']}</label></p>\n";
-
-		echo "<p><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
-		echo $misc->form;
-		echo "<input type=\"hidden\" name=\"subject\" value=\"table\" />\n";
-		echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
-		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";
-		echo "</form>\n";
+		$misc->printExportForm('dataexport.php', array(
+			'data' => array('formats' => array('copy' => 'COPY', 'sql' => 'SQL', 'csv' => 'CSV', 'tab' => $lang['strtabbed'], 'html' => 'XHTML', 'xml' => 'XML'), 'oids' => $hasID),
+			'structure' => array('clean' => true),
+			'both' => array('formats' => array('copy' => 'COPY', 'sql' => 'SQL'), 'clean' => true, 'oids' => $hasID)
+		), array('subject' => 'table', 'table' => $_REQUEST['table']));
 	}
 
 	function doImport($msg = '') {
@@ -208,9 +168,9 @@
 			if ($max_size > 0) {
 				echo "<p>", sprintf($lang['strmaxuploadsize'], htmlspecialchars($misc->formatBytes($max_size))), "</p>\n";
 				echo "<form action=\"dataimport.php\" method=\"post\" enctype=\"multipart/form-data\" data-async=\"import\">\n";
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strformat']}</th>\n";
-				echo "\t\t<td><select name=\"format\">\n";
+				echo "\t\t<td><select class=\"form-select form-select-sm\" name=\"format\">\n";
 				echo "\t\t\t<option value=\"auto\">{$lang['strauto']}</option>\n";
 				echo "\t\t\t<option value=\"csv\">CSV</option>\n";
 				echo "\t\t\t<option value=\"tab\">{$lang['strtabbed']}</option>\n";
@@ -220,17 +180,17 @@
 				}
 				echo "\t\t</select></td>\n\t</tr>\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strallowednulls']}</th>\n";
-				echo "\t\t<td><label><input type=\"checkbox\" name=\"allowednulls[0]\" value=\"\\N\" checked=\"checked\" />{$lang['strbackslashn']}</label><br />\n";
-				echo "\t\t<label><input type=\"checkbox\" name=\"allowednulls[1]\" value=\"NULL\" />NULL</label><br />\n";
-				echo "\t\t<label><input type=\"checkbox\" name=\"allowednulls[2]\" value=\"\" />{$lang['stremptystring'] }</label></td>\n\t</tr>\n";
+				echo "\t\t<td><label><input class=\"form-check-input\" type=\"checkbox\" name=\"allowednulls[0]\" value=\"\\N\" checked=\"checked\" />{$lang['strbackslashn']}</label><br />\n";
+				echo "\t\t<label><input class=\"form-check-input\" type=\"checkbox\" name=\"allowednulls[1]\" value=\"NULL\" />NULL</label><br />\n";
+				echo "\t\t<label><input class=\"form-check-input\" type=\"checkbox\" name=\"allowednulls[2]\" value=\"\" />{$lang['stremptystring'] }</label></td>\n\t</tr>\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strfile']}</th>\n";
 				echo "\t\t<td><input type=\"hidden\" name=\"MAX_FILE_SIZE\" value=\"{$max_size}\" />";
-				echo "<input type=\"file\" name=\"source\" /></td>\n\t</tr>\n";
+				echo "<input class=\"form-control form-control-sm\" type=\"file\" name=\"source\" /></td>\n\t</tr>\n";
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"import\" />\n";
 				echo $misc->form;
-				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
-				echo "<input type=\"submit\" value=\"{$lang['strimport']}\" /></p>\n";
+				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strimport']}\" /></p>\n";
 				echo "</form>\n";
 			}
 		}
@@ -268,16 +228,16 @@
 				echo "<form action=\"tblproperties.php\" method=\"post\">\n";
 
 				// Output table header
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "<tr><th class=\"data required\">{$lang['strname']}</th>\n<th colspan=\"2\" class=\"data required\">{$lang['strtype']}</th>\n";
 				echo "<th class=\"data\">{$lang['strlength']}</th>\n";
 				if ($data->hasCreateFieldWithConstraints())
 					echo "<th class=\"data\">{$lang['strnotnull']}</th>\n<th class=\"data\">{$lang['strdefault']}</th>\n";
 				echo "<th class=\"data\">{$lang['strcomment']}</th></tr>\n";
 
-				echo "<tr><td><input name=\"field\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-					htmlspecialchars($_POST['field']), "\" /></td>\n";
-				echo "<td><select name=\"type\" id=\"type\" onchange=\"checkLengths(document.getElementById('type').value,'');\">\n";
+				echo "<tr><td><input class=\"form-control form-control-sm\" name=\"field\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+					htmlspecialchars((string)$_POST['field']), "\" /></td>\n";
+				echo "<td><select class=\"form-select form-select-sm\" name=\"type\" id=\"type\" onchange=\"checkLengths(document.getElementById('type').value,'');\">\n";
 				// Output any "magic" types.  This came in with the alter column type so we'll check that
 				if ($data->hasMagicTypes()) {
 					foreach ($data->extraTypes as $v) {
@@ -297,7 +257,7 @@
 				echo "</select></td>\n";
 
 				// Output array type selector
-				echo "<td><select name=\"array\">\n";
+				echo "<td><select class=\"form-select form-select-sm\" name=\"array\">\n";
 				echo "\t<option value=\"\"", ($_POST['array'] == '') ? ' selected="selected"' : '', "></option>\n";
 				echo "\t<option value=\"[]\"", ($_POST['array'] == '[]') ? ' selected="selected"' : '', ">[ ]</option>\n";
 				echo "</select></td>\n";
@@ -307,27 +267,27 @@
 					$escaped_predef_types[] = "'{$value}'";
 				}
 
-				echo "<td><input name=\"length\" id=\"lengths\" size=\"8\" value=\"",
-					htmlspecialchars($_POST['length']), "\" /></td>\n";
+				echo "<td><input class=\"form-control form-control-sm\" name=\"length\" id=\"lengths\" size=\"8\" value=\"",
+					htmlspecialchars((string)$_POST['length']), "\" /></td>\n";
 				// Support for adding column with not null and default
 				if ($data->hasCreateFieldWithConstraints()) {
-					echo "<td><input type=\"checkbox\" name=\"notnull\"",
+					echo "<td><input class=\"form-check-input\" type=\"checkbox\" name=\"notnull\"",
 						(isset($_REQUEST['notnull'])) ? ' checked="checked"' : '', " /></td>\n";
-					echo "<td><input name=\"default\" size=\"20\" value=\"",
-						htmlspecialchars($_POST['default']), "\" /></td>\n";
+					echo "<td><input class=\"form-control form-control-sm\" name=\"default\" size=\"20\" value=\"",
+						htmlspecialchars((string)$_POST['default']), "\" /></td>\n";
 				}
-				echo "<td><input name=\"comment\" size=\"40\" value=\"",
-					htmlspecialchars($_POST['comment']), "\" /></td></tr>\n";
+				echo "<td><input class=\"form-control form-control-sm\" name=\"comment\" size=\"40\" value=\"",
+					htmlspecialchars((string)$_POST['comment']), "\" /></td></tr>\n";
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"add_column\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"2\" />\n";
 				echo $misc->form;
-				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 				if (!$data->hasCreateFieldWithConstraints()) {
 					echo "<input type=\"hidden\" name=\"default\" value=\"\" />\n";
 				}
-				echo "<input type=\"submit\" value=\"{$lang['stradd']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['stradd']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 				echo "<script type=\"text/javascript\">predefined_lengths = new Array(". implode(",",$escaped_predef_types) .");checkLengths(document.getElementById('type').value,'');</script>\n";
 				break;
@@ -374,12 +334,12 @@
 
 			echo "<form action=\"tblproperties.php\" method=\"post\">\n";
 			echo "<input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"column\" value=\"", htmlspecialchars($_REQUEST['column']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"column\" value=\"", htmlspecialchars((string)$_REQUEST['column']), "\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\"> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\"> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		}
 		else {

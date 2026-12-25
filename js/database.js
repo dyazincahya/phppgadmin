@@ -2,7 +2,7 @@ $(function() {
 
 	var timeid = query = null;
 	var controlLink = $('#control');
-	var errmsg = $('<p class="errmsg">'+Database.errmsg+'</p>')
+	var errmsg = $('<p class="errmsg alert alert-danger">'+Database.errmsg+'</p>')
 		.insertBefore(controlLink)
 		.hide();
 	var loading = $('<img class="loading" alt="[loading]" src="'+ Database.load_icon +'" />')

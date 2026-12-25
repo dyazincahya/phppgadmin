@@ -116,7 +116,7 @@
 
 			$func_full = $fndata->fields['proname'] . "(". $fndata->fields['proarguments'] .")";
 			echo "<form action=\"functions.php\" method=\"post\">\n";
-			echo "<table style=\"width: 90%\">\n";
+			echo "<table class=\"table table-sm align-middle w-auto\" style=\"width: 90%\">\n";
 			echo "<tr>\n";
 			echo "<th class=\"data required\">{$lang['strschema']}</th>\n";
 			echo "<th class=\"data required\">{$lang['strfunction']}</th>\n";
@@ -127,10 +127,10 @@
 
 			echo "<tr>\n";
 			echo "<td class=\"data1\">";
-			echo "<input type=\"hidden\" name=\"original_schema\" value=\"", htmlspecialchars($fndata->fields['proschema']),"\" />\n";
+			echo "<input type=\"hidden\" name=\"original_schema\" value=\"", htmlspecialchars((string)$fndata->fields['proschema']),"\" />\n";
 			if ($data->hasFunctionAlterSchema()) {
 				$schemas = $data->getSchemas();
-				echo "<select name=\"formFuncSchema\">";
+				echo "<select class=\"form-select form-select-sm\" name=\"formFuncSchema\">";
 				while (!$schemas->EOF) {
 					$schema = $schemas->fields['nspname'];
 					echo "<option value=\"", htmlspecialchars($schema), "\"",
@@ -142,8 +142,8 @@
 			else echo $fndata->fields['proschema'];
 			echo "</td>\n";
 			echo "<td class=\"data1\">";
-			echo "<input type=\"hidden\" name=\"original_function\" value=\"", htmlspecialchars($fndata->fields['proname']),"\" />\n";
-			echo "<input name=\"formFunction\" style=\"width: 100%\" maxlength=\"{$data->_maxNameLen}\" value=\"", htmlspecialchars($_POST['formFunction']), "\" />";
+			echo "<input type=\"hidden\" name=\"original_function\" value=\"", htmlspecialchars((string)$fndata->fields['proname']),"\" />\n";
+			echo "<input class=\"form-control form-control-sm\" name=\"formFunction\" style=\"width: 100%\" maxlength=\"{$data->_maxNameLen}\" value=\"", htmlspecialchars((string)$_POST['formFunction']), "\" />";
 			echo "</td>\n";
 
 			echo "<td class=\"data1\">", $misc->printVal($args), "\n";
@@ -153,13 +153,13 @@
 			echo "<td class=\"data1\">";
 			if ($fndata->fields['proretset']) echo "setof ";
 			echo $misc->printVal($fndata->fields['proresult']), "\n";
-			echo "<input type=\"hidden\" name=\"original_returns\" value=\"", htmlspecialchars($fndata->fields['proresult']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"original_returns\" value=\"", htmlspecialchars((string)$fndata->fields['proresult']), "\" />\n";
 			if ($fndata->fields['proretset'])
 				echo "<input type=\"hidden\" name=\"original_setof\" value=\"yes\" />\n";
 			echo "</td>\n";
 
 			echo "<td class=\"data1\">", $misc->printVal($fndata->fields['prolanguage']), "\n";
-			echo "<input type=\"hidden\" name=\"original_lang\" value=\"", htmlspecialchars($fndata->fields['prolanguage']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"original_lang\" value=\"", htmlspecialchars((string)$fndata->fields['prolanguage']), "\" />\n";
 			echo "</td>\n";
 			echo "</tr>\n";
 
@@ -167,32 +167,32 @@
 			if ($fnlang == 'c') {
 				echo "<tr><th class=\"data required\" colspan=\"2\">{$lang['strobjectfile']}</th>\n";
 				echo "<th class=\"data\" colspan=\"2\">{$lang['strlinksymbol']}</th></tr>\n";
-				echo "<tr><td class=\"data1\" colspan=\"2\"><input type=\"text\" name=\"formObjectFile\" style=\"width:100%\" value=\"",
-					htmlspecialchars($_POST['formObjectFile']), "\" /></td>\n";
-				echo "<td class=\"data1\" colspan=\"2\"><input type=\"text\" name=\"formLinkSymbol\" style=\"width:100%\" value=\"",
-					htmlspecialchars($_POST['formLinkSymbol']), "\" /></td></tr>\n";
+				echo "<tr><td class=\"data1\" colspan=\"2\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"formObjectFile\" style=\"width:100%\" value=\"",
+					htmlspecialchars((string)$_POST['formObjectFile']), "\" /></td>\n";
+				echo "<td class=\"data1\" colspan=\"2\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"formLinkSymbol\" style=\"width:100%\" value=\"",
+					htmlspecialchars((string)$_POST['formLinkSymbol']), "\" /></td></tr>\n";
 			} else if ($fnlang == 'internal') {
 				echo "<tr><th class=\"data\" colspan=\"5\">{$lang['strlinksymbol']}</th></tr>\n";
-				echo "<tr><td class=\"data1\" colspan=\"5\"><input type=\"text\" name=\"formLinkSymbol\" style=\"width:100%\" value=\"",
-					htmlspecialchars($_POST['formLinkSymbol']), "\" /></td></tr>\n";
+				echo "<tr><td class=\"data1\" colspan=\"5\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"formLinkSymbol\" style=\"width:100%\" value=\"",
+					htmlspecialchars((string)$_POST['formLinkSymbol']), "\" /></td></tr>\n";
 			} else {
 				echo "<tr><th class=\"data required\" colspan=\"5\">{$lang['strdefinition']}</th></tr>\n";
-				echo "<tr><td class=\"data1\" colspan=\"5\"><textarea style=\"width:100%;\" rows=\"20\" cols=\"50\" name=\"formDefinition\">",
-					htmlspecialchars($_POST['formDefinition']), "</textarea></td></tr>\n";
+				echo "<tr><td class=\"data1\" colspan=\"5\"><textarea class=\"form-control form-control-sm\" style=\"width:100%;\" rows=\"20\" cols=\"50\" name=\"formDefinition\">",
+					htmlspecialchars((string)$_POST['formDefinition']), "</textarea></td></tr>\n";
 			}
 
 			// Display function comment
 			echo "<tr><th class=\"data\" colspan=\"5\">{$lang['strcomment']}</th></tr>\n";
-			echo "<tr><td class=\"data1\" colspan=\"5\"><textarea style=\"width:100%;\" name=\"formComment\" rows=\"3\" cols=\"50\">",
-				htmlspecialchars($_POST['formComment']), "</textarea></td></tr>\n";
+			echo "<tr><td class=\"data1\" colspan=\"5\"><textarea class=\"form-control form-control-sm\" style=\"width:100%;\" name=\"formComment\" rows=\"3\" cols=\"50\">",
+				htmlspecialchars((string)$_POST['formComment']), "</textarea></td></tr>\n";
 
 			// Display function cost options
 			if ($data->hasFunctionCosting()) {
 				echo "<tr><th class=\"data required\" colspan=\"5\">{$lang['strfunctioncosting']}</th></tr>\n";
-				echo "<td class=\"data1\" colspan=\"2\">{$lang['strexecutioncost']}: <input name=\"formCost\" size=\"16\" value=\"".
-					htmlspecialchars($_POST['formCost']) ."\" /></td>";
-				echo "<td class=\"data1\" colspan=\"2\">{$lang['strresultrows']}: <input name=\"formRows\" size=\"16\" value=\"",
-					htmlspecialchars($_POST['formRows']) ,"\"", (!$fndata->fields['proretset']) ? 'disabled' : '', "/></td>";
+				echo "<td class=\"data1\" colspan=\"2\">{$lang['strexecutioncost']}: <input class=\"form-control form-control-sm\" name=\"formCost\" size=\"16\" value=\"".
+					htmlspecialchars((string)$_POST['formCost']) ."\" /></td>";
+				echo "<td class=\"data1\" colspan=\"2\">{$lang['strresultrows']}: <input class=\"form-control form-control-sm\" name=\"formRows\" size=\"16\" value=\"",
+					htmlspecialchars((string)$_POST['formRows']) ,"\"", (!$fndata->fields['proretset']) ? 'disabled' : '', "/></td>";
 			}
 
 			// Display function properties
@@ -201,7 +201,7 @@
 				echo "<tr><td class=\"data1\" colspan=\"5\">\n";
 				$i = 0;
 				foreach ($data->funcprops as $k => $v) {
-					echo "<select name=\"formProperties[{$i}]\">\n";
+					echo "<select class=\"form-select form-select-sm\" name=\"formProperties[{$i}]\">\n";
 					foreach ($v as $p) {
 						echo "<option value=\"", htmlspecialchars($p), "\"",
 							($p == $_POST['formProperties'][$i]) ? ' selected="selected"' : '',
@@ -216,7 +216,7 @@
                         // function owner
                         if ($data->hasFunctionAlterOwner()) {
 		            $users = $data->getUsers();
-                            echo "<tr><td class=\"data1\" colspan=\"5\">{$lang['strowner']}: <select name=\"formFuncOwn\">";
+                            echo "<tr><td class=\"data1\" colspan=\"5\">{$lang['strowner']}: <select class=\"form-select form-select-sm\" name=\"formFuncOwn\">";
 				while (!$users->EOF) {
 					$uname = $users->fields['usename'];
 					echo "<option value=\"", htmlspecialchars($uname), "\"",
@@ -224,19 +224,19 @@
 					$users->moveNext();
 				}
 				echo "</select>\n";
-			    echo "<input type=\"hidden\" name=\"original_owner\" value=\"", htmlspecialchars($fndata->fields['proowner']),"\" />\n";
+			    echo "<input type=\"hidden\" name=\"original_owner\" value=\"", htmlspecialchars((string)$fndata->fields['proowner']),"\" />\n";
                             echo "</td></tr>\n";
                         }
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"save_edit\" />\n";
-			echo "<input type=\"hidden\" name=\"function\" value=\"", htmlspecialchars($_REQUEST['function']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"function_oid\" value=\"", htmlspecialchars($_REQUEST['function_oid']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"function\" value=\"", htmlspecialchars((string)$_REQUEST['function']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"function_oid\" value=\"", htmlspecialchars((string)$_REQUEST['function_oid']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 	}
 
 	/**
@@ -292,7 +292,7 @@
 
 			$funcdata->fields['proretset'] = $data->phpBool($funcdata->fields['proretset']);
 			$func_full = $funcdata->fields['proname'] . "(". $funcdata->fields['proarguments'] .")";
-			echo "<table style=\"width: 90%\">\n";
+			echo "<table class=\"table table-sm align-middle w-auto\" style=\"width: 90%\">\n";
 			echo "<tr><th class=\"data\">{$lang['strfunction']}</th>\n";
 			echo "<th class=\"data\">{$lang['strarguments']}</th>\n";
 			echo "<th class=\"data\">{$lang['strreturns']}</th>\n";
@@ -318,7 +318,7 @@
 				echo "<tr><th class=\"data\" colspan=\"4\">{$lang['strdefinition']}</th></tr>\n";
 				// Check to see if we have syntax highlighting for this language
 				if (isset($data->langmap[$funcdata->fields['prolanguage']])) {
-					$temp = syntax_highlight(htmlspecialchars($funcdata->fields['prosrc']), $data->langmap[$funcdata->fields['prolanguage']]);
+					$temp = syntax_highlight(htmlspecialchars((string)$funcdata->fields['prosrc']), $data->langmap[$funcdata->fields['prolanguage']]);
 					$tag = 'prenoescape';
 				}
 				else {
@@ -347,11 +347,11 @@
 				echo "</td></tr>\n";
 			}
 
-                        echo "<tr><td class=\"data1\" colspan=\"5\">{$lang['strowner']}: ", htmlspecialchars($funcdata->fields['proowner']),"\n";
+                        echo "<tr><td class=\"data1\" colspan=\"5\">{$lang['strowner']}: ", htmlspecialchars((string)$funcdata->fields['proowner']),"\n";
                         echo "</td></tr>\n";
 			echo "</table>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 
 		$navlinks = array(
 			'showall' => array (
@@ -433,16 +433,16 @@
 			}
 			else {
 				echo "<p>", sprintf($lang['strconfdropfunction'], $misc->printVal($_REQUEST['function'])), "</p>\n";
-				echo "<input type=\"hidden\" name=\"function\" value=\"", htmlspecialchars($_REQUEST['function']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"function_oid\" value=\"", htmlspecialchars($_REQUEST['function_oid']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"function\" value=\"", htmlspecialchars((string)$_REQUEST['function']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"function_oid\" value=\"", htmlspecialchars((string)$_REQUEST['function_oid']), "\" />\n";
 			}
 
 			echo "<input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
 
 			echo $misc->form;
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /><label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /><label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		}
 		else {
@@ -453,10 +453,10 @@
 					foreach($_POST['function_oid'] as $k => $s) {
 						$status = $data->dropFunction($s, isset($_POST['cascade']));
 						if ($status == 0)
-							$msg.= sprintf('%s: %s<br />', htmlentities($_POST['function'][$k], ENT_QUOTES, 'UTF-8'), $lang['strfunctiondropped']);
+							$msg.= sprintf('%s: %s<br />', htmlentities((string)$_POST['function'][$k], ENT_QUOTES, 'UTF-8'), $lang['strfunctiondropped']);
 						else {
 							$data->endTransaction();
-							doDefault(sprintf('%s%s: %s<br />', $msg, htmlentities($_POST['function'][$k], ENT_QUOTES, 'UTF-8'), $lang['strfunctiondroppedbad']));
+							doDefault(sprintf('%s%s: %s<br />', $msg, htmlentities((string)$_POST['function'][$k], ENT_QUOTES, 'UTF-8'), $lang['strfunctiondroppedbad']));
 							return;
 						}
 					}
@@ -529,16 +529,16 @@
 				$szSelected = " selected=\"selected\"";
 			}
 			/* this variable is include in the JS code below, so we need to ENT_QUOTES */
-			$szTypes .= "<option value=\"". htmlspecialchars($types->fields['typname'], ENT_QUOTES) ."\"{$szSelected}>";
-			$szTypes .= htmlspecialchars($types->fields['typname'], ENT_QUOTES) ."</option>";
+			$szTypes .= "<option value=\"". htmlspecialchars((string)$types->fields['typname'], ENT_QUOTES) ."\"{$szSelected}>";
+			$szTypes .= htmlspecialchars((string)$types->fields['typname'], ENT_QUOTES) ."</option>";
 			$types->moveNext();
 		}
 
-		$szFunctionName = "<td class=\"data1\"><input name=\"formFunction\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"".
-			htmlspecialchars($_POST['formFunction']) ."\" /></td>";
+		$szFunctionName = "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formFunction\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"".
+			htmlspecialchars((string)$_POST['formFunction']) ."\" /></td>";
 
-		$szArguments = "<td class=\"data1\"><input name=\"formArguments\" style=\"width:100%;\" size=\"16\" value=\"".
-			htmlspecialchars($_POST['formArguments']) ."\" /></td>";
+		$szArguments = "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formArguments\" style=\"width:100%;\" size=\"16\" value=\"".
+			htmlspecialchars((string)$_POST['formArguments']) ."\" /></td>";
 
 		$szSetOfSelected = "";
 		$szNotSetOfSelected = "";
@@ -548,12 +548,12 @@
 			$szSetOfSelected = " selected=\"selected\"";
 		}
 		$szReturns = "<td class=\"data1\" colspan=\"2\">";
-		$szReturns .= "<select name=\"formSetOf\">";
+		$szReturns .= "<select class=\"form-select form-select-sm\" name=\"formSetOf\">";
 		$szReturns .= "<option value=\"\"{$szNotSetOfSelected}></option>";
 		$szReturns .= "<option value=\"SETOF\"{$szSetOfSelected}>SETOF</option>";
 		$szReturns .= "</select>";
 
-		$szReturns .= "<select name=\"formReturns\">".$szTypes."</select>";
+		$szReturns .= "<select class=\"form-select form-select-sm\" name=\"formReturns\">".$szTypes."</select>";
 
 		// Create string array type selector
 
@@ -565,7 +565,7 @@
 			$szArraySelected = " selected=\"selected\"";
 		}
 
-		$szReturns .= "<select name=\"formArray\">";
+		$szReturns .= "<select class=\"form-select form-select-sm\" name=\"formArray\">";
 		$szReturns .= "<option value=\"\"{$szNotArraySelected}></option>";
 		$szReturns .= "<option value=\"[]\"{$szArraySelected}>[ ]</option>";
 		$szReturns .= "</select>\n</td>";
@@ -577,14 +577,14 @@
 			$szLanguage .= "<input type=\"hidden\" name=\"formLanguage\" value=\"{$_POST['formLanguage']}\" />\n";
 		}
 		else {
-			$szLanguage .= "<select name=\"formLanguage\">\n";
+			$szLanguage .= "<select class=\"form-select form-select-sm\" name=\"formLanguage\">\n";
 			while (!$langs->EOF) {
 				$szSelected = '';
 				if($langs->fields['lanname'] == $_POST['formLanguage']) {
 					$szSelected = ' selected="selected"';
 				}
 				if (strtolower($langs->fields['lanname']) != 'c' && strtolower($langs->fields['lanname']) != 'internal')
-					$szLanguage .= "<option value=\"". htmlspecialchars($langs->fields['lanname']). "\"{$szSelected}>\n".
+					$szLanguage .= "<option value=\"". htmlspecialchars((string)$langs->fields['lanname']). "\"{$szSelected}>\n".
 						$misc->printVal($langs->fields['lanname']) ."</option>";
 				$langs->moveNext();
 			}
@@ -594,31 +594,27 @@
 		$szLanguage .= "</td>";
 		$szJSArguments = "<tr><th class=\"data\" colspan=\"7\">{$lang['strarguments']}</th></tr>";
 		$arrayModes = array("IN","OUT","INOUT");
-		$szModes = "<select name=\"formArgModes[]\" style=\"width:100%;\">";
+		$szModes = "<select class=\"form-select form-select-sm\" name=\"formArgModes[]\" style=\"width:100%;\">";
 		foreach($arrayModes as $pV) {
 			$szModes .= "<option value=\"{$pV}\">{$pV}</option>";
 		}
 		$szModes .= "</select>";
-		$szArgReturns = "<select name=\"formArgArray[]\">";
+		$szArgReturns = "<select class=\"form-select form-select-sm\" name=\"formArgArray[]\">";
 		$szArgReturns .= "<option value=\"\"></option>";
 		$szArgReturns .= "<option value=\"[]\">[]</option>";
 		$szArgReturns .= "</select>";
-		if(!empty($conf['theme'])) {
-			$szImgPath = "images/themes/{$conf['theme']}";
-		} else {
-			$szImgPath = "images/themes/default";
-		}
+		$szImgPath = "images/themes/bootstrap5";
 		if(empty($msg)) {
 			$szJSTRArg = "<script type=\"text/javascript\" >addArg();</script>\n";
 		} else {
 			$szJSTRArg = "";
 		}
-		$szJSAddTR = "<tr id=\"parent_add_tr\" onclick=\"addArg();\" onmouseover=\"this.style.cursor='pointer'\">\n<td style=\"text-align: right\" colspan=\"6\" class=\"data3\"><table><tr><td class=\"data3\"><img src=\"{$szImgPath}/AddArguments.png\" alt=\"Add Argument\" /></td><td class=\"data3\"><span style=\"font-size: 8pt\">{$lang['strargadd']}</span></td></tr></table></td>\n</tr>\n";
+		$szJSAddTR = "<tr id=\"parent_add_tr\" onclick=\"addArg();\" onmouseover=\"this.style.cursor='pointer'\">\n<td style=\"text-align: right\" colspan=\"6\" class=\"data3\"><table class=\"table table-sm align-middle w-auto\"><tr><td class=\"data3\"><img src=\"{$szImgPath}/AddArguments.svg\" alt=\"Add Argument\" /></td><td class=\"data3\"><span style=\"font-size: 8pt\">{$lang['strargadd']}</span></td></tr></table></td>\n</tr>\n";
 
 		echo "<script src=\"functions.js\" type=\"text/javascript\"></script>
 		<script type=\"text/javascript\">
 			//<![CDATA[
-			var g_types_select = '<select name=\"formArgType[]\">{$szTypes}</select>{$szArgReturns}';
+			var g_types_select = '<select class=\"form-select form-select-sm\" name=\"formArgType[]\">{$szTypes}</select>{$szArgReturns}';
 			var g_modes_select = '{$szModes}';
 			var g_name = '';
 			var g_lang_strargremove = '", htmlspecialchars($lang["strargremove"], ENT_QUOTES) ,"';
@@ -633,7 +629,7 @@
 		</script>
 		";
 		echo "<form action=\"functions.php\" method=\"post\">\n";
-		echo "<table><tbody id=\"args_table\">\n";
+		echo "<table class=\"table table-sm align-middle w-auto\"><tbody id=\"args_table\">\n";
 		echo "<tr><th class=\"data required\">{$lang['strname']}</th>\n";
 		echo "<th class=\"data required\" colspan=\"2\">{$lang['strreturns']}</th>\n";
 		echo "<th class=\"data required\">{$lang['strproglanguage']}</th></tr>\n";
@@ -653,32 +649,32 @@
 		if ($fnlang == 'c') {
 			echo "<tr><th class=\"data required\" colspan=\"2\">{$lang['strobjectfile']}</th>\n";
 			echo "<th class=\"data\" colspan=\"2\">{$lang['strlinksymbol']}</th></tr>\n";
-			echo "<tr><td class=\"data1\" colspan=\"2\"><input type=\"text\" name=\"formObjectFile\" style=\"width:100%\" value=\"",
-				htmlspecialchars($_POST['formObjectFile']), "\" /></td>\n";
-			echo "<td class=\"data1\" colspan=\"2\"><input type=\"text\" name=\"formLinkSymbol\" style=\"width:100%\" value=\"",
-				htmlspecialchars($_POST['formLinkSymbol']), "\" /></td></tr>\n";
+			echo "<tr><td class=\"data1\" colspan=\"2\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"formObjectFile\" style=\"width:100%\" value=\"",
+				htmlspecialchars((string)$_POST['formObjectFile']), "\" /></td>\n";
+			echo "<td class=\"data1\" colspan=\"2\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"formLinkSymbol\" style=\"width:100%\" value=\"",
+				htmlspecialchars((string)$_POST['formLinkSymbol']), "\" /></td></tr>\n";
 		} else if ($fnlang == 'internal') {
 			echo "<tr><th class=\"data\" colspan=\"4\">{$lang['strlinksymbol']}</th></tr>\n";
-			echo "<tr><td class=\"data1\" colspan=\"4\"><input type=\"text\" name=\"formLinkSymbol\" style=\"width:100%\" value=\"",
-				htmlspecialchars($_POST['formLinkSymbol']), "\" /></td></tr>\n";
+			echo "<tr><td class=\"data1\" colspan=\"4\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"formLinkSymbol\" style=\"width:100%\" value=\"",
+				htmlspecialchars((string)$_POST['formLinkSymbol']), "\" /></td></tr>\n";
 		} else {
 			echo "<tr><th class=\"data required\" colspan=\"4\">{$lang['strdefinition']}</th></tr>\n";
-			echo "<tr><td class=\"data1\" colspan=\"4\"><textarea style=\"width:100%;\" rows=\"20\" cols=\"50\" name=\"formDefinition\">",
-				htmlspecialchars($_POST['formDefinition']), "</textarea></td></tr>\n";
+			echo "<tr><td class=\"data1\" colspan=\"4\"><textarea class=\"form-control form-control-sm\" style=\"width:100%;\" rows=\"20\" cols=\"50\" name=\"formDefinition\">",
+				htmlspecialchars((string)$_POST['formDefinition']), "</textarea></td></tr>\n";
 		}
 		
 		// Display function comment
 		echo "<tr><th class=\"data\" colspan=\"4\">{$lang['strcomment']}</th></tr>\n";
-		echo "<tr><td class=\"data1\" colspan=\"4\"><textarea style=\"width:100%;\" name=\"formComment\" rows=\"3\" cols=\"50\">",
-			htmlspecialchars($_POST['formComment']), "</textarea></td></tr>\n";
+		echo "<tr><td class=\"data1\" colspan=\"4\"><textarea class=\"form-control form-control-sm\" style=\"width:100%;\" name=\"formComment\" rows=\"3\" cols=\"50\">",
+			htmlspecialchars((string)$_POST['formComment']), "</textarea></td></tr>\n";
 
 		// Display function cost options
 		if ($data->hasFunctionCosting()) {
 			echo "<tr><th class=\"data required\" colspan=\"4\">{$lang['strfunctioncosting']}</th></tr>\n";
-			echo "<td class=\"data1\" colspan=\"2\">{$lang['strexecutioncost']}: <input name=\"formCost\" size=\"16\" value=\"".
-				htmlspecialchars($_POST['formCost']) ."\" /></td>";
-			echo "<td class=\"data1\" colspan=\"2\">{$lang['strresultrows']}: <input name=\"formRows\" size=\"16\" value=\"".
-				htmlspecialchars($_POST['formRows']) ."\" /></td>";
+			echo "<td class=\"data1\" colspan=\"2\">{$lang['strexecutioncost']}: <input class=\"form-control form-control-sm\" name=\"formCost\" size=\"16\" value=\"".
+				htmlspecialchars((string)$_POST['formCost']) ."\" /></td>";
+			echo "<td class=\"data1\" colspan=\"2\">{$lang['strresultrows']}: <input class=\"form-control form-control-sm\" name=\"formRows\" size=\"16\" value=\"".
+				htmlspecialchars((string)$_POST['formRows']) ."\" /></td>";
 		}
 
 		// Display function properties
@@ -687,7 +683,7 @@
 			echo "<tr><td class=\"data1\" colspan=\"4\">\n";
 			$i = 0;
 			foreach ($data->funcprops as $k => $v) {
-				echo "<select name=\"formProperties[{$i}]\">\n";
+				echo "<select class=\"form-select form-select-sm\" name=\"formProperties[{$i}]\">\n";
 				foreach ($v as $p) {
 					echo "<option value=\"", htmlspecialchars($p), "\"",
 						($p == $_POST['formProperties'][$i]) ? ' selected="selected"' : '',
@@ -702,8 +698,8 @@
 		echo $szJSTRArg;
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_create\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		echo "</form>\n";
 		echo $szJS;
 	}

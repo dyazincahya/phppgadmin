@@ -53,11 +53,11 @@
 		
 		echo "<form action=\"database.php\" method=\"post\" target=\"detail\">\n";
 		_printConnection();
-		echo "<p><input name=\"term\" value=\"", htmlspecialchars($_REQUEST['term']), 
+		echo "<div class=\"input-group ppa-find mb-4\"><input class=\"form-control\" name=\"term\" aria-label=\"{$lang['strfind']}\" placeholder=\"{$lang['strfind']}...\" value=\"", htmlspecialchars((string)$_REQUEST['term']), 
 			"\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" />\n";
 			
 		// Output list of filters.  This is complex due to all the 'has' and 'conf' feature possibilities
-		echo "<select name=\"filter\">\n";
+		echo "<select class=\"form-select flex-grow-0 w-auto\" name=\"filter\">\n";
 		echo "\t<option value=\"\"", ($_REQUEST['filter'] == '') ? ' selected="selected"' : '', ">{$lang['strallobjects']}</option>\n";
 		echo "\t<option value=\"SCHEMA\"", ($_REQUEST['filter'] == 'SCHEMA') ? ' selected="selected"' : '', ">{$lang['strschemas']}</option>\n";
 		echo "\t<option value=\"TABLE\"", ($_REQUEST['filter'] == 'TABLE') ? ' selected="selected"' : '', ">{$lang['strtables']}</option>\n";
@@ -80,8 +80,8 @@
 		}
 		echo "</select>\n";
 					
-		echo "<input type=\"submit\" value=\"{$lang['strfind']}\" />\n";
-		echo "<input type=\"hidden\" name=\"action\" value=\"find\" /></p>\n";
+		echo "<input class=\"btn btn-primary\" type=\"submit\" value=\"{$lang['strfind']}\" />\n";
+		echo "<input type=\"hidden\" name=\"action\" value=\"find\" /></div>\n";
 		echo "</form>\n";
 
 		// Default focus
@@ -112,26 +112,26 @@
 		
 		echo "<p><label>";
 		$misc->printHelp($lang['strsearchpath'], 'pg.schema.search_path');
-		echo ": <input type=\"text\" name=\"search_path\" size=\"50\" value=\"",
-			htmlspecialchars($_REQUEST['search_path']), "\" /></label></p>\n";
+		echo ": <input class=\"form-control form-control-sm\" type=\"text\" name=\"search_path\" size=\"50\" value=\"",
+			htmlspecialchars((string)$_REQUEST['search_path']), "\" /></label></p>\n";
 		
-		echo "<textarea style=\"width:98%;\" rows=\"10\" cols=\"50\" name=\"query\">",
+		echo "<textarea class=\"form-control form-control-sm\" style=\"width:98%;\" rows=\"10\" cols=\"50\" name=\"query\">",
 			htmlspecialchars($_SESSION['sqlquery']), "</textarea>\n";
 
 		// Check that file uploads are enabled
 		if (ini_get('file_uploads')) {
 			// Don't show upload option if max size of uploads is zero
 			$max_size = $misc->inisizeToBytes(ini_get('upload_max_filesize'));
-			if (is_double($max_size) && $max_size > 0) {
+			if (is_float($max_size) && $max_size > 0) {
 				echo "<p><input type=\"hidden\" name=\"MAX_FILE_SIZE\" value=\"{$max_size}\" />\n";
-				echo "<label for=\"script\">{$lang['struploadscript']}</label> <input id=\"script\" name=\"script\" type=\"file\" /></p>\n";
+				echo "<label for=\"script\">{$lang['struploadscript']}</label> <input class=\"form-control form-control-sm\" id=\"script\" name=\"script\" type=\"file\" /></p>\n";
 			}
 		}
 
-		echo "<p><label for=\"paginate\"><input type=\"checkbox\" id=\"paginate\" name=\"paginate\"", (isset($_REQUEST['paginate']) ? ' checked="checked"' : ''), " />&nbsp;{$lang['strpaginate']}</label></p>\n";
+		echo "<p><label for=\"paginate\"><input class=\"form-check-input\" type=\"checkbox\" id=\"paginate\" name=\"paginate\"", (isset($_REQUEST['paginate']) ? ' checked="checked"' : ''), " />&nbsp;{$lang['strpaginate']}</label></p>\n";
 		
-		echo "<p><input type=\"submit\" name=\"execute\" accesskey=\"r\" value=\"{$lang['strexecute']}\" />\n";
-		echo "<input type=\"reset\" accesskey=\"q\" value=\"{$lang['strreset']}\" /></p>\n";
+		echo "<p><input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"execute\" accesskey=\"r\" value=\"{$lang['strexecute']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"reset\" accesskey=\"q\" value=\"{$lang['strreset']}\" /></p>\n";
 		echo "</form>\n";
 		
 		// Default focus

@@ -309,7 +309,7 @@ class ADODB_base {
 	 */
 	function phpArray($dbarr) {
 		// Take off the first and last characters (the braces)
-		$arr = substr($dbarr, 1, strlen($dbarr) - 2);
+		$arr = substr((string)$dbarr, 1, -1);
 
 		// Pick out array entries by carefully parsing.  This is necessary in order
 		// to cope with double quotes and commas, etc.

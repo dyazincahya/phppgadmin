@@ -20,8 +20,12 @@
 	
 	$server_info = $misc->getServerInfo($_REQUEST['server']);
 	
+	echo "<div class=\"ppa-login\">\n<div class=\"ppa-login-head\">\n";
 	$misc->printTitle(sprintf($lang['strlogintitle'], $server_info['desc']));
-	
+	echo '<p class="ppa-address">', htmlspecialchars((empty($server_info['host']) ? 'localhost' : $server_info['host']) . ':' . $server_info['port']), "</p>\n";
+	echo '<p><a href="servers.php">', $lang['strservers'], "</a></p>\n";
+	echo "</div>\n<div class=\"ppa-login-body\">\n";
+
 	if (isset($msg)) $misc->printMsg($msg);
 
 	$md5_server = md5($_REQUEST['server']);
@@ -64,28 +68,30 @@
 		echo "<input type=\"hidden\" name=\"", htmlspecialchars($key), "\" value=\"", htmlspecialchars($val), "\" />\n";
 	}
 ?>
-	<input type="hidden" name="loginServer" value="<?php echo htmlspecialchars($_REQUEST['server']); ?>" />
-	<table class="navbar" border="0" cellpadding="5" cellspacing="3">
+	<input type="hidden" name="loginServer" value="<?php echo htmlspecialchars((string)$_REQUEST['server']); ?>" />
+	<table class="ppa-login-table" border="0" cellpadding="5" cellspacing="3">
 		<tr>
-			<td><?php echo $lang['strusername']; ?></td>
-			<td><input type="text" name="loginUsername" value="<?php if (isset($_POST['loginUsername'])) echo htmlspecialchars($_POST['loginUsername']); ?>" size="24" /></td>
+			<td><label for="loginUsername"><?php echo $lang['strusername']; ?></label></td>
+			<td><input class="form-control form-control-sm" type="text" id="loginUsername" autocomplete="username" name="loginUsername" value="<?php if (isset($_POST['loginUsername'])) echo htmlspecialchars((string)$_POST['loginUsername']); ?>" size="24" /></td>
 		</tr>
 		<tr>
-			<td><?php echo $lang['strpassword']; ?></td>
-			<td><input id="loginPassword" type="password" name="loginPassword_<?php echo $md5_server; ?>" size="24" /></td>
+			<td><label for="loginPassword"><?php echo $lang['strpassword']; ?></label></td>
+			<td><input class="form-control form-control-sm" id="loginPassword" autocomplete="current-password" type="password" name="loginPassword_<?php echo $md5_server; ?>" size="24" /></td>
 		</tr>
 	</table>
 <?php if (sizeof($conf['servers']) > 1) : ?>
-	<p><input type="checkbox" id="loginShared" name="loginShared" <?php echo isset($_POST['loginShared']) ? 'checked="checked"' : '' ?> /><label for="loginShared"><?php echo $lang['strtrycred'] ?></label></p>
+	<p><input class="form-check-input" type="checkbox" id="loginShared" name="loginShared" <?php echo isset($_POST['loginShared']) ? 'checked="checked"' : '' ?> /><label for="loginShared"><?php echo $lang['strtrycred'] ?></label></p>
 <?php endif; ?>
 	<p>
-		<input type="submit" id="loginSubmit" name="loginSubmit" value="<?php echo $lang['strlogin']; ?>" />
+		<input class="btn btn-sm btn-primary" type="submit" id="loginSubmit" name="loginSubmit" value="<?php echo $lang['strlogin']; ?>" />
 		<span id="loginLoading" role="status" aria-live="polite">
 			<span class="login-spinner" aria-hidden="true"></span>
 			<span class="login-loading-text"><?php echo $lang['strloading']; ?></span>
 		</span>
 	</p>
 </form>
+</div>
+</div>
 
 <script type="text/javascript">
 	var uname = document.login_form.loginUsername;

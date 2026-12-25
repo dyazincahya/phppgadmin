@@ -39,16 +39,16 @@
 				$misc->printMsg($msg);
 
 				echo "<form action=\"tables.php\" method=\"post\">\n";
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-				echo "\t\t<td class=\"data\"><input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-					htmlspecialchars($_REQUEST['name']), "\" /></td>\n\t</tr>\n";
+				echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+					htmlspecialchars((string)$_REQUEST['name']), "\" /></td>\n\t</tr>\n";
 				echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strnumcols']}</th>\n";
-				echo "\t\t<td class=\"data\"><input name=\"fields\" size=\"5\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-					htmlspecialchars($_REQUEST['fields']), "\" /></td>\n\t</tr>\n";
+				echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"fields\" size=\"5\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+					htmlspecialchars((string)$_REQUEST['fields']), "\" /></td>\n\t</tr>\n";
 				if ($data->hasServerOids()) {
 					echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['stroptions']}</th>\n";
-					echo "\t\t<td class=\"data\"><label for=\"withoutoids\"><input type=\"checkbox\" id=\"withoutoids\" name=\"withoutoids\"", isset($_REQUEST['withoutoids']) ? ' checked="checked"' : '', " />WITHOUT OIDS</label></td>\n\t</tr>\n";
+					echo "\t\t<td class=\"data\"><label for=\"withoutoids\"><input class=\"form-check-input\" type=\"checkbox\" id=\"withoutoids\" name=\"withoutoids\"", isset($_REQUEST['withoutoids']) ? ' checked="checked"' : '', " />WITHOUT OIDS</label></td>\n\t</tr>\n";
 				} else {
 					echo "\t\t<input type=\"hidden\" id=\"withoutoids\" name=\"withoutoids\" value=\"checked\"\n";
 				}
@@ -56,13 +56,13 @@
 				// Tablespace (if there are any)
 				if ($data->hasTablespaces() && $tablespaces->recordCount() > 0) {
 					echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strtablespace']}</th>\n";
-					echo "\t\t<td class=\"data1\">\n\t\t\t<select name=\"spcname\">\n";
+					echo "\t\t<td class=\"data1\">\n\t\t\t<select class=\"form-select form-select-sm\" name=\"spcname\">\n";
 					// Always offer the default (empty) option
 					echo "\t\t\t\t<option value=\"\"",
 						($_REQUEST['spcname'] == '') ? ' selected="selected"' : '', "></option>\n";
 					// Display all other tablespaces
 					while (!$tablespaces->EOF) {
-						$spcname = htmlspecialchars($tablespaces->fields['spcname']);
+						$spcname = htmlspecialchars((string)$tablespaces->fields['spcname']);
 						echo "\t\t\t\t<option value=\"{$spcname}\"",
 							($tablespaces->fields['spcname'] == $_REQUEST['spcname']) ? ' selected="selected"' : '', ">{$spcname}</option>\n";
 						$tablespaces->moveNext();
@@ -71,15 +71,15 @@
 				}
 
 				echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-				echo "\t\t<td><textarea name=\"tblcomment\" rows=\"3\" cols=\"32\">",
-					htmlspecialchars($_REQUEST['tblcomment']), "</textarea></td>\n\t</tr>\n";
+				echo "\t\t<td><textarea class=\"form-control form-control-sm\" name=\"tblcomment\" rows=\"3\" cols=\"32\">",
+					htmlspecialchars((string)$_REQUEST['tblcomment']), "</textarea></td>\n\t</tr>\n";
 
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"create\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"2\" />\n";
 				echo $misc->form;
-				echo "<input type=\"submit\" value=\"{$lang['strnext']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strnext']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 				break;
 			case 2:
@@ -109,7 +109,7 @@
 				echo "<form action=\"tables.php\" method=\"post\">\n";
 
 				// Output table header
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "\t<tr><th colspan=\"2\" class=\"data required\">{$lang['strcolumn']}</th><th colspan=\"2\" class=\"data required\">{$lang['strtype']}</th>";
 				echo "<th class=\"data\">{$lang['strlength']}</th><th class=\"data\">{$lang['strnotnull']}</th>";
 				echo "<th class=\"data\">{$lang['struniquekey']}</th><th class=\"data\">{$lang['strprimarykey']}</th>";
@@ -122,9 +122,9 @@
 					if (!isset($_REQUEST['colcomment'][$i])) $_REQUEST['colcomment'][$i] = '';
 
 					echo "\t<tr>\n\t\t<td>", $i + 1, ".&nbsp;</td>\n";
-					echo "\t\t<td><input name=\"field[{$i}]\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
-						htmlspecialchars($_REQUEST['field'][$i]), "\" /></td>\n";
-					echo "\t\t<td>\n\t\t\t<select name=\"type[{$i}]\" id=\"types{$i}\" onchange=\"checkLengths(this.options[this.selectedIndex].value,{$i});\">\n";
+					echo "\t\t<td><input class=\"form-control form-control-sm\" name=\"field[{$i}]\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+						htmlspecialchars((string)$_REQUEST['field'][$i]), "\" /></td>\n";
+					echo "\t\t<td>\n\t\t\t<select class=\"form-select form-select-sm\" name=\"type[{$i}]\" id=\"types{$i}\" onchange=\"checkLengths(this.options[this.selectedIndex].value,{$i});\">\n";
 					// Output any "magic" types
 					foreach ($data->extraTypes as $v) {
 						$types_for_js[strtolower($v)] = 1;
@@ -152,23 +152,23 @@
 					}
 
 					// Output array type selector
-					echo "\t\t<td>\n\t\t\t<select name=\"array[{$i}]\">\n";
+					echo "\t\t<td>\n\t\t\t<select class=\"form-select form-select-sm\" name=\"array[{$i}]\">\n";
 					echo "\t\t\t\t<option value=\"\"", (isset($_REQUEST['array'][$i]) && $_REQUEST['array'][$i] == '') ? ' selected="selected"' : '', "></option>\n";
 					echo "\t\t\t\t<option value=\"[]\"", (isset($_REQUEST['array'][$i]) && $_REQUEST['array'][$i] == '[]') ? ' selected="selected"' : '', ">[ ]</option>\n";
 					echo "\t\t\t</select>\n\t\t</td>\n";
 
-					echo "\t\t<td><input name=\"length[{$i}]\" id=\"lengths{$i}\" size=\"10\" value=\"",
-						htmlspecialchars($_REQUEST['length'][$i]), "\" /></td>\n";
-					echo "\t\t<td><input type=\"checkbox\" name=\"notnull[{$i}]\"", (isset($_REQUEST['notnull'][$i])) ? ' checked="checked"' : '', " /></td>\n";
-					echo "\t\t<td style=\"text-align: center\"><input type=\"checkbox\" name=\"uniquekey[{$i}]\""
+					echo "\t\t<td><input class=\"form-control form-control-sm\" name=\"length[{$i}]\" id=\"lengths{$i}\" size=\"10\" value=\"",
+						htmlspecialchars((string)$_REQUEST['length'][$i]), "\" /></td>\n";
+					echo "\t\t<td><input class=\"form-check-input\" type=\"checkbox\" name=\"notnull[{$i}]\"", (isset($_REQUEST['notnull'][$i])) ? ' checked="checked"' : '', " /></td>\n";
+					echo "\t\t<td style=\"text-align: center\"><input class=\"form-check-input\" type=\"checkbox\" name=\"uniquekey[{$i}]\""
 						.(isset($_REQUEST['uniquekey'][$i]) ? ' checked="checked"' :'')." /></td>\n";
-					echo "\t\t<td style=\"text-align: center\"><input type=\"checkbox\" name=\"primarykey[{$i}]\" "
+					echo "\t\t<td style=\"text-align: center\"><input class=\"form-check-input\" type=\"checkbox\" name=\"primarykey[{$i}]\" "
 						.(isset($_REQUEST['primarykey'][$i]) ? ' checked="checked"' : '')
 						." /></td>\n";
-					echo "\t\t<td><input name=\"default[{$i}]\" size=\"20\" value=\"",
-						htmlspecialchars($_REQUEST['default'][$i]), "\" /></td>\n";
-					echo "\t\t<td><input name=\"colcomment[{$i}]\" size=\"40\" value=\"",
-						htmlspecialchars($_REQUEST['colcomment'][$i]), "\" />
+					echo "\t\t<td><input class=\"form-control form-control-sm\" name=\"default[{$i}]\" size=\"20\" value=\"",
+						htmlspecialchars((string)$_REQUEST['default'][$i]), "\" /></td>\n";
+					echo "\t\t<td><input class=\"form-control form-control-sm\" name=\"colcomment[{$i}]\" size=\"40\" value=\"",
+						htmlspecialchars((string)$_REQUEST['colcomment'][$i]), "\" />
 						<script type=\"text/javascript\">checkLengths(document.getElementById('types{$i}').value,{$i});</script>
 						</td>\n\t</tr>\n";
 				}
@@ -176,17 +176,17 @@
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"create\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"3\" />\n";
 				echo $misc->form;
-				echo "<input type=\"hidden\" name=\"name\" value=\"", htmlspecialchars($_REQUEST['name']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"fields\" value=\"", htmlspecialchars($_REQUEST['fields']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"name\" value=\"", htmlspecialchars((string)$_REQUEST['name']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"fields\" value=\"", htmlspecialchars((string)$_REQUEST['fields']), "\" />\n";
 				if (isset($_REQUEST['withoutoids'])) {
 					echo "<input type=\"hidden\" name=\"withoutoids\" value=\"true\" />\n";
 				}
-				echo "<input type=\"hidden\" name=\"tblcomment\" value=\"", htmlspecialchars($_REQUEST['tblcomment']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"tblcomment\" value=\"", htmlspecialchars((string)$_REQUEST['tblcomment']), "\" />\n";
 				if (isset($_REQUEST['spcname'])) {
-					echo "<input type=\"hidden\" name=\"spcname\" value=\"", htmlspecialchars($_REQUEST['spcname']), "\" />\n";
+					echo "<input type=\"hidden\" name=\"spcname\" value=\"", htmlspecialchars((string)$_REQUEST['spcname']), "\" />\n";
 				}
-				echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 
 				break;
@@ -274,8 +274,8 @@
 			unset($tbltmp);
 
 			echo "<form action=\"tables.php\" method=\"post\">\n";
-			echo "<table>\n\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-			echo "\t\t<td class=\"data\"><input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", htmlspecialchars($_REQUEST['name']), "\" /></td>\n\t</tr>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
+			echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", htmlspecialchars((string)$_REQUEST['name']), "\" /></td>\n\t</tr>\n";
 			echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strcreatetablelikeparent']}</th>\n";
 			echo "\t\t<td class=\"data\">";
 			echo GUI::printCombo($tables, 'like', true, $tblsel, false);
@@ -294,16 +294,16 @@
 				}
 			}
 			echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['stroptions']}</th>\n\t\t<td class=\"data\">";
-			echo "<label for=\"withdefaults\"><input type=\"checkbox\" id=\"withdefaults\" name=\"withdefaults\"",
+			echo "<label for=\"withdefaults\"><input class=\"form-check-input\" type=\"checkbox\" id=\"withdefaults\" name=\"withdefaults\"",
 				isset($_REQUEST['withdefaults']) ? ' checked="checked"' : '',
 				"/>{$lang['strcreatelikewithdefaults']}</label>";
 			if ($data->hasCreateTableLikeWithConstraints()) {
-				echo "<br /><label for=\"withconstraints\"><input type=\"checkbox\" id=\"withconstraints\" name=\"withconstraints\"",
+				echo "<br /><label for=\"withconstraints\"><input class=\"form-check-input\" type=\"checkbox\" id=\"withconstraints\" name=\"withconstraints\"",
 					isset($_REQUEST['withconstraints']) ? ' checked="checked"' : '',
 					"/>{$lang['strcreatelikewithconstraints']}</label>";
 			}
 			if ($data->hasCreateTableLikeWithIndexes()) {
-				echo "<br /><label for=\"withindexes\"><input type=\"checkbox\" id=\"withindexes\" name=\"withindexes\"",
+				echo "<br /><label for=\"withindexes\"><input class=\"form-check-input\" type=\"checkbox\" id=\"withindexes\" name=\"withindexes\"",
 					isset($_REQUEST['withindexes']) ? ' checked="checked"' : '',
 					"/>{$lang['strcreatelikewithindexes']}</label>";
 			}
@@ -312,8 +312,8 @@
 
 			echo "<input type=\"hidden\" name=\"action\" value=\"confcreatelike\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<p><input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -372,7 +372,7 @@
 				echo "//]]>\n";
 				echo "</script>\n";
 
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 				// Output table header
 				echo "<tr><th class=\"data\">{$lang['strshow']}</th><th class=\"data\">{$lang['strcolumn']}</th>";
@@ -391,12 +391,12 @@
 					$id = (($i % 2) == 0 ? '1' : '2');
 					echo "<tr class=\"data{$id}\">\n";
 					echo "<td style=\"white-space:nowrap;\">";
-					echo "<input type=\"checkbox\" name=\"show[", htmlspecialchars($attrs->fields['attname']), "]\"",
+					echo "<input class=\"form-check-input\" type=\"checkbox\" name=\"show[", htmlspecialchars((string)$attrs->fields['attname']), "]\"",
 						isset($_REQUEST['show'][$attrs->fields['attname']]) ? ' checked="checked"' : '', " /></td>";
 					echo "<td style=\"white-space:nowrap;\">", $misc->printVal($attrs->fields['attname']), "</td>";
 					echo "<td style=\"white-space:nowrap;\">", $misc->printVal($data->formatType($attrs->fields['type'], $attrs->fields['atttypmod'])), "</td>";
 					echo "<td style=\"white-space:nowrap;\">";
-					echo "<select name=\"ops[{$attrs->fields['attname']}]\">\n";
+					echo "<select class=\"form-select form-select-sm\" name=\"ops[{$attrs->fields['attname']}]\">\n";
 					foreach (array_keys($data->selectOps) as $v) {
 						echo "<option value=\"", htmlspecialchars($v), "\"", ($v == $_REQUEST['ops'][$attrs->fields['attname']]) ? ' selected="selected"' : '',
 						">", htmlspecialchars($v), "</option>\n";
@@ -409,17 +409,17 @@
 					$attrs->moveNext();
 				}
 				// Select all checkbox
-				echo "<tr><td colspan=\"5\"><input type=\"checkbox\" id=\"selectall\" name=\"selectall\" accesskey=\"a\" onclick=\"javascript:selectAll()\" /><label for=\"selectall\">{$lang['strselectallfields']}</label></td>";
+				echo "<tr><td colspan=\"5\"><input class=\"form-check-input\" type=\"checkbox\" id=\"selectall\" name=\"selectall\" accesskey=\"a\" onclick=\"javascript:selectAll()\" /><label for=\"selectall\">{$lang['strselectallfields']}</label></td>";
 				echo "</tr></table>\n";
 			}
 			else echo "<p>{$lang['strinvalidparam']}</p>\n";
 
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"selectrows\" />\n";
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"subject\" value=\"table\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"select\" accesskey=\"r\" value=\"{$lang['strselect']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"select\" accesskey=\"r\" value=\"{$lang['strselect']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -475,7 +475,7 @@
 
 			echo "<form action=\"tables.php\" method=\"post\" id=\"ac_form\">\n";
 			if ($attrs->recordCount() > 0) {
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 				// Output table header
 				echo "<tr><th class=\"data\">{$lang['strcolumn']}</th><th class=\"data\">{$lang['strtype']}</th>";
@@ -501,16 +501,16 @@
 					echo "<td style=\"white-space:nowrap;\">\n";
 					echo $misc->printVal($data->formatType($attrs->fields['type'], $attrs->fields['atttypmod']));
 					echo "<input type=\"hidden\" name=\"types[{$attrs->fields['attnum']}]\" value=\"",
-						htmlspecialchars($attrs->fields['type']), "\" /></td>";
+						htmlspecialchars((string)$attrs->fields['type']), "\" /></td>";
 					echo "<td style=\"white-space:nowrap;\">\n";
-					echo "<select name=\"format[{$attrs->fields['attnum']}]\">\n";
+					echo "<select class=\"form-select form-select-sm\" name=\"format[{$attrs->fields['attnum']}]\">\n";
 					echo "<option value=\"VALUE\"", ($_REQUEST['format'][$attrs->fields['attnum']] == 'VALUE') ? ' selected="selected"' : '', ">{$lang['strvalue']}</option>\n";
 					echo "<option value=\"EXPRESSION\"", ($_REQUEST['format'][$attrs->fields['attnum']] == 'EXPRESSION') ? ' selected="selected"' : '', ">{$lang['strexpression']}</option>\n";
 					echo "</select>\n</td>\n";
 					echo "<td style=\"white-space:nowrap;\">";
 					// Output null box if the column allows nulls (doesn't look at CHECKs or ASSERTIONS)
 					if (!$attrs->fields['attnotnull']) {
-						echo "<label><span><input type=\"checkbox\" name=\"nulls[{$attrs->fields['attnum']}]\"",
+						echo "<label><span><input class=\"form-check-input\" type=\"checkbox\" name=\"nulls[{$attrs->fields['attnum']}]\"",
 							isset($_REQUEST['nulls'][$attrs->fields['attnum']]) ? ' checked="checked"' : '', " /></span></label></td>";
 					}
 					else {
@@ -540,22 +540,22 @@
 				echo "<input type=\"hidden\" name=\"action\" value=\"insertrow\" />\n";
 				echo "<input type=\"hidden\" name=\"fields\" value=\"", htmlentities(serialize($fields), ENT_QUOTES, 'UTF-8') ,"\" />\n";
 				echo "<input type=\"hidden\" name=\"protection_counter\" value=\"".$_SESSION['counter']."\" />\n";
-				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
-				echo "<p><input type=\"submit\" name=\"insert\" value=\"{$lang['strinsert']}\" />\n";
-				echo "<input type=\"submit\" name=\"insertandrepeat\" accesskey=\"r\" value=\"{$lang['strinsertandrepeat']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
+				echo "<p><input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"insert\" value=\"{$lang['strinsert']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"insertandrepeat\" accesskey=\"r\" value=\"{$lang['strinsertandrepeat']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 				
 				if($fksprops !== false) {
 					if ($conf['autocomplete'] != 'default off')
-						echo "<input type=\"checkbox\" id=\"no_ac\" value=\"1\" checked=\"checked\" /><label for=\"no_ac\">{$lang['strac']}</label>\n";
+						echo "<input class=\"form-check-input\" type=\"checkbox\" id=\"no_ac\" value=\"1\" checked=\"checked\" /><label for=\"no_ac\">{$lang['strac']}</label>\n";
 					else
-						echo "<input type=\"checkbox\" id=\"no_ac\" value=\"0\" /><label for=\"no_ac\">{$lang['strac']}</label>\n";
+						echo "<input class=\"form-check-input\" type=\"checkbox\" id=\"no_ac\" value=\"0\" /><label for=\"no_ac\">{$lang['strac']}</label>\n";
 				}
 				echo "</p>\n";
 			}
 			else { 
-				echo "<p>{$lang['strnofieldsforinsert']}</p>\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+				$misc->printEmpty($lang['strnofieldsforinsert']);
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			}
 			echo $misc->form;
 			echo "</form>\n";
@@ -616,14 +616,14 @@
 				echo "<p>", sprintf($lang['strconfemptytable'], $misc->printVal($_REQUEST['table'])), "</p>\n";
 
 				echo "<form action=\"tables.php\" method=\"post\">\n";
-				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			} // END not multi empty
 
 			if (!empty($_REQUEST['ppa_modal']))
 				echo "<input type=\"hidden\" name=\"ppa_modal\" value=\"1\" />\n";
 			echo "<input type=\"hidden\" name=\"action\" value=\"empty\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"empty\" value=\"{$lang['strempty']}\" /> <input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"empty\" value=\"{$lang['strempty']}\" /> <input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		} // END if confirm
 		else { // Do Empty
@@ -685,16 +685,16 @@
 				echo "<p>", sprintf($lang['strconfdroptable'], $misc->printVal($_REQUEST['table'])), "</p>\n";
 
 				echo "<form action=\"tables.php\" method=\"post\">\n";
-				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			}// END if multi drop
 
 			if (!empty($_REQUEST['ppa_modal']))
 				echo "<input type=\"hidden\" name=\"ppa_modal\" value=\"1\" />\n";
 			echo "<input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		} // END confirm
 		else {

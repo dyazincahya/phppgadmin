@@ -37,7 +37,7 @@
 				case PGSQL_TUPLES_OK:
 					// If rows returned, then display the results
 					$num_fields = pg_numfields($rs);
-					echo "<p><table>\n<tr>";
+					echo "<p><table class=\"table table-sm align-middle w-auto\">\n<tr>";
 					for ($k = 0; $k < $num_fields; $k++) {
 						echo "<th class=\"data\">", $misc->printVal(pg_fieldname($rs, $k)), "</th>";
 					}
@@ -145,7 +145,7 @@
 	
 			// First, if rows returned, then display the results
 			if ($rs->recordCount() > 0) {
-				echo "<table>\n<tr>";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n<tr>";
 				foreach ($rs->fields as $k => $v) {
 					$finfo = $rs->fetchField($k);
 					echo "<th class=\"data\">", $misc->printVal($finfo->name), "</th>";
@@ -171,7 +171,7 @@
 				echo "<p>", $data->conn->Affected_Rows(), " {$lang['strrowsaff']}</p>\n";
 			}
 			// Otherwise nodata to print
-			else echo '<p>', $lang['strnodata'], "</p>\n";
+			else $misc->printEmpty($lang['strnodata']);
 		}
 	}
 

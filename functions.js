@@ -18,7 +18,7 @@ function buildArgImages(orig_td) {
 	var tr = document.createElement("tr");
 	var td = document.createElement("td");
 	var img = document.createElement("img");
-	img.src="images/themes/default/RaiseArgument.png";
+	img.src="images/themes/bootstrap5/RaiseArgument.svg";
 	td.onmouseover=function() { this.style.cursor='pointer';this.title=g_lang_strargraise;  }
 	td.onclick=function() { swapArgTR(this.parentNode.parentNode.parentNode.parentNode.parentNode.previousSibling,this.parentNode.parentNode.parentNode.parentNode.parentNode);  }
 	img.className='arg_icon';
@@ -27,7 +27,7 @@ function buildArgImages(orig_td) {
 	tr.appendChild(td);
 	var img = document.createElement("img");
 	var td = document.createElement("td");
-	img.src="images/themes/default/LowerArgument.png";
+	img.src="images/themes/bootstrap5/LowerArgument.svg";
 	img.className='arg_icon';
 	td.appendChild(img);
 	td.className="data1";
@@ -36,7 +36,7 @@ function buildArgImages(orig_td) {
 	tr.appendChild(td);
 	var img = document.createElement("img");
 	var td = document.createElement("td");
-	img.src="images/themes/default/RemoveArgument.png";
+	img.src="images/themes/bootstrap5/RemoveArgument.svg";
 	img.title=g_lang_strargremove;
 	img.className='arg_icon';
 	td.appendChild(img);
@@ -45,7 +45,7 @@ function buildArgImages(orig_td) {
 	td.onclick=function() { if(g_args>1) { if(confirm(g_lang_strargremoveconfirm)) document.getElementById("args_table").removeChild(this.parentNode.parentNode.parentNode.parentNode.parentNode);g_args--; } else { 
 		if(g_no_args==false) {
 			disableArgTR(this.parentNode.parentNode.parentNode.parentNode.parentNode);
-			this.childNodes[0].src='images/themes/default/EnableArgument.png';
+			this.childNodes[0].src='images/themes/bootstrap5/EnableArgument.svg';
 			this.childNodes[0].title=g_lang_strargenableargs;
 			this.childNodes[0].id="1st_arg_iag";
 			alert(g_lang_strargnoargs);
@@ -53,7 +53,7 @@ function buildArgImages(orig_td) {
 			g_args--;
 		} else {
 			enableArgTR(this.parentNode.parentNode.parentNode.parentNode.parentNode);
-			this.childNodes[0].src='images/themes/default/RemoveArgument.png';
+			this.childNodes[0].src='images/themes/bootstrap5/RemoveArgument.svg';
 			this.childNodes[0].title=g_lang_strargremove;
 			g_args++;
 			g_no_args = false;
@@ -75,7 +75,7 @@ function buildArgImages(orig_td) {
 function noArgsRebuild(tr) {
 	disableArgTR(tr);
 	var td = document.getElementById("1st_arg_td");
-	td.childNodes[0].src='images/themes/default/EnableArgument.png';
+	td.childNodes[0].src='images/themes/bootstrap5/EnableArgument.svg';
 	td.childNodes[0].title=g_lang_strargenableargs;
 	td.childNodes[0].id="1st_arg_iag";
 	g_no_args = true;
@@ -125,6 +125,7 @@ function RebuildArgTR(mode,arg_name,arg_type,arg_array) {
 	tr.appendChild(td);
 	var arg_txt = document.createElement("input");
 	arg_txt.type='text';
+	arg_txt.className='form-control form-control-sm';
 	arg_txt.name='formArgName[]';
 	arg_txt.style.width='100%';
 	arg_txt.value=arg_name;
@@ -152,6 +153,7 @@ function RebuildArgTR(mode,arg_name,arg_type,arg_array) {
 
 function buildSelect(name,options,selected) {
 	var s = document.createElement('select');
+	s.className='form-select form-select-sm';
 	for(i=0;i<options.length;i++) {
 		var o = document.createElement('option');
 		o.value=options[i];
@@ -175,6 +177,7 @@ function baseArgTR() {
 		td.innerHTML = g_modes_select;
 		tr.appendChild(td);
 		txt.type='text';
+		txt.className='form-control form-control-sm';
 		txt.name='formArgName[]';
 		txt.style.width='100%';
 		txt.value=g_name;
@@ -197,7 +200,7 @@ function baseArgTR() {
 	} else {
 		var p_tr = document.getElementById("1st_arg_tr");
 		enableArgTR(p_tr.childNodes[4]);
-		document.getElementById("1st_arg_iag").src='images/themes/default/RemoveArgument.png';
+		document.getElementById("1st_arg_iag").src='images/themes/bootstrap5/RemoveArgument.svg';
 		g_args++;
 		g_no_args = false;
 	}

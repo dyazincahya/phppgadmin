@@ -14,14 +14,15 @@ phpPgAdmin is a web-based PostgreSQL administration tool with PHP 8+ support, Po
 - Open the SQL editor, object finder, and query history in modal dialogs.
 - Use a sidebar layout that can be collapsed and resized.
 - Preserve the sidebar width and collapsed state in the browser.
-- Use themes and multiple languages, with English as the primary language.
+- Use a single Bootstrap 5 theme (see [DESIGN.md](DESIGN.md)) and multiple languages, with English as the primary language.
+- Create, alter, edit and drop objects in modal and offcanvas dialogs without leaving the list.
 - Connect to PostgreSQL through a PDO-based compatibility layer.
 
 ## Screenshots
 
 ### Home page
 
-The home page shows the PostgreSQL server sidebar and a content area with language, theme, and help links.
+The home page shows the PostgreSQL server sidebar and a content area with language and help links.
 
 ![Halaman awal phpPgAdmin](screenshots/home.png)
 
