@@ -158,7 +158,7 @@
 			if ($sequence->fields['seqcomment'] !== null)
 				echo "<p class=\"comment\">", $misc->printVal($sequence->fields['seqcomment']), "</p>\n";
 
-			echo "<table border=\"0\">";
+			echo "<table class=\"table table-sm align-middle w-auto\" border=\"0\">";
 			echo "<tr><th class=\"data\">{$lang['strname']}</th>";
 			if ($data->hasAlterSequenceStart()) {
 				echo "<th class=\"data\">{$lang['strstartvalue']}</th>";
@@ -283,7 +283,7 @@
 
 			$misc->printNavLinks($navlinks, 'sequences-properties', get_defined_vars());
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 	}
 
 	/**
@@ -317,11 +317,11 @@
 				echo "<input type=\"hidden\" name=\"sequence\" value=\"", htmlspecialchars((string)$_REQUEST['sequence']), "\" />\n";
 			}
 
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -378,41 +378,41 @@
 		$misc->printMsg($msg);
 
 		echo "<form action=\"sequences.php\" method=\"post\">\n";
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 		echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"formSequenceName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formSequenceName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 			htmlspecialchars((string)$_POST['formSequenceName']), "\" /></td></tr>\n";
 
 		echo "<tr><th class=\"data left\">{$lang['strincrementby']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"formIncrement\" size=\"5\" value=\"",
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formIncrement\" size=\"5\" value=\"",
 			htmlspecialchars((string)$_POST['formIncrement']), "\" /> </td></tr>\n";
 
 		echo "<tr><th class=\"data left\">{$lang['strminvalue']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"formMinValue\" size=\"5\" value=\"",
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formMinValue\" size=\"5\" value=\"",
 			htmlspecialchars((string)$_POST['formMinValue']), "\" /></td></tr>\n";
 
 		echo "<tr><th class=\"data left\">{$lang['strmaxvalue']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"formMaxValue\" size=\"5\" value=\"",
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formMaxValue\" size=\"5\" value=\"",
 			htmlspecialchars((string)$_POST['formMaxValue']), "\" /></td></tr>\n";
 
 		echo "<tr><th class=\"data left\">{$lang['strstartvalue']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"formStartValue\" size=\"5\" value=\"",
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formStartValue\" size=\"5\" value=\"",
 			htmlspecialchars((string)$_POST['formStartValue']), "\" /></td></tr>\n";
 
 		echo "<tr><th class=\"data left\">{$lang['strcachevalue']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"formCacheValue\" size=\"5\" value=\"",
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formCacheValue\" size=\"5\" value=\"",
 			htmlspecialchars((string)$_POST['formCacheValue']), "\" /></td></tr>\n";
 
 		echo "<tr><th class=\"data left\"><label for=\"formCycledValue\">{$lang['strcancycle']}</label></th>\n";
-		echo "<td class=\"data1\"><input type=\"checkbox\" id=\"formCycledValue\" name=\"formCycledValue\" ",
+		echo "<td class=\"data1\"><input class=\"form-check-input\" type=\"checkbox\" id=\"formCycledValue\" name=\"formCycledValue\" ",
 			(isset($_POST['formCycledValue']) ? ' checked="checked"' : ''), " /></td></tr>\n";
 
 		echo "</table>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_create_sequence\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		echo "</form>\n";
 	}
 
@@ -509,20 +509,20 @@
 
 		if (is_object($sequence) && $sequence->recordCount() > 0) {
 			echo "<form action=\"sequences.php\" method=\"post\">\n";
-			echo "<table border=\"0\">";
+			echo "<table class=\"table table-sm align-middle w-auto\" border=\"0\">";
 			echo "<tr><th class=\"data left required\">{$lang['strlastvalue']}</th>\n";
 			echo "<td class=\"data1\">";
-			echo "<input name=\"nextvalue\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			echo "<input class=\"form-control form-control-sm\" name=\"nextvalue\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 				$misc->printVal($sequence->fields['last_value']), "\" /></td></tr>\n";
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"setval\" />\n";
 			echo "<input type=\"hidden\" name=\"sequence\" value=\"", htmlspecialchars((string)$_REQUEST['sequence']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"setval\" value=\"{$lang['strsetval']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"setval\" value=\"{$lang['strsetval']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 	}
 
 	/**
@@ -589,11 +589,11 @@
 			if ($sequence->fields['is_cycled']) $_POST['formCycledValue'] = 'on';
 
 			echo "<form action=\"sequences.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 			echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
 			echo "<td class=\"data1\">";
-			echo "<input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			echo "<input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 				htmlspecialchars((string)$_POST['name']), "\" /></td></tr>\n";
 
 			if ($data->isSuperUser()) {
@@ -601,7 +601,7 @@
 				$users = $data->getUsers();
 
 				echo "<tr><th class=\"data left required\">{$lang['strowner']}</th>\n";
-				echo "<td class=\"data1\"><select name=\"owner\">";
+				echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"owner\">";
 				while (!$users->EOF) {
 					$uname = $users->fields['usename'];
 					echo "<option value=\"", htmlspecialchars($uname), "\"",
@@ -614,7 +614,7 @@
 			if ($data->hasAlterSequenceSchema()) {
 				$schemas = $data->getSchemas();
 				echo "<tr><th class=\"data left required\">{$lang['strschema']}</th>\n";
-				echo "<td class=\"data1\"><select name=\"newschema\">";
+				echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"newschema\">";
 				while (!$schemas->EOF) {
 					$schema = $schemas->fields['nspname'];
 					echo "<option value=\"", htmlspecialchars($schema), "\"",
@@ -626,48 +626,48 @@
 
 			echo "<tr><th class=\"data left\">{$lang['strcomment']}</th>\n";
 			echo "<td class=\"data1\">";
-			echo "<textarea rows=\"3\" cols=\"32\" name=\"comment\">",
+			echo "<textarea class=\"form-control form-control-sm\" rows=\"3\" cols=\"32\" name=\"comment\">",
 				htmlspecialchars((string)$_POST['comment']), "</textarea></td></tr>\n";
 
 			if ($data->hasAlterSequenceStart()) {
 				echo "<tr><th class=\"data left\">{$lang['strstartvalue']}</th>\n";
-				echo "<td class=\"data1\"><input name=\"formStartValue\" size=\"5\" value=\"",
+				echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formStartValue\" size=\"5\" value=\"",
 					htmlspecialchars((string)$sequence->fields['start_value']), "\" /></td></tr>\n";
 			}
 
 			echo "<tr><th class=\"data left\">{$lang['strrestartvalue']}</th>\n";
-			echo "<td class=\"data1\"><input name=\"formRestartValue\" size=\"5\" value=\"",
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formRestartValue\" size=\"5\" value=\"",
 				htmlspecialchars((string)$sequence->fields['last_value']), "\" /></td></tr>\n";
 
 			echo "<tr><th class=\"data left\">{$lang['strincrementby']}</th>\n";
-			echo "<td class=\"data1\"><input name=\"formIncrement\" size=\"5\" value=\"",
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formIncrement\" size=\"5\" value=\"",
 				htmlspecialchars((string)$sequence->fields['increment_by']), "\" /> </td></tr>\n";
 
 			echo "<tr><th class=\"data left\">{$lang['strmaxvalue']}</th>\n";
-			echo "<td class=\"data1\"><input name=\"formMaxValue\" size=\"5\" value=\"",
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formMaxValue\" size=\"5\" value=\"",
 				htmlspecialchars((string)$sequence->fields['max_value']), "\" /></td></tr>\n";
 
 			echo "<tr><th class=\"data left\">{$lang['strminvalue']}</th>\n";
-			echo "<td class=\"data1\"><input name=\"formMinValue\" size=\"5\" value=\"",
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formMinValue\" size=\"5\" value=\"",
 				htmlspecialchars((string)$sequence->fields['min_value']), "\" /></td></tr>\n";
 
 			echo "<tr><th class=\"data left\">{$lang['strcachevalue']}</th>\n";
-			echo "<td class=\"data1\"><input name=\"formCacheValue\" size=\"5\" value=\"",
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formCacheValue\" size=\"5\" value=\"",
 				htmlspecialchars((string)$sequence->fields['cache_value']), "\" /></td></tr>\n";
 
 			echo "<tr><th class=\"data left\"><label for=\"formCycledValue\">{$lang['strcancycle']}</label></th>\n";
-			echo "<td class=\"data1\"><input type=\"checkbox\" id=\"formCycledValue\" name=\"formCycledValue\" ",
+			echo "<td class=\"data1\"><input class=\"form-check-input\" type=\"checkbox\" id=\"formCycledValue\" name=\"formCycledValue\" ",
 				( isset($_POST['formCycledValue']) ? ' checked="checked"' : ''), " /></td></tr>\n";
 
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"alter\" />\n";
 			echo $misc->form;
 			echo "<input type=\"hidden\" name=\"sequence\" value=\"", htmlspecialchars((string)$_REQUEST['sequence']), "\" />\n";
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 	}
 
 	if ($action == 'tree') doTree();

@@ -93,56 +93,8 @@
 		$_reload_browser = true;
 	}
 
-	/* select the theme */
-	unset($_theme);
-	if (!isset($conf['theme']))
-		$conf['theme'] = 'default';
-
-	// 1. Check for the theme from a request var
-	if (isset($_REQUEST['theme']) && is_file("./themes/{$_REQUEST['theme']}/global.css")) {
-		/* save the selected theme in cookie for a year */
-		setcookie('ppaTheme', $_REQUEST['theme'], time()+31536000);
-		$_theme = $_SESSION['ppaTheme'] = $conf['theme'] = $_REQUEST['theme'];
-	}
-
-	// 2. Check for theme session var
-	if (!isset($_theme) && isset($_SESSION['ppaTheme']) && is_file("./themes/{$_SESSION['ppaTheme']}/global.css")) {
-		$conf['theme']  = $_SESSION['ppaTheme'];
-	}
-
-	// 3. Check for theme in cookie var
-	if (!isset($_theme) && isset($_COOKIE['ppaTheme']) && is_file("./themes/{$_COOKIE['ppaTheme']}/global.css")) {
-		$conf['theme']  = $_COOKIE['ppaTheme'];
-	}
-
-	// 4. Check for theme by server/db/user
-	$info = $misc->getServerInfo();
-
-	if (!is_null($info)) {
-		$_theme = '';
-
-		if ( (isset($info['theme']['default']))
-			and is_file("./themes/{$info['theme']['default']}/global.css")
-		)
-			$_theme = $info['theme']['default'];
-
-		if ( isset($_REQUEST['database'])
-			and isset($info['theme']['db'][$_REQUEST['database']])
-			and is_file("./themes/{$info['theme']['db'][$_REQUEST['database']]}/global.css")
-		)
-			$_theme = $info['theme']['db'][$_REQUEST['database']];
-
-		if ( isset($info['username'])
-			and isset($info['theme']['user'][$info['username']])
-			and is_file("./themes/{$info['theme']['user'][$info['username']]}/global.css")
-		)
-			$_theme = $info['theme']['user'][$info['username']];
-
-		if ($_theme !== '') {
-			setcookie('ppaTheme', $_theme, time()+31536000);
-			$conf['theme'] = $_theme;
-		}
-	}
+	// Bootstrap 5 is the only theme; any configured value is ignored.
+	$conf['theme'] = 'bootstrap5';
 
 	// Determine language file to import:
 	unset($_language);

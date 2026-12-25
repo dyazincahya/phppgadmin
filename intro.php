@@ -9,7 +9,6 @@
 	// Include application functions (no db conn)
 	$_no_db_connection = true;
 	include_once('./libraries/lib.inc.php');
-	include_once('./themes/themes.php');
 
 	$misc->printHeader();
 	$misc->printBody();
@@ -27,11 +26,11 @@
 </div>
 
 <form class="ppa-settings" method="get" action="intro.php">
-<table>
+<table class="table table-sm align-middle w-auto">
 	<tr class="data1">
 		<th class="data"><label for="ppa-language"><?php echo $lang['strlanguage'] ?></label></th>
 		<td>
-			<select id="ppa-language" name="language" onchange="this.form.submit()">
+			<select class="form-select form-select-sm" id="ppa-language" name="language" onchange="this.form.submit()">
 			<?php
 			$language = isset($_SESSION['webdbLanguage']) ? $_SESSION['webdbLanguage'] : 'english';
 			foreach ($appLangFiles as $k => $v) {
@@ -43,22 +42,8 @@
 			</select>
 		</td>
 	</tr>
-	<tr class="data2">
-		<th class="data"><label for="ppa-theme"><?php echo $lang['strtheme'] ?></label></th>
-		<td>
-			<select id="ppa-theme" name="theme" onchange="this.form.submit()">
-			<?php
-			foreach ($appThemes as $k => $v) {
-				echo "\t<option value=\"{$k}\"",
-					($k == $conf['theme']) ? ' selected="selected"' : '',
-					">{$v}</option>\n";
-			}
-			?>
-			</select>
-		</td>
-	</tr>
 </table>
-<noscript><p><input type="submit" value="<?php echo $lang['stralter'] ?>" /></p></noscript>
+<noscript><p><input class="btn btn-sm btn-primary" type="submit" value="<?php echo $lang['stralter'] ?>" /></p></noscript>
 </form>
 
 <ul class="intro">

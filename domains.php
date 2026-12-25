@@ -53,18 +53,18 @@
 			
 			// Display domain info
 			echo "<form action=\"domains.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data left required\" style=\"width: 70px\">{$lang['strname']}</th>\n";
 			echo "<td class=\"data1\">", $misc->printVal($domaindata->fields['domname']), "</td></tr>\n";
 			echo "<tr><th class=\"data left required\">{$lang['strtype']}</th>\n";
 			echo "<td class=\"data1\">", $misc->printVal($domaindata->fields['domtype']), "</td></tr>\n";
 			echo "<tr><th class=\"data left\"><label for=\"domnotnull\">{$lang['strnotnull']}</label></th>\n";
-			echo "<td class=\"data1\"><input type=\"checkbox\" id=\"domnotnull\" name=\"domnotnull\"", (isset($_POST['domnotnull']) ? ' checked="checked"' : ''), " /></td></tr>\n";
+			echo "<td class=\"data1\"><input class=\"form-check-input\" type=\"checkbox\" id=\"domnotnull\" name=\"domnotnull\"", (isset($_POST['domnotnull']) ? ' checked="checked"' : ''), " /></td></tr>\n";
 			echo "<tr><th class=\"data left\">{$lang['strdefault']}</th>\n";
-			echo "<td class=\"data1\"><input name=\"domdefault\" size=\"32\" value=\"", 
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"domdefault\" size=\"32\" value=\"", 
 				htmlspecialchars((string)$_POST['domdefault']), "\" /></td></tr>\n";
 			echo "<tr><th class=\"data left required\">{$lang['strowner']}</th>\n";
-			echo "<td class=\"data1\"><select name=\"domowner\">";
+			echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"domowner\">";
 			while (!$users->EOF) {
 				$uname = $users->fields['usename'];
 				echo "<option value=\"", htmlspecialchars($uname), "\"",
@@ -76,11 +76,11 @@
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"save_alter\" />\n";
 			echo "<input type=\"hidden\" name=\"domain\" value=\"", htmlspecialchars((string)$_REQUEST['domain']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 	}
 	
 	/**
@@ -99,22 +99,22 @@
 			$misc->printMsg($msg);
 
 			echo "<form action=\"domains.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data\">{$lang['strname']}</th>\n";
 			echo "<th class=\"data required\">{$lang['strdefinition']}</th></tr>\n";
 
-			echo "<tr><td class=\"data1\"><input name=\"name\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			echo "<tr><td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"name\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 				htmlspecialchars((string)$_POST['name']), "\" /></td>\n";
 
-			echo "<td class=\"data1\"><span class=\"ppa-group\"><span>(</span><input name=\"definition\" size=\"32\" value=\"",
-				htmlspecialchars((string)$_POST['definition']), "\" /><span>)</span></span></td></tr>\n";
+			echo "<td class=\"data1\"><span class=\"input-group input-group-sm ppa-group\"><span class=\"input-group-text\">(</span><input class=\"form-control form-control-sm\" name=\"definition\" size=\"32\" value=\"",
+				htmlspecialchars((string)$_POST['definition']), "\" /><span class=\"input-group-text\">)</span></span></td></tr>\n";
 			echo "</table>\n";
 
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"save_add_check\" />\n";
 			echo "<input type=\"hidden\" name=\"domain\" value=\"", htmlspecialchars((string)$_REQUEST['domain']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"add\" value=\"{$lang['stradd']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"add\" value=\"{$lang['stradd']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 
 		}
@@ -151,9 +151,9 @@
 			echo "<input type=\"hidden\" name=\"domain\" value=\"", htmlspecialchars((string)$_REQUEST['domain']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"constraint\" value=\"", htmlspecialchars((string)$_REQUEST['constraint']), "\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		}
 		else {
@@ -186,7 +186,7 @@
 
 			// Display domain info
 			$domaindata->fields['domnotnull'] = $data->phpBool($domaindata->fields['domnotnull']);
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data left\" style=\"width: 70px\">{$lang['strname']}</th>\n";
 			echo "<td class=\"data1\">", $misc->printVal($domaindata->fields['domname']), "</td></tr>\n";
 			echo "<tr><th class=\"data left\">{$lang['strtype']}</th>\n";
@@ -238,7 +238,7 @@
 				$misc->printTable($domaincons, $columns, $actions, 'domains-properties', $lang['strnodata']);
 			}
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 		
 		$navlinks = array (
 			'drop' => array (
@@ -306,12 +306,12 @@
 			
 			echo "<p>", sprintf($lang['strconfdropdomain'], $misc->printVal($_REQUEST['domain'])), "</p>\n";	
 			echo "<form action=\"domains.php\" method=\"post\">\n";
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /><label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /><label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
 			echo "<input type=\"hidden\" name=\"domain\" value=\"", htmlspecialchars((string)$_REQUEST['domain']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -345,14 +345,14 @@
 		$misc->printMsg($msg);
 
 		echo "<form action=\"domains.php\" method=\"post\">\n";
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 		echo "<tr><th class=\"data left required\" style=\"width: 70px\">{$lang['strname']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"domname\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"domname\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
 			htmlspecialchars((string)$_POST['domname']), "\" /></td></tr>\n";
 		echo "<tr><th class=\"data left required\">{$lang['strtype']}</th>\n";
 		echo "<td class=\"data1\">\n";
 		// Output return type list		
-		echo "<select name=\"domtype\">\n";
+		echo "<select class=\"form-select form-select-sm\" name=\"domtype\">\n";
 		while (!$types->EOF) {
 			echo "<option value=\"", htmlspecialchars((string)$types->fields['typname']), "\"", 
 				($types->fields['typname'] == $_POST['domtype']) ? ' selected="selected"' : '', ">",
@@ -362,30 +362,30 @@
 		echo "</select>\n";
 		
 		// Type length
-		echo "<input type=\"text\" size=\"4\" name=\"domlength\" value=\"", htmlspecialchars((string)$_POST['domlength']), "\" />";
+		echo "<input class=\"form-control form-control-sm\" type=\"text\" size=\"4\" name=\"domlength\" value=\"", htmlspecialchars((string)$_POST['domlength']), "\" />";
 
 		// Output array type selector
-		echo "<select name=\"domarray\">\n";
+		echo "<select class=\"form-select form-select-sm\" name=\"domarray\">\n";
 		echo "<option value=\"\"", ($_POST['domarray'] == '') ? ' selected="selected"' : '', "></option>\n";
 		echo "<option value=\"[]\"", ($_POST['domarray'] == '[]') ? ' selected="selected"' : '', ">[ ]</option>\n";
 		echo "</select></td></tr>\n";
 
 		echo "<tr><th class=\"data left\"><label for=\"domnotnull\">{$lang['strnotnull']}</label></th>\n";
-		echo "<td class=\"data1\"><input type=\"checkbox\" id=\"domnotnull\" name=\"domnotnull\"", 
+		echo "<td class=\"data1\"><input class=\"form-check-input\" type=\"checkbox\" id=\"domnotnull\" name=\"domnotnull\"", 
 			(isset($_POST['domnotnull']) ? ' checked="checked"' : ''), " /></td></tr>\n";
 		echo "<tr><th class=\"data left\">{$lang['strdefault']}</th>\n";
-		echo "<td class=\"data1\"><input name=\"domdefault\" size=\"32\" value=\"", 
+		echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"domdefault\" size=\"32\" value=\"", 
 			htmlspecialchars((string)$_POST['domdefault']), "\" /></td></tr>\n";
 		if ($data->hasDomainConstraints()) {
 			echo "<tr><th class=\"data left\">{$lang['strconstraints']}</th>\n";
-			echo "<td class=\"data1\"><span class=\"ppa-group\"><span>CHECK (</span><input name=\"domcheck\" size=\"32\" value=\"", 
-				htmlspecialchars((string)$_POST['domcheck']), "\" /><span>)</span></span></td></tr>\n";
+			echo "<td class=\"data1\"><span class=\"input-group input-group-sm ppa-group\"><span class=\"input-group-text\">CHECK (</span><input class=\"form-control form-control-sm\" name=\"domcheck\" size=\"32\" value=\"", 
+				htmlspecialchars((string)$_POST['domcheck']), "\" /><span class=\"input-group-text\">)</span></span></td></tr>\n";
 		}
 		echo "</table>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_create\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		echo "</form>\n";
 	}
 	

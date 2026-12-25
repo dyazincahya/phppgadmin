@@ -5,6 +5,14 @@ $(function() {
 	$('table#data').wrap('<div id="fkcontainer" class="fk" />');
 	$('#fkcontainer').append('<div id="root" />');
 	
+	// run the query without leaving the keyboard
+	$('textarea[name=query]').on('keydown', function (e) {
+		if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+			e.preventDefault();
+			$(this.form).find('input[type=submit]').trigger('click');
+		}
+	});
+
 	jQuery.ppa = { 
 		root: $('#root')
 	};
@@ -69,7 +77,7 @@ $(function() {
 			},
 
 			error: function() {
-				this.closest('div.fk').append('<p class="errmsg">'+Display.errmsg+'</p>');
+				this.closest('div.fk').append('<p class="errmsg alert alert-danger">'+Display.errmsg+'</p>');
 			},
 
 			complete: function () {

@@ -74,7 +74,7 @@
 
 					echo "<form onsubmit=\"doSelectAll();\" name=\"formIndex\" action=\"constraints.php\" method=\"post\">\n";
 
-					echo "<table>\n";
+					echo "<table class=\"table table-sm align-middle w-auto\">\n";
 					echo "<tr><th class=\"data\" colspan=\"3\">{$lang['strfktarget']}</th></tr>";
 					echo "<tr><th class=\"data\">{$lang['strtablecolumnlist']}</th><th class=\"data\">&nbsp;</th><th class=data>{$lang['strfkcolumnlist']}</th></tr>\n";
 					echo "<tr><td class=\"data1\">" . $selColumns->fetch() . "</td>\n";
@@ -84,31 +84,31 @@
 					echo "<tr>";
 					echo "<td class=\"data1\" colspan=\"3\">\n";
 					// ON SELECT actions
-					echo "{$lang['stronupdate']} <select name=\"upd_action\">";
+					echo "{$lang['stronupdate']} <select class=\"form-select form-select-sm\" name=\"upd_action\">";
 					foreach ($data->fkactions as $v)
 						echo "<option value=\"{$v}\"", ($_POST['upd_action'] == $v) ? ' selected="selected"' : '', ">{$v}</option>\n";
 					echo "</select><br />\n";
 
 					// ON DELETE actions
-					echo "{$lang['strondelete']} <select name=\"del_action\">";
+					echo "{$lang['strondelete']} <select class=\"form-select form-select-sm\" name=\"del_action\">";
 					foreach ($data->fkactions as $v)
 						echo "<option value=\"{$v}\"", ($_POST['del_action'] == $v) ? ' selected="selected"' : '', ">{$v}</option>\n";
 					echo "</select><br />\n";
 
 					// MATCH options
-					echo "<select name=\"match\">";
+					echo "<select class=\"form-select form-select-sm\" name=\"match\">";
 					foreach ($data->fkmatches as $v)
 						echo "<option value=\"{$v}\"", ($_POST['match'] == $v) ? ' selected="selected"' : '', ">{$v}</option>\n";
 					echo "</select><br />\n";
 
 					// DEFERRABLE options
-					echo "<select name=\"deferrable\">";
+					echo "<select class=\"form-select form-select-sm\" name=\"deferrable\">";
 					foreach ($data->fkdeferrable as $v)
 						echo "<option value=\"{$v}\"", ($_POST['deferrable'] == $v) ? ' selected="selected"' : '', ">{$v}</option>\n";
 					echo "</select><br />\n";
 
 					// INITIALLY options
-					echo "<select name=\"initially\">";
+					echo "<select class=\"form-select form-select-sm\" name=\"initially\">";
 					foreach ($data->fkinitial as $v)
 						echo "<option value=\"{$v}\"", ($_POST['initially'] == $v) ? ' selected="selected"' : '', ">{$v}</option>\n";
 					echo "</select>\n";
@@ -122,8 +122,8 @@
 					echo "<input type=\"hidden\" name=\"target\" value=\"", htmlspecialchars(serialize($_REQUEST['target'])), "\" />\n";
 					echo "<input type=\"hidden\" name=\"SourceColumnList\" value=\"", htmlspecialchars((string)$_REQUEST['SourceColumnList']), "\" />\n";
 					echo "<input type=\"hidden\" name=\"stage\" value=\"3\" />\n";
-					echo "<input type=\"submit\" value=\"{$lang['stradd']}\" />\n";
-					echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+					echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['stradd']}\" />\n";
+					echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 					echo "</form>\n";
 				}
 				break;
@@ -178,16 +178,16 @@
 
 				echo "<form onsubmit=\"doSelectAll();\" name=\"formIndex\" action=\"constraints.php\" method=\"post\">\n";
 
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "<tr><th class=\"data\" colspan=\"3\">{$lang['strname']}</th></tr>\n";
-				echo "<tr><td class=\"data1\" colspan=\"3\"><input type=\"text\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" /></td></tr>\n";
+				echo "<tr><td class=\"data1\" colspan=\"3\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" /></td></tr>\n";
 				echo "<tr><th class=\"data\">{$lang['strtablecolumnlist']}</th><th class=\"data\">&nbsp;</th><th class=\"data required\">{$lang['strfkcolumnlist']}</th></tr>\n";
 				echo "<tr><td class=\"data1\">" . $selColumns->fetch() . "</td>\n";
 				echo "<td class=\"data1\" style=\"text-align: center\">" . $buttonRemove->fetch() . $buttonAdd->fetch() . "</td>\n";
 				echo "<td class=data1>" . $selIndex->fetch() . "</td></tr>\n";
 				echo "<tr><th class=\"data\" colspan=\"3\">{$lang['strfktarget']}</th></tr>";
 				echo "<tr>";
-				echo "<td class=\"data1\" colspan=\"3\"><select name=\"target\">";
+				echo "<td class=\"data1\" colspan=\"3\"><select class=\"form-select form-select-sm\" name=\"target\">";
 				while (!$tables->EOF) {
 					$key = array('schemaname' => $tables->fields['nspname'], 'tablename' => $tables->fields['relname']);
 					$key = serialize($key);
@@ -206,8 +206,8 @@
 				echo $misc->form;
 				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"2\" />\n";
-				echo "<input type=\"submit\" value=\"{$lang['stradd']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['stradd']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 				break;
 		}
@@ -272,10 +272,10 @@
 
 			echo "<form onsubmit=\"doSelectAll();\" name=\"formIndex\" action=\"constraints.php\" method=\"post\">\n";
 
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data\" colspan=\"3\">{$lang['strname']}</th></tr>";
 			echo "<tr>";
-			echo "<td class=\"data1\" colspan=\"3\"><input type=\"text\" name=\"name\" value=\"", htmlspecialchars((string)$_POST['name']),
+			echo "<td class=\"data1\" colspan=\"3\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"name\" value=\"", htmlspecialchars((string)$_POST['name']),
 				"\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" /></td></tr>";
 			echo "<tr><th class=\"data\">{$lang['strtablecolumnlist']}</th><th class=\"data\">&nbsp;</th><th class=\"data required\">{$lang['strindexcolumnlist']}</th></tr>\n";
 			echo "<tr><td class=\"data1\">" . $selColumns->fetch() . "</td>\n";
@@ -285,7 +285,7 @@
 			// Tablespace (if there are any)
 			if ($data->hasTablespaces() && $tablespaces->recordCount() > 0) {
 				echo "<tr><th class=\"data\" colspan=\"3\">{$lang['strtablespace']}</th></tr>";
-				echo "<tr><td class=\"data1\" colspan=\"3\"><select name=\"tablespace\">\n";
+				echo "<tr><td class=\"data1\" colspan=\"3\"><select class=\"form-select form-select-sm\" name=\"tablespace\">\n";
 				// Always offer the default (empty) option
 				echo "\t\t\t\t<option value=\"\"",
 					($_POST['tablespace'] == '') ? ' selected="selected"' : '', "></option>\n";
@@ -305,8 +305,8 @@
 			echo $misc->form;
 			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"type\" value=\"", htmlspecialchars($type), "\" />\n";
-			echo "<input type=\"submit\" value=\"{$lang['stradd']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['stradd']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -357,22 +357,22 @@
 			$misc->printMsg($msg);
 
 			echo "<form action=\"constraints.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data\">{$lang['strname']}</th>\n";
 			echo "<th class=\"data required\">{$lang['strdefinition']}</th></tr>\n";
 
-			echo "<tr><td class=\"data1\"><input name=\"name\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			echo "<tr><td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"name\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 				htmlspecialchars((string)$_POST['name']), "\" /></td>\n";
 
-			echo "<td class=\"data1\"><span class=\"ppa-group\"><span>(</span><input name=\"definition\" size=\"32\" value=\"",
-				htmlspecialchars((string)$_POST['definition']), "\" /><span>)</span></span></td></tr>\n";
+			echo "<td class=\"data1\"><span class=\"input-group input-group-sm ppa-group\"><span class=\"input-group-text\">(</span><input class=\"form-control form-control-sm\" name=\"definition\" size=\"32\" value=\"",
+				htmlspecialchars((string)$_POST['definition']), "\" /><span class=\"input-group-text\">)</span></span></td></tr>\n";
 			echo "</table>\n";
 
 			echo "<input type=\"hidden\" name=\"action\" value=\"save_add_check\" />\n";
 			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"submit\" name=\"ok\" value=\"{$lang['stradd']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<p><input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"ok\" value=\"{$lang['stradd']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 
 		}
@@ -410,9 +410,9 @@
 			echo "<input type=\"hidden\" name=\"constraint\" value=\"", htmlspecialchars((string)$_REQUEST['constraint']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"type\" value=\"", htmlspecialchars((string)$_REQUEST['type']), "\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		}
 		else {

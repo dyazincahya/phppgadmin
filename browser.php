@@ -22,7 +22,7 @@
 		</style>');
 	
 	$misc->printBody('browser');
-	echo "<div dir=\"ltr\">\n";
+	echo "<div id=\"ppa-scroll\" dir=\"ltr\">\n";
 ?>
 
 	<div class="logo">

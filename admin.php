@@ -44,8 +44,8 @@
 			
 			echo $misc->form;
 
-			echo "<input type=\"submit\" name=\"cluster\" value=\"{$lang['strcluster']}\" />\n"; //TODO
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"cluster\" value=\"{$lang['strcluster']}\" />\n"; //TODO
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		} // END single cluster
 		else {
@@ -128,12 +128,12 @@
 			echo "<input type=\"hidden\" name=\"action\" value=\"reindex\" />\n";
 			
 			if ($data->hasForceReindex())
-				echo "<p><input type=\"checkbox\" id=\"reindex_force\" name=\"reindex_force\" /><label for=\"reindex_force\">{$lang['strforce']}</label></p>\n";
+				echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"reindex_force\" name=\"reindex_force\" /><label for=\"reindex_force\">{$lang['strforce']}</label></p>\n";
 			
 			echo $misc->form;
 
-			echo "<input type=\"submit\" name=\"reindex\" value=\"{$lang['strreindex']}\" />\n"; //TODO
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"reindex\" value=\"{$lang['strreindex']}\" />\n"; //TODO
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		} // END single reindex
 		else {
@@ -211,8 +211,8 @@
 			echo "<input type=\"hidden\" name=\"action\" value=\"analyze\" />\n";
 			echo $misc->form;
 
-			echo "<input type=\"submit\" name=\"analyze\" value=\"{$lang['stranalyze']}\" />\n"; //TODO
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"analyze\" value=\"{$lang['stranalyze']}\" />\n"; //TODO
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		} // END single analyze
 		else {
@@ -290,11 +290,11 @@
 				echo "<input type=\"hidden\" name=\"ppa_modal\" value=\"1\" />\n";
 			echo "<input type=\"hidden\" name=\"action\" value=\"vacuum\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"checkbox\" id=\"vacuum_full\" name=\"vacuum_full\" /> <label for=\"vacuum_full\">{$lang['strfull']}</label></p>\n";
-			echo "<p><input type=\"checkbox\" id=\"vacuum_analyze\" name=\"vacuum_analyze\" /> <label for=\"vacuum_analyze\">{$lang['stranalyze']}</label></p>\n";
-			echo "<p><input type=\"checkbox\" id=\"vacuum_freeze\" name=\"vacuum_freeze\" /> <label for=\"vacuum_freeze\">{$lang['strfreeze']}</label></p>\n";
-			echo "<input type=\"submit\" name=\"vacuum\" value=\"{$lang['strvacuum']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"vacuum_full\" name=\"vacuum_full\" /> <label for=\"vacuum_full\">{$lang['strfull']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"vacuum_analyze\" name=\"vacuum_analyze\" /> <label for=\"vacuum_analyze\">{$lang['stranalyze']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"vacuum_freeze\" name=\"vacuum_freeze\" /> <label for=\"vacuum_freeze\">{$lang['strfreeze']}</label></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"vacuum\" value=\"{$lang['strvacuum']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		} // END single vacuum
 		else {
@@ -337,7 +337,7 @@
 		global $script, $data, $misc, $lang;
 		
 		if (empty($_REQUEST['table'])) {
-			doAdmin($type, '', $lang['strspecifyeditvacuumtable']);
+			doAdmin($type, $lang['strspecifyeditvacuumtable']);
 			return;
 		}
 		
@@ -349,13 +349,13 @@
 			$misc->printMsg(sprintf($msg, $misc->printVal($_REQUEST['table'])));
 
 			if (empty($_REQUEST['table'])) {
-				doAdmin($type, '', $lang['strspecifyeditvacuumtable']);
+				doAdmin($type, $lang['strspecifyeditvacuumtable']);
 				return;
 			}
 			
 			$old_val = $data->getTableAutovacuum($_REQUEST['table']);
 			$defaults = $data->getAutovacuum();
-			$old_val = $old_val->fields;
+			$old_val = $old_val->fields ?: array(); // no settings yet
 
 			if (isset($old_val['autovacuum_enabled']) and ($old_val['autovacuum_enabled'] == 'off')) {
 				$enabled = '';
@@ -378,37 +378,37 @@
 			echo "<input type=\"hidden\" name=\"action\" value=\"editautovac\" />\n";
 			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 
-			echo "<br />\n<br />\n<table>\n";
+			echo "<br />\n<br />\n<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "\t<tr><td>&nbsp;</td>\n";
 			echo "<th class=\"data\">{$lang['strnewvalues']}</th><th class=\"data\">{$lang['strdefaultvalues']}</th></tr>\n";
 			echo "\t<tr><th class=\"data left\">{$lang['strenable']}</th>\n";
 			echo "<td class=\"data1\">\n";
-			echo "<label for=\"on\">on</label><input type=\"radio\" name=\"autovacuum_enabled\" id=\"on\" value=\"on\" {$enabled} />\n";
-			echo "<label for=\"off\">off</label><input type=\"radio\" name=\"autovacuum_enabled\" id=\"off\" value=\"off\" {$disabled} /></td>\n";
+			echo "<label for=\"on\">on</label><input class=\"form-check-input\" type=\"radio\" name=\"autovacuum_enabled\" id=\"on\" value=\"on\" {$enabled} />\n";
+			echo "<label for=\"off\">off</label><input class=\"form-check-input\" type=\"radio\" name=\"autovacuum_enabled\" id=\"off\" value=\"off\" {$disabled} /></td>\n";
 			echo "<th class=\"data left\">{$defaults['autovacuum']}</th></tr>\n";
 			echo "\t<tr><th class=\"data left\">{$lang['strvacuumbasethreshold']}</th>\n";
-			echo "<td class=\"data1\"><input type=\"text\" name=\"autovacuum_vacuum_threshold\" value=\"{$old_val['autovacuum_vacuum_threshold']}\" /></td>\n";
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"autovacuum_vacuum_threshold\" value=\"{$old_val['autovacuum_vacuum_threshold']}\" /></td>\n";
 			echo "<th class=\"data left\">{$defaults['autovacuum_vacuum_threshold']}</th></tr>\n";
 			echo "\t<tr><th class=\"data left\">{$lang['strvacuumscalefactor']}</th>\n";
-			echo "<td class=\"data1\"><input type=\"text\" name=\"autovacuum_vacuum_scale_factor\" value=\"{$old_val['autovacuum_vacuum_scale_factor']}\" /></td>\n";
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"autovacuum_vacuum_scale_factor\" value=\"{$old_val['autovacuum_vacuum_scale_factor']}\" /></td>\n";
 			echo "<th class=\"data left\">{$defaults['autovacuum_vacuum_scale_factor']}</th></tr>\n";
 			echo "\t<tr><th class=\"data left\">{$lang['stranalybasethreshold']}</th>\n";
-			echo "<td class=\"data1\"><input type=\"text\" name=\"autovacuum_analyze_threshold\" value=\"{$old_val['autovacuum_analyze_threshold']}\" /></td>\n";
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"autovacuum_analyze_threshold\" value=\"{$old_val['autovacuum_analyze_threshold']}\" /></td>\n";
 			echo "<th class=\"data left\">{$defaults['autovacuum_analyze_threshold']}</th></tr>\n";
 			echo "\t<tr><th class=\"data left\">{$lang['stranalyzescalefactor']}</th>\n";
-			echo "<td class=\"data1\"><input type=\"text\" name=\"autovacuum_analyze_scale_factor\" value=\"{$old_val['autovacuum_analyze_scale_factor']}\" /></td>\n";
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"autovacuum_analyze_scale_factor\" value=\"{$old_val['autovacuum_analyze_scale_factor']}\" /></td>\n";
 			echo "<th class=\"data left\">{$defaults['autovacuum_analyze_scale_factor']}</th></tr>\n";
 			echo "\t<tr><th class=\"data left\">{$lang['strvacuumcostdelay']}</th>\n";
-			echo "<td class=\"data1\"><input type=\"text\" name=\"autovacuum_vacuum_cost_delay\" value=\"{$old_val['autovacuum_vacuum_cost_delay']}\" /></td>\n";
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"autovacuum_vacuum_cost_delay\" value=\"{$old_val['autovacuum_vacuum_cost_delay']}\" /></td>\n";
 			echo "<th class=\"data left\">{$defaults['autovacuum_vacuum_cost_delay']}</th></tr>\n";
 			echo "\t<tr><th class=\"data left\">{$lang['strvacuumcostlimit']}</th>\n";
-			echo "<td class=\"datat1\"><input type=\"text\" name=\"autovacuum_vacuum_cost_limit\" value=\"{$old_val['autovacuum_vacuum_cost_limit']}\" /></td>\n";
+			echo "<td class=\"datat1\"><input class=\"form-control form-control-sm\" type=\"text\" name=\"autovacuum_vacuum_cost_limit\" value=\"{$old_val['autovacuum_vacuum_cost_limit']}\" /></td>\n";
 			echo "<th class=\"data left\">{$defaults['autovacuum_vacuum_cost_limit']}</th></tr>\n";
 			echo "</table>\n";
 			echo "<br />";
 			echo "<br />";
-			echo "<input type=\"submit\" name=\"save\" value=\"{$lang['strsave']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"save\" value=\"{$lang['strsave']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 
 			echo "</form>\n";
 		}
@@ -418,7 +418,7 @@
 				$_POST['autovacuum_vacuum_cost_delay'], $_POST['autovacuum_vacuum_cost_limit']);
 			
 			if ($status == 0)
-				doAdmin($type, '', sprintf($lang['strsetvacuumtablesaved'], $_REQUEST['table']));
+				doAdmin($type, sprintf($lang['strsetvacuumtablesaved'], $_REQUEST['table']));
 			else
 				doEditAutovacuum($type, true, $lang['strsetvacuumtablefail']);
 		}
@@ -431,7 +431,7 @@
 		global $script, $data, $misc, $lang;
 
 		if (empty($_REQUEST['table'])) {
-			doAdmin($type, '', $lang['strspecifydelvacuumtable']);
+			doAdmin($type, $lang['strspecifydelvacuumtable']);
 			return;
 		}
 		
@@ -444,19 +444,13 @@
 			printf("<p>{$lang['strdelvacuumtable']}</p>\n", 
 				$misc->printVal("\"{$_GET['schema']}\".\"{$_GET['table']}\""));
 
-			echo "<form style=\"float: left\" action=\"{$script}\" method=\"post\">\n";
+			echo "<form action=\"{$script}\" method=\"post\">\n";
 			echo "<input type=\"hidden\" name=\"action\" value=\"delautovac\" />\n";
 			echo $misc->form;
 			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"rel\" value=\"", htmlspecialchars(serialize(array($_REQUEST['schema'], $_REQUEST['table']))), "\" />\n";
-			echo "<input type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
-			echo "</form>\n";
-			
-			echo "<form action=\"{$script}\" method=\"post\">\n";
-			echo "<input type=\"hidden\" name=\"action\" value=\"admin\" />\n";
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
-			echo $misc->form;
-			echo "<input type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
+			echo "<p><input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -464,11 +458,28 @@
 			$status = $data->dropAutovacuum($_POST['table']);
 			
 			if ($status == 0) {
-				doAdmin($type, '', sprintf($lang['strvacuumtablereset'], $misc->printVal($_POST['table'])));
+				doAdmin($type, sprintf($lang['strvacuumtablereset'], $misc->printVal($_POST['table'])));
 			}
 			else
-				doAdmin($type, '', sprintf($lang['strdelvacuumtablefail'], $misc->printVal($_POST['table'])));
+				doAdmin($type, sprintf($lang['strdelvacuumtablefail'], $misc->printVal($_POST['table'])));
 		}
+	}
+
+	/**
+	 * One maintenance task: what it does and the button that asks to confirm it.
+	 * The confirmation opens in a modal (js/sqlmodal.js).
+	 */
+	function printAdminTask($task, $name, $help, $description, $hidden, $enabled = true) {
+		global $script, $misc;
+
+		echo "<li class=\"list-group-item ppa-task\">\n<div>\n<div class=\"fw-semibold\">";
+		$misc->printHelp($name, $help);
+		echo "</div>\n<div class=\"text-secondary small\">{$description}</div>\n</div>\n";
+		echo "<form action=\"{$script}\" method=\"post\" data-ppa-confirm=\"", htmlspecialchars($name), "\">\n";
+		echo "<input type=\"hidden\" name=\"action\" value=\"confirm_{$task}\" />\n";
+		echo $misc->form, $hidden;
+		echo "<input class=\"btn btn-sm btn-outline-primary\" type=\"submit\" value=\"", htmlspecialchars($name), "\"",
+			($enabled ? '' : ' disabled="disabled"'), " />\n</form>\n</li>\n";
 	}
 
 	/**
@@ -494,86 +505,22 @@
 		else
 			printf("<p>{$lang['stradminontable']}</p>\n", $misc->printVal($_REQUEST['object']));
 		
-		echo "<table style=\"width: 50%\">\n";
-		echo "<tr>\n";
-		echo "<th class=\"data\">";
-		$misc->printHelp($lang['strvacuum'],'pg.admin.vacuum')."</th>\n";
-		echo "</th>";
-		echo "<th class=\"data\">";
-		$misc->printHelp($lang['stranalyze'],'pg.admin.analyze');
-		echo "</th>";
-		if ($data->hasRecluster()){
-			echo "<th class=\"data\">";
-			$misc->printHelp($lang['strclusterindex'],'pg.index.cluster');
-			echo "</th>";
+		$hidden = '';
+		if ($type == 'table') {
+			$hidden = "<input type=\"hidden\" name=\"table\" value=\"" . htmlspecialchars((string)$_REQUEST['object']) . "\" />\n"
+				. "<input type=\"hidden\" name=\"subject\" value=\"table\" />\n";
 		}
-		echo "<th class=\"data\">";
-		$misc->printHelp($lang['strreindex'],'pg.index.reindex');
-		echo "</th>";
-		echo "</tr>";	
 
-		// Vacuum
-		echo "<tr class=\"row1\">\n";
-		echo "<td style=\"text-align: center; vertical-align: bottom\">\n";
-		echo "<form action=\"{$script}\" method=\"post\">\n";
-		
-		echo "<p><input type=\"hidden\" name=\"action\" value=\"confirm_vacuum\" />\n";
-		echo $misc->form;
-		if ($type == 'table') {
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['object']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"subject\" value=\"table\" />\n";
+		echo "<ul class=\"list-group ppa-tasks\">\n";
+		printAdminTask('vacuum', $lang['strvacuum'], 'pg.admin.vacuum', $lang['strvacuumdesc'], $hidden);
+		printAdminTask('analyze', $lang['stranalyze'], 'pg.admin.analyze', $lang['stranalyzedesc'], $hidden);
+		if ($data->hasRecluster()) {
+			$clusterable = $type != 'table' || $data->alreadyClustered($_REQUEST['object']);
+			printAdminTask('cluster', $lang['strclusterindex'], 'pg.index.cluster',
+				$clusterable ? $lang['strclusterdesc'] : $lang['strnoclusteravailable'], $hidden, $clusterable);
 		}
-		echo "<input type=\"submit\" value=\"{$lang['strvacuum']}\" /></p>\n";
-		echo "</form>\n";								
-		echo "</td>\n";
-
-		// Analyze
-		echo "<td style=\"text-align: center; vertical-align: bottom\">\n";
-		echo "<form action=\"{$script}\" method=\"post\">\n";
-		echo "<p><input type=\"hidden\" name=\"action\" value=\"confirm_analyze\" />\n";
-		echo $misc->form;
-		if ($type == 'table') {
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['object']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"subject\" value=\"table\" />\n";
-		}
-		echo "<input type=\"submit\" value=\"{$lang['stranalyze']}\" /></p>\n";
-		echo "</form>\n";
-		echo "</td>\n";
-		
-		// Cluster
-		if ($data->hasRecluster()){
-			$disabled = '';
-			echo "<td style=\"text-align: center; vertical-align: bottom\">\n";
-			echo "<form action=\"{$script}\" method=\"post\">\n";
-			echo $misc->form;
-			if ($type == 'table') {
-				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['object']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"subject\" value=\"table\" />\n";
-				if (!$data->alreadyClustered($_REQUEST['object'])) {
-					$disabled = 'disabled="disabled" ';
-					echo "{$lang['strnoclusteravailable']}<br />";
-				}
-			}
-			echo "<p><input type=\"hidden\" name=\"action\" value=\"confirm_cluster\" />\n";
-			echo "<input type=\"submit\" value=\"{$lang['strclusterindex']}\" $disabled/></p>\n";
-			echo "</form>\n";
-			echo "</td>\n";
-		}
-		
-		// Reindex
-		echo "<td style=\"text-align: center; vertical-align: bottom\">\n";
-		echo "<form action=\"{$script}\" method=\"post\">\n";
-		echo "<p><input type=\"hidden\" name=\"action\" value=\"confirm_reindex\" />\n";
-		echo $misc->form;
-		if ($type == 'table') {
-			echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['object']), "\" />\n";
-			echo "<input type=\"hidden\" name=\"subject\" value=\"table\" />\n";
-		}
-		echo "<input type=\"submit\" value=\"{$lang['strreindex']}\" /></p>\n";
-		echo "</form>\n";
-		echo "</td>\n";
-		echo "</tr>\n";
-		echo "</table>\n";
+		printAdminTask('reindex', $lang['strreindex'], 'pg.index.reindex', $lang['strreindexdesc'], $hidden);
+		echo "</ul>\n";
 
 		// Autovacuum
 		if($data->hasAutovacuum()) {
@@ -583,10 +530,12 @@
 			if ($type == 'table') $autovac = $data->getTableAutovacuum($_REQUEST['table']);
 			else $autovac = $data->getTableAutovacuum();
 
-			echo "<br /><br /><h2>{$lang['strvacuumpertable']}</h2>";
-			echo '<p>' . (($defaults['autovacuum'] == 'on') ? $lang['strturnedon'] : $lang['strturnedoff'] ) . '</p>';
-			echo "<p class=\"message\">{$lang['strnotdefaultinred']}</p>";
-			
+			$on = $defaults['autovacuum'] == 'on';
+			echo "<h2 class=\"h6 fw-semibold mt-4 mb-1\">{$lang['strvacuumpertable']} ",
+				"<span class=\"badge ", ($on ? 'text-bg-success' : 'text-bg-secondary'), "\">",
+				($on ? $lang['strturnedon'] : $lang['strturnedoff']), "</span></h2>\n";
+			echo "<p class=\"form-text mt-0\">{$lang['strnotdefaultinred']}</p>\n";
+
 			function enlight($f, $p) {
 				if ( isset($f[$p[0]]) and ($f[$p[0]] != $p[1]))
 					return "<span style=\"color:#F33;font-weight:bold\">". htmlspecialchars($f[$p[0]]) ."</span>";
@@ -685,13 +634,20 @@
 				);
 			}
 
-			$misc->printTable($autovac, $columns, $actions, 'admin-admin', $lang['strnovacuumconf']);
-			
-			if (($type == 'table') and ($autovac->recordCount() == 0)) {
-				echo "<br />";
-				echo "<a href=\"tables.php?action=confeditautovac&amp;{$misc->href}&amp;table=", htmlspecialchars((string)$_REQUEST['table'])
-					,"\">{$lang['straddvacuumtable']}</a>";
+			if (($type == 'table') && $autovac->recordCount() == 0) {
+				$misc->printEmpty($lang['strnovacuumconf'], array('size' => 'sm', 'actions' => array(array(
+					'attr' => array('href' => array('url' => 'tables.php', 'urlvars' => array(
+						'action' => 'confeditautovac',
+						'server' => $_REQUEST['server'],
+						'database' => $_REQUEST['database'],
+						'schema' => $_REQUEST['schema'],
+						'table' => $_REQUEST['table']
+					))),
+					'content' => $lang['straddvacuumtable']
+				))));
 			}
+			else
+				$misc->printTable($autovac, $columns, $actions, 'admin-admin', $lang['strnovacuumconf']);
 		}
 	}
 	
@@ -765,7 +721,8 @@
 				else doAdmin($type);
 				break;
 			case 'delautovac':
-				doDropAutovacuum($type, false);
+				if (isset($_POST['yes'])) doDropAutovacuum($type, false);
+				else doAdmin($type);
 				break;
 			default:
 				return false;

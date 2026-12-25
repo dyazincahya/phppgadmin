@@ -30,30 +30,30 @@
 			$misc->printMsg($msg);
 
 			echo "<form action=\"rules.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
-			echo "<td class=\"data1\"><input name=\"name\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"name\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 				htmlspecialchars((string)$_POST['name']), "\" /></td></tr>\n";
 			echo "<tr><th class=\"data left required\">{$lang['strevent']}</th>\n";
-			echo "<td class=\"data1\"><select name=\"event\">\n";
+			echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"event\">\n";
 			foreach ($data->rule_events as $v) {
 				echo "<option value=\"{$v}\"", ($v == $_POST['event']) ? ' selected="selected"' : '',
 				">{$v}</option>\n";
 			}
 			echo "</select></td></tr>\n";
 			echo "<tr><th class=\"data left\">{$lang['strwhere']}</th>\n";
-			echo "<td class=\"data1\"><input name=\"where\" size=\"32\" value=\"",
+			echo "<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"where\" size=\"32\" value=\"",
 				htmlspecialchars((string)$_POST['where']), "\" /></td></tr>\n";
 			echo "<tr><th class=\"data left\"><label for=\"instead\">{$lang['strinstead']}</label></th>\n";
 			echo "<td class=\"data1\">";
-			echo "<input type=\"checkbox\" id=\"instead\" name=\"instead\" ", (isset($_POST['instead'])) ? ' checked="checked"' : '', " />\n";
+			echo "<input class=\"form-check-input\" type=\"checkbox\" id=\"instead\" name=\"instead\" ", (isset($_POST['instead'])) ? ' checked="checked"' : '', " />\n";
 			echo "</td></tr>\n";
 			echo "<tr><th class=\"data left required\">{$lang['straction']}</th>\n";
 			echo "<td class=\"data1\">";
-			echo "<input type=\"radio\" id=\"type1\" name=\"type\" value=\"NOTHING\"", ($_POST['type'] == 'NOTHING') ? ' checked="checked"' : '', " /> <label for=\"type1\">NOTHING</label><br />\n";
-			echo "<input type=\"radio\" name=\"type\" value=\"SOMETHING\"", ($_POST['type'] == 'SOMETHING') ? ' checked="checked"' : '', " />\n";
-			echo "<span class=\"ppa-group\"><span>(</span><input name=\"raction\" size=\"32\" value=\"",
-				htmlspecialchars((string)$_POST['raction']), "\" /><span>)</span></span></td></tr>\n";
+			echo "<input class=\"form-check-input\" type=\"radio\" id=\"type1\" name=\"type\" value=\"NOTHING\"", ($_POST['type'] == 'NOTHING') ? ' checked="checked"' : '', " /> <label for=\"type1\">NOTHING</label><br />\n";
+			echo "<input class=\"form-check-input\" type=\"radio\" name=\"type\" value=\"SOMETHING\"", ($_POST['type'] == 'SOMETHING') ? ' checked="checked"' : '', " />\n";
+			echo "<span class=\"input-group input-group-sm ppa-group\"><span class=\"input-group-text\">(</span><input class=\"form-control form-control-sm\" name=\"raction\" size=\"32\" value=\"",
+				htmlspecialchars((string)$_POST['raction']), "\" /><span class=\"input-group-text\">)</span></span></td></tr>\n";
 			echo "</table>\n";
 
 			echo "<input type=\"hidden\" name=\"action\" value=\"save_create_rule\" />\n";
@@ -61,8 +61,8 @@
 			echo "<input type=\"hidden\" name=\"", htmlspecialchars((string)$_REQUEST['subject']),
 					"\" value=\"", htmlspecialchars((string)$_REQUEST[$_REQUEST['subject']]), "\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"submit\" name=\"ok\" value=\"{$lang['strcreate']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<p><input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"ok\" value=\"{$lang['strcreate']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 
 		}
@@ -102,9 +102,9 @@
 					"\" value=\"", htmlspecialchars((string)$_REQUEST[$_REQUEST['reltype']]), "\" />\n";
 			echo "<input type=\"hidden\" name=\"rule\" value=\"", htmlspecialchars((string)$_REQUEST['rule']), "\" />\n";
 			echo $misc->form;
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
-			echo "<input type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
-			echo "<input type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
 			echo "</form>\n";
 		}
 		else {

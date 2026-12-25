@@ -69,37 +69,37 @@
 		$misc->printMsg($msg);
 				
 		echo "<form action=\"aggregates.php\" method=\"post\">\n";
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-		echo "\t\t<td class=\"data\"><input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+		echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
 			htmlspecialchars((string)$_REQUEST['name']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['straggrbasetype']}</th>\n";
-		echo "\t\t<td class=\"data\"><input name=\"basetype\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+		echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"basetype\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
 			htmlspecialchars((string)$_REQUEST['basetype']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['straggrsfunc']}</th>\n";
-		echo "\t\t<td class=\"data\"><input name=\"sfunc\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+		echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"sfunc\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
 			htmlspecialchars((string)$_REQUEST['sfunc']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['straggrstype']}</th>\n";
-		echo "\t\t<td class=\"data\"><input name=\"stype\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+		echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"stype\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
 			htmlspecialchars((string)$_REQUEST['stype']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['straggrffunc']}</th>\n";
-		echo "\t\t<td class=\"data\"><input name=\"ffunc\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+		echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"ffunc\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
 			htmlspecialchars((string)$_REQUEST['ffunc']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['straggrinitcond']}</th>\n";
-		echo "\t\t<td class=\"data\"><input name=\"initcond\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+		echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"initcond\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
 			htmlspecialchars((string)$_REQUEST['initcond']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['straggrsortop']}</th>\n";
-		echo "\t\t<td class=\"data\"><input name=\"sortop\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
+		echo "\t\t<td class=\"data\"><input class=\"form-control form-control-sm\" name=\"sortop\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"", 
 			htmlspecialchars((string)$_REQUEST['sortop']), "\" /></td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-		echo "\t\t<td><textarea name=\"aggrcomment\" rows=\"3\" cols=\"32\">", 
+		echo "\t\t<td><textarea class=\"form-control form-control-sm\" name=\"aggrcomment\" rows=\"3\" cols=\"32\">", 
 			htmlspecialchars((string)$_REQUEST['aggrcomment']), "</textarea></td>\n\t</tr>\n";
 
 		echo "</table>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"save_create\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		echo "</form>\n";
 	}
 
@@ -142,17 +142,17 @@
 		$aggrdata = $data->getAggregate($_REQUEST['aggrname'], $_REQUEST['aggrtype']);
 		if($aggrdata->recordCount() > 0 ) {
 			// Output table header
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "\t<tr>\n\t\t<th class=\"data required\">{$lang['strname']}</th>";
 			echo "<th class=\"data required\">{$lang['strowner']}</th>";
 			echo "<th class=\"data required\">{$lang['strschema']}</th>\n\t</tr>\n";
 
 			// Display aggregate's name, owner and schema
-			echo "\t<tr>\n\t\t<td><input name=\"newaggrname\" size=\"32\" maxlength=\"32\" value=\"", htmlspecialchars((string)$_REQUEST['aggrname']), "\" /></td>";
-			echo "<td><input name=\"newaggrowner\" size=\"32\" maxlength=\"32\" value=\"", htmlspecialchars((string)$aggrdata->fields['usename']), "\" /></td>";
-			echo "<td><input name=\"newaggrschema\" size=\"32\" maxlength=\"32\" value=\"", htmlspecialchars((string)$_REQUEST['schema']), "\" /></td>\n\t</tr>\n";
+			echo "\t<tr>\n\t\t<td><input class=\"form-control form-control-sm\" name=\"newaggrname\" size=\"32\" maxlength=\"32\" value=\"", htmlspecialchars((string)$_REQUEST['aggrname']), "\" /></td>";
+			echo "<td><input class=\"form-control form-control-sm\" name=\"newaggrowner\" size=\"32\" maxlength=\"32\" value=\"", htmlspecialchars((string)$aggrdata->fields['usename']), "\" /></td>";
+			echo "<td><input class=\"form-control form-control-sm\" name=\"newaggrschema\" size=\"32\" maxlength=\"32\" value=\"", htmlspecialchars((string)$_REQUEST['schema']), "\" /></td>\n\t</tr>\n";
 			echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-			echo "\t\t<td><textarea name=\"newaggrcomment\" rows=\"3\" cols=\"32\">", 
+			echo "\t\t<td><textarea class=\"form-control form-control-sm\" name=\"newaggrcomment\" rows=\"3\" cols=\"32\">", 
 				htmlspecialchars((string)$aggrdata->fields['aggrcomment']), "</textarea></td>\n\t</tr>\n";
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"save_alter\" />\n";
@@ -162,11 +162,11 @@
 			echo "<input type=\"hidden\" name=\"aggrowner\" value=\"", htmlspecialchars((string)$aggrdata->fields['usename']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"aggrschema\" value=\"", htmlspecialchars((string)$_REQUEST['schema']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"aggrcomment\" value=\"", htmlspecialchars((string)$aggrdata->fields['aggrcomment']), "\" />\n";
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 		} else {
-			echo "<p>{$lang['strnodata']}</p>\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strback']}\" /></p>\n";
+			$misc->printEmpty($lang['strnodata']);
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strback']}\" /></p>\n";
 		}	
 		echo "</form>\n";						
 	}
@@ -185,13 +185,13 @@
 			echo "<p>", sprintf($lang['strconfdropaggregate'], htmlspecialchars((string)$_REQUEST['aggrname'])), "</p>\n";
 
 			echo "<form action=\"aggregates.php\" method=\"post\">\n";
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
 			echo "<input type=\"hidden\" name=\"aggrname\" value=\"", htmlspecialchars((string)$_REQUEST['aggrname']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"aggrtype\" value=\"", htmlspecialchars((string)$_REQUEST['aggrtype']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -220,7 +220,7 @@
 
 		if($aggrdata->recordCount() > 0 ) {
 			// Display aggregate's info
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "<tr>\n\t<th class=\"data left\">{$lang['strname']}</th>\n";
 			echo "\t<td class=\"data1\">", htmlspecialchars((string)$_REQUEST['aggrname']), "</td>\n</tr>\n";
 			echo "<tr>\n\t<th class=\"data left\">{$lang['straggrbasetype']}</th>\n";
@@ -243,7 +243,7 @@
 			echo "\t<td class=\"data1\">", $misc->printVal($aggrdata->fields['aggrcomment']), "</td>\n</tr>\n";
 			echo "</table>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 
 		$navlinks = array (
 			'showall' => array (

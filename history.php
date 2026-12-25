@@ -26,7 +26,7 @@
 		echo "</form><br />";
 	
 		if (!isset($_REQUEST['database'])) {
-			echo "<p>{$lang['strnodatabaseselected']}</p>\n";
+			$misc->printEmpty($lang['strnodatabaseselected']);
 			return;
 		}
 			
@@ -82,7 +82,7 @@
 
 			$misc->printTable($history, $columns, $actions, 'history-history', $lang['strnohistory']);
 		}
-		else echo "<p>{$lang['strnohistory']}</p>\n";
+		else $misc->printEmpty($lang['strnohistory']);
 
 		$navlinks = array (
 			'refresh' => array (
@@ -150,8 +150,8 @@
 			echo "<input type=\"hidden\" name=\"action\" value=\"delhistory\" />\n";
 			echo "<input type=\"hidden\" name=\"queryid\" value=\"$qid\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
-			echo "<input type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
 			echo "</form>\n";
 		}
 		else
@@ -173,8 +173,8 @@
 			echo "<form action=\"history.php\" method=\"post\">\n";
 			echo "<input type=\"hidden\" name=\"action\" value=\"clearhistory\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
-			echo "<input type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
 			echo "</form>\n";
 		}
 		else

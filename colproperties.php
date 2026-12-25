@@ -36,7 +36,7 @@
 				echo "<form action=\"colproperties.php\" method=\"post\">\n";
 
 				// Output table header
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "<tr><th class=\"data required\">{$lang['strname']}</th>\n";
 				if ($data->hasAlterColumnType()) {
 					echo "<th class=\"data required\" colspan=\"2\">{$lang['strtype']}</th>\n";
@@ -78,7 +78,7 @@
 				}				
 
 				// Column name
-				echo "<tr><td><input name=\"field\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+				echo "<tr><td><input class=\"form-control form-control-sm\" name=\"field\" size=\"16\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 					htmlspecialchars((string)$_REQUEST['field']), "\" /></td>\n";
 					
 				// Column type
@@ -88,7 +88,7 @@
 					$types = $data->getTypes(true, false, true);
 					$types_for_js = array();
 					
-					echo "<td><select name=\"type\" id=\"type\" onchange=\"checkLengths(document.getElementById('type').value,'');\">\n";				
+					echo "<td><select class=\"form-select form-select-sm\" name=\"type\" id=\"type\" onchange=\"checkLengths(document.getElementById('type').value,'');\">\n";				
 					while (!$types->EOF) {
 						$typname = $types->fields['typname'];
 						$types_for_js[] = $typname;
@@ -99,7 +99,7 @@
 					echo "</select></td>\n";
 					
 					// Output array type selector
-					echo "<td><select name=\"array\">\n";
+					echo "<td><select class=\"form-select form-select-sm\" name=\"array\">\n";
 					echo "\t<option value=\"\"", ($_REQUEST['array'] == '') ? ' selected="selected"' : '', "></option>\n";
 					echo "\t<option value=\"[]\"", ($_REQUEST['array'] == '[]') ? ' selected="selected"' : '', ">[ ]</option>\n";
 					echo "</select></td>\n";
@@ -108,17 +108,17 @@
 						$escaped_predef_types[] = "'{$value}'";
 					}
 	
-					echo "<td><input name=\"length\" id=\"lengths\" size=\"8\" value=\"",
+					echo "<td><input class=\"form-control form-control-sm\" name=\"length\" id=\"lengths\" size=\"8\" value=\"",
 						htmlspecialchars((string)$_REQUEST['length']), "\" /></td>\n";
 				} else {
 					// Otherwise draw the read-only type name
 					echo "<td>", $misc->printVal($data->formatType($column->fields['type'], $column->fields['atttypmod'])), "</td>\n";
 				}
 				
-				echo "<td><input type=\"checkbox\" name=\"notnull\"", (isset($_REQUEST['notnull'])) ? ' checked="checked"' : '', " /></td>\n";
-				echo "<td><input name=\"default\" size=\"20\" value=\"", 
+				echo "<td><input class=\"form-check-input\" type=\"checkbox\" name=\"notnull\"", (isset($_REQUEST['notnull'])) ? ' checked="checked"' : '', " /></td>\n";
+				echo "<td><input class=\"form-control form-control-sm\" name=\"default\" size=\"20\" value=\"", 
 					htmlspecialchars((string)$_REQUEST['default']), "\" /></td>\n";
-				echo "<td><input name=\"comment\" size=\"40\" value=\"", 
+				echo "<td><input class=\"form-control form-control-sm\" name=\"comment\" size=\"40\" value=\"", 
 					htmlspecialchars((string)$_REQUEST['comment']), "\" /></td></tr>\n";
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"properties\" />\n";
@@ -135,8 +135,8 @@
 					echo "<input type=\"hidden\" name=\"length\" value=\"", htmlspecialchars((string)$_REQUEST['length']), "\" />\n";				
 					echo "<input type=\"hidden\" name=\"array\" value=\"", htmlspecialchars((string)$_REQUEST['array']), "\" />\n";				
 				}
-				echo "<input type=\"submit\" value=\"{$lang['stralter']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['stralter']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 				echo "<script type=\"text/javascript\">predefined_lengths = new Array(". implode(",",$escaped_predef_types) .");checkLengths(document.getElementById('type').value,'');</script>\n";		
 				break;

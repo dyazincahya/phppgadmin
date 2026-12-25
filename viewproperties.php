@@ -45,22 +45,22 @@
 			}
 			
 			echo "<form action=\"viewproperties.php\" method=\"post\">\n";
-			echo "<table style=\"width: 100%\">\n";
+			echo "<table class=\"table table-sm align-middle w-auto\" style=\"width: 100%\">\n";
 			echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strdefinition']}</th>\n";
-			echo "\t\t<td class=\"data1\"><textarea style=\"width: 100%;\" rows=\"20\" cols=\"50\" name=\"formDefinition\">", 
+			echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" style=\"width: 100%;\" rows=\"20\" cols=\"50\" name=\"formDefinition\">", 
 				htmlspecialchars((string)$_POST['formDefinition']), "</textarea></td>\n\t</tr>\n";
 			echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-			echo "\t\t<td class=\"data1\"><textarea rows=\"3\" cols=\"32\" name=\"formComment\">", 
+			echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" rows=\"3\" cols=\"32\" name=\"formComment\">", 
 				htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n\t</tr>\n";
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"save_edit\" />\n";
 			echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 	}
 
 	/** 
@@ -78,50 +78,10 @@
 		$misc->printTabs('view','export');
 		$misc->printMsg($msg);
 
-		echo "<form action=\"dataexport.php\" method=\"post\" data-async=\"export\">\n";
-		echo "<table>\n";
-		echo "<tr><th class=\"data\">{$lang['strformat']}</th><th class=\"data\" colspan=\"2\">{$lang['stroptions']}</th></tr>\n";
-		// Data only
-		echo "<!--\n";
-		echo "<tr><th class=\"data left\">";
-		echo "<input type=\"radio\" id=\"what1\" name=\"what\" value=\"dataonly\" /><label for=\"what1\">{$lang['strdataonly']}</label></th>\n";
-		echo "<td>{$lang['strformat']}</td>\n";
-		echo "<td><select name=\"d_format\" >\n";
-		echo "<option value=\"copy\">COPY</option>\n";
-		echo "<option value=\"sql\">SQL</option>\n";
-		echo "<option value=\"csv\">CSV</option>\n";
-		echo "<option value=\"tab\">{$lang['strtabbed']}</option>\n";
-		echo "<option value=\"html\">XHTML</option>\n";
-		echo "<option value=\"xml\">XML</option>\n";
-		echo "</select>\n</td>\n</tr>\n";
-		echo "-->\n";
-
-		// Structure only
-		echo "<tr><th class=\"data left\"><input type=\"radio\" id=\"what2\" name=\"what\" value=\"structureonly\" checked=\"checked\" /><label for=\"what2\">{$lang['strstructureonly']}</label></th>\n";
-		echo "<td><label for=\"s_clean\">{$lang['strdrop']}</label></td><td><input type=\"checkbox\" id=\"s_clean\" name=\"s_clean\" /></td>\n</tr>\n";
-		// Structure and data
-		echo "<!--\n";
-		echo "<tr><th class=\"data left\" rowspan=\"2\">";
-		echo "<input type=\"radio\" id=\"what3\" name=\"what\" value=\"structureanddata\" /><label for=\"what3\">{$lang['strstructureanddata']}</label></th>\n";
-		echo "<td>{$lang['strformat']}</td>\n";
-		echo "<td><select name=\"sd_format\">\n";
-		echo "<option value=\"copy\">COPY</option>\n";
-		echo "<option value=\"sql\">SQL</option>\n";
-		echo "</select>\n</td>\n</tr>\n";
-		echo "<td><label for=\"sd_clean\">{$lang['strdrop']}</label></td><td><input type=\"checkbox\" id=\"sd_clean\" name=\"sd_clean\" /></td>\n</tr>\n";
-		echo "-->\n";
-		echo "</table>\n";
-		
-		echo "<h3>{$lang['stroptions']}</h3>\n";
-		echo "<p><input type=\"radio\" id=\"output1\" name=\"output\" value=\"show\" checked=\"checked\" /><label for=\"output1\">{$lang['strshow']}</label>\n";
-		echo "<br/><input type=\"radio\" id=\"output2\" name=\"output\" value=\"download\" /><label for=\"output2\">{$lang['strdownload']}</label></p>\n";
-
-		echo "<p><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
-		echo $misc->form;
-		echo "<input type=\"hidden\" name=\"subject\" value=\"view\" />\n";
-		echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
-		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";
-		echo "</form>\n";
+		// only the definition of a view can be exported
+		$misc->printExportForm('dataexport.php', array(
+			'structure' => array('clean' => true)
+		), array('subject' => 'view', 'view' => $_REQUEST['view']));
 	}
 
 	/**
@@ -143,12 +103,12 @@
 			if ($vdata->fields['relcomment'] !== null)
 				echo "<p class=\"comment\">", $misc->printVal($vdata->fields['relcomment']), "</p>\n";
 
-			echo "<table style=\"width: 100%\">\n";
+			echo "<table class=\"table table-sm align-middle w-auto\" style=\"width: 100%\">\n";
 			echo "<tr><th class=\"data\">{$lang['strdefinition']}</th></tr>\n";
 			echo "<tr><td class=\"data1\">", $misc->printVal($vdata->fields['vwdefinition']), "</td></tr>\n";
 			echo "</table>\n";
 		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		else $misc->printEmpty($lang['strnodata']);
 		
 		$misc->printNavLinks(array ( 'alter' => array (
 				'attr'=> array (
@@ -187,7 +147,7 @@
 				echo "<form action=\"viewproperties.php\" method=\"post\">\n";
 
 				// Output view header
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 				echo "<tr><th class=\"data required\">{$lang['strname']}</th><th class=\"data required\">{$lang['strtype']}</th>";
 				echo "<th class=\"data\">{$lang['strdefault']}</th><th class=\"data\">{$lang['strcomment']}</th></tr>";
 
@@ -199,13 +159,13 @@
 					$_REQUEST['comment'] = $column->fields['comment'];
 				}
 
-				echo "<tr><td><input name=\"field\" size=\"32\" value=\"",
+				echo "<tr><td><input class=\"form-control form-control-sm\" name=\"field\" size=\"32\" value=\"",
 					htmlspecialchars((string)$_REQUEST['field']), "\" /></td>";
 				
 				echo "<td>", $misc->printVal($data->formatType($column->fields['type'], $column->fields['atttypmod'])), "</td>";
-				echo "<td><input name=\"default\" size=\"20\" value=\"", 
+				echo "<td><input class=\"form-control form-control-sm\" name=\"default\" size=\"20\" value=\"", 
 					htmlspecialchars((string)$_REQUEST['default']), "\" /></td>";
-				echo "<td><input name=\"comment\" size=\"32\" value=\"", 
+				echo "<td><input class=\"form-control form-control-sm\" name=\"comment\" size=\"32\" value=\"", 
 					htmlspecialchars((string)$_REQUEST['comment']), "\" /></td>";
 				
 				echo "</table>\n";
@@ -215,8 +175,8 @@
 				echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
 				echo "<input type=\"hidden\" name=\"column\" value=\"", htmlspecialchars((string)$_REQUEST['column']), "\" />\n";
 				echo "<input type=\"hidden\" name=\"olddefault\" value=\"", htmlspecialchars((string)$_REQUEST['olddefault']), "\" />\n";
-				echo "<input type=\"submit\" value=\"{$lang['stralter']}\" />\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['stralter']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 								
 				break;
@@ -265,10 +225,10 @@
 				if (!isset($_POST['comment'])) $_POST['comment'] = $view->fields['relcomment'];
 
 				echo "<form action=\"viewproperties.php\" method=\"post\">\n";
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 	            echo "<tr><th class=\"data left required\">{$lang['strname']}</th>\n";
 				echo "<td class=\"data1\">";
-				echo "<input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+				echo "<input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 					htmlspecialchars((string)$_POST['name']), "\" /></td></tr>\n";
 
 				if ($data->isSuperUser()) {
@@ -277,7 +237,7 @@
 					$users = $data->getUsers();
 
 					echo "<tr><th class=\"data left required\">{$lang['strowner']}</th>\n";
-					echo "<td class=\"data1\"><select name=\"owner\">";
+					echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"owner\">";
 					while (!$users->EOF) {
 						$uname = $users->fields['usename'];
 						echo "<option value=\"", htmlspecialchars($uname), "\"",
@@ -290,7 +250,7 @@
 				if ($data->hasAlterTableSchema()) {
 					$schemas = $data->getSchemas();
 					echo "<tr><th class=\"data left required\">{$lang['strschema']}</th>\n";
-					echo "<td class=\"data1\"><select name=\"newschema\">";
+					echo "<td class=\"data1\"><select class=\"form-select form-select-sm\" name=\"newschema\">";
 					while (!$schemas->EOF) {
 						$schema = $schemas->fields['nspname'];
 						echo "<option value=\"", htmlspecialchars($schema), "\"",
@@ -302,17 +262,17 @@
 				
 				echo "<tr><th class=\"data left\">{$lang['strcomment']}</th>\n";
 				echo "<td class=\"data1\">";
-				echo "<textarea rows=\"3\" cols=\"32\" name=\"comment\">",
+				echo "<textarea class=\"form-control form-control-sm\" rows=\"3\" cols=\"32\" name=\"comment\">",
 	                htmlspecialchars((string)$_POST['comment']), "</textarea></td></tr>\n";
 				echo "</table>\n";
 				echo "<input type=\"hidden\" name=\"action\" value=\"alter\" />\n";
 				echo "<input type=\"hidden\" name=\"view\" value=\"", htmlspecialchars((string)$_REQUEST['view']), "\" />\n";
 				echo $misc->form;
-				echo "<p><input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-	            echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+				echo "<p><input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+	            echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 				echo "</form>\n";
 			}
-			else echo "<p>{$lang['strnodata']}</p>\n";
+			else $misc->printEmpty($lang['strnodata']);
 		}
 		else{
 			global $data, $lang, $_reload_browser, $misc;

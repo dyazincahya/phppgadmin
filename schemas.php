@@ -131,13 +131,13 @@
 		$misc->printMsg($msg);
 
 		echo "<form action=\"schemas.php\" method=\"post\">\n";
-		echo "<table style=\"width: 100%\">\n";
+		echo "<table class=\"table table-sm align-middle w-auto\" style=\"width: 100%\">\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-		echo "\t\t<td class=\"data1\"><input name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+		echo "\t\t<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 			htmlspecialchars((string)$_POST['formName']), "\" /></td>\n\t</tr>\n";
 		// Owner
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strowner']}</th>\n";
-		echo "\t\t<td class=\"data1\">\n\t\t\t<select name=\"formAuth\">\n";
+		echo "\t\t<td class=\"data1\">\n\t\t\t<select class=\"form-select form-select-sm\" name=\"formAuth\">\n";
 		while (!$users->EOF) {
 			$uname = htmlspecialchars((string)$users->fields['usename']);
 			echo "\t\t\t\t<option value=\"{$uname}\"",
@@ -146,7 +146,7 @@
 		}
 		echo "\t\t\t</select>\n\t\t</td>\n\t</tr>\n";
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-		echo "\t\t<td class=\"data1\"><textarea name=\"formComment\" rows=\"3\" cols=\"32\">",
+		echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" name=\"formComment\" rows=\"3\" cols=\"32\">",
 			htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n\t</tr>\n";
 
 		echo "</table>\n";
@@ -154,8 +154,8 @@
 		echo "<input type=\"hidden\" name=\"action\" value=\"create\" />\n";
 		echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars((string)$_REQUEST['database']), "\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 		echo "</p>\n";
 		echo "</form>\n";
 	}
@@ -198,12 +198,12 @@
 			if (!isset($_POST['owner'])) $_POST['owner'] = $schema->fields['ownername'];
 
 			echo "<form action=\"schemas.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
 			echo "\t\t<td class=\"data1\">";
-			echo "\t\t\t<input name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			echo "\t\t\t<input class=\"form-control form-control-sm\" name=\"name\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 				htmlspecialchars((string)$_POST['name']), "\" />\n";
 			echo "\t\t</td>\n";
 			echo "\t</tr>\n";
@@ -211,7 +211,7 @@
 			if ($data->hasAlterSchemaOwner()) {
 				$users = $data->getUsers();
 				echo "<tr><th class=\"data left required\">{$lang['strowner']}</th>\n";
-					echo "<td class=\"data2\"><select name=\"owner\">";
+					echo "<td class=\"data2\"><select class=\"form-select form-select-sm\" name=\"owner\">";
 					while (!$users->EOF) {
 						$uname = $users->fields['usename'];
 						echo "<option value=\"", htmlspecialchars($uname), "\"",
@@ -225,17 +225,17 @@
 
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data\">{$lang['strcomment']}</th>\n";
-			echo "\t\t<td class=\"data1\"><textarea cols=\"32\" rows=\"3\" name=\"comment\">", htmlspecialchars((string)$_POST['comment']), "</textarea></td>\n";
+			echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" cols=\"32\" rows=\"3\" name=\"comment\">", htmlspecialchars((string)$_POST['comment']), "</textarea></td>\n";
 			echo "\t</tr>\n";
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"alter\" />\n";
 			echo "<input type=\"hidden\" name=\"schema\" value=\"", htmlspecialchars((string)$_POST['schema']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		} else {
-			echo "<p>{$lang['strnodata']}</p>\n";
+			$misc->printEmpty($lang['strnodata']);
 		}
 	}
 
@@ -284,12 +284,12 @@
 				echo "<input type=\"hidden\" name=\"nsp\" value=\"", htmlspecialchars((string)$_REQUEST['nsp']), "\" />\n";
 			}
 
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"drop\" />\n";
 			echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars((string)$_REQUEST['database']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -338,52 +338,12 @@
 		$misc->printTabs('schema','export');
 		$misc->printMsg($msg);
 
-		echo "<form action=\"dbexport.php\" method=\"post\" data-async=\"export\">\n";
-		echo "<table>\n";
-		echo "<tr><th class=\"data\">{$lang['strformat']}</th><th class=\"data\" colspan=\"2\">{$lang['stroptions']}</th></tr>\n";
-		// Data only
-		echo "<tr><th class=\"data left\" rowspan=\"". ($data->hasServerOids() ? 2 : 1) ."\">";
-		echo "<input type=\"radio\" id=\"what1\" name=\"what\" value=\"dataonly\" checked=\"checked\" /><label for=\"what1\">{$lang['strdataonly']}</label></th>\n";
-		echo "<td>{$lang['strformat']}</td>\n";
-		echo "<td><select name=\"d_format\">\n";
-		echo "<option value=\"copy\">COPY</option>\n";
-		echo "<option value=\"sql\">SQL</option>\n";
-		echo "</select>\n</td>\n</tr>\n";
-		if ($data->hasServerOids()) {
-			echo "<tr><td><label for=\"d_oids\">{$lang['stroids']}</label></td><td><input type=\"checkbox\" id=\"d_oids\" name=\"d_oids\" /></td>\n</tr>\n";
-		}
-		// Structure only
-		echo "<tr><th class=\"data left\"><input type=\"radio\" id=\"what2\" name=\"what\" value=\"structureonly\" /><label for=\"what2\">{$lang['strstructureonly']}</label></th>\n";
-		echo "<td><label for=\"s_clean\">{$lang['strdrop']}</label></td><td><input type=\"checkbox\" id=\"s_clean\" name=\"s_clean\" /></td>\n</tr>\n";
-		// Structure and data
-		echo "<tr><th class=\"data left\" rowspan=\"". ($data->hasServerOids() ? 3 : 2) ."\">";
-		echo "<input type=\"radio\" id=\"what3\" name=\"what\" value=\"structureanddata\" /><label for=\"what3\">{$lang['strstructureanddata']}</label></th>\n";
-		echo "<td>{$lang['strformat']}</td>\n";
-		echo "<td><select name=\"sd_format\">\n";
-		echo "<option value=\"copy\">COPY</option>\n";
-		echo "<option value=\"sql\">SQL</option>\n";
-		echo "</select>\n</td>\n</tr>\n";
-		echo "<tr><td><label for=\"sd_clean\">{$lang['strdrop']}</label></td><td><input type=\"checkbox\" id=\"sd_clean\" name=\"sd_clean\" /></td>\n</tr>\n";
-		if ($data->hasServerOids()) {
-			echo "<tr><td><label for=\"sd_oids\">{$lang['stroids']}</label></td><td><input type=\"checkbox\" id=\"sd_oids\" name=\"sd_oids\" /></td>\n</tr>\n";
-		}
-		echo "</table>\n";
-
-		echo "<h3>{$lang['stroptions']}</h3>\n";
-		echo "<p><input type=\"radio\" id=\"output1\" name=\"output\" value=\"show\" checked=\"checked\" /><label for=\"output1\">{$lang['strshow']}</label>\n";
-		echo "<br/><input type=\"radio\" id=\"output2\" name=\"output\" value=\"download\" /><label for=\"output2\">{$lang['strdownload']}</label>\n";
-		// MSIE cannot download gzip in SSL mode - it's just broken
-		if (!(strstr($_SERVER['HTTP_USER_AGENT'], 'MSIE') && isset($_SERVER['HTTPS']))) {
-			echo "<br /><input type=\"radio\" id=\"output3\" name=\"output\" value=\"gzipped\" /><label for=\"output3\">{$lang['strdownloadgzipped']}</label>\n";
-		}
-		echo "</p>\n";
-		echo "<p><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
-		echo "<input type=\"hidden\" name=\"subject\" value=\"schema\" />\n";
-        echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars((string)$_REQUEST['database']), "\" />\n";
-        echo "<input type=\"hidden\" name=\"schema\" value=\"", htmlspecialchars((string)$_REQUEST['schema']), "\" />\n";
-		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";
-		echo "</form>\n";
+		$oids = $data->hasServerOids();
+		$misc->printExportForm('dbexport.php', array(
+			'data' => array('formats' => array('copy' => 'COPY', 'sql' => 'SQL'), 'oids' => $oids),
+			'structure' => array('clean' => true),
+			'both' => array('formats' => array('copy' => 'COPY', 'sql' => 'SQL'), 'clean' => true, 'oids' => $oids)
+		), array('subject' => 'schema', 'database' => $_REQUEST['database'], 'schema' => $_REQUEST['schema']), !(strstr($_SERVER['HTTP_USER_AGENT'], 'MSIE') && isset($_SERVER['HTTPS'])));
 	}
 
 

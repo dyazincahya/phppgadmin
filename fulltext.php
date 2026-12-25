@@ -103,13 +103,13 @@
 			echo "<p>", sprintf($lang['strconfdropftsconfig'], $misc->printVal($_REQUEST['ftscfg'])), "</p>\n";
 
 			echo "<form action=\"fulltext.php\" method=\"post\">\n";
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"dropconfig\" />\n";
 			echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars((string)$_REQUEST['database']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"ftscfg\" value=\"", htmlspecialchars((string)$_REQUEST['ftscfg']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -135,15 +135,15 @@
 			echo "<p>", sprintf($lang['strconfdropftsdict'], $misc->printVal($_REQUEST['ftsdict'])), "</p>\n";
 
 			echo "<form action=\"fulltext.php\" method=\"post\">\n";
-			echo "<p><input type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
+			echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"cascade\" name=\"cascade\" /> <label for=\"cascade\">{$lang['strcascade']}</label></p>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"dropdict\" />\n";
 			echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars((string)$_REQUEST['database']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"ftsdict\" value=\"", htmlspecialchars((string)$_REQUEST['ftsdict']), "\" />\n";
 			//echo "<input type=\"hidden\" name=\"ftscfg\" value=\"", htmlspecialchars((string)$_REQUEST['ftscfg']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"prev_action\" value=\"viewdicts\" /></p>\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		}
 		else {
@@ -185,10 +185,10 @@
 		$misc->printMsg($msg);
 
 		echo "<form action=\"fulltext.php\" method=\"post\">\n";
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 		/* conf name */
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-		echo "\t\t<td class=\"data1\"><input name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+		echo "\t\t<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 			htmlspecialchars((string)$_POST['formName']), "\" /></td>\n\t</tr>\n";
 
 		// Template
@@ -237,7 +237,7 @@
 
 		// Comment
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-		echo "\t\t<td class=\"data1\"><textarea name=\"formComment\" rows=\"3\" cols=\"32\">",
+		echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" name=\"formComment\" rows=\"3\" cols=\"32\">",
 			htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n\t</tr>\n";
 
 		echo "</table>\n";
@@ -245,8 +245,8 @@
 		echo "<input type=\"hidden\" name=\"action\" value=\"createconfig\" />\n";
 		echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars((string)$_REQUEST['database']), "\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 		echo "</p>\n";
 		echo "</form>\n";
 	}
@@ -299,12 +299,12 @@
 			$ftsparsers = $data->getFtsParsers();
 
 			echo "<form action=\"fulltext.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
 			echo "\t\t<td class=\"data1\">";
-			echo "\t\t\t<input name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			echo "\t\t\t<input class=\"form-control form-control-sm\" name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 				htmlspecialchars((string)$_POST['formName']), "\" />\n";
 			echo "\t\t</td>\n";
 			echo "\t</tr>\n";
@@ -312,17 +312,17 @@
 			// Comment
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data\">{$lang['strcomment']}</th>\n";
-			echo "\t\t<td class=\"data1\"><textarea cols=\"32\" rows=\"3\"name=\"formComment\">", htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n";
+			echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" cols=\"32\" rows=\"3\"name=\"formComment\">", htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n";
 			echo "\t</tr>\n";
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"alterconfig\" />\n";
 			echo "<input type=\"hidden\" name=\"ftscfg\" value=\"", htmlspecialchars((string)$_POST['ftscfg']), "\" />\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		} else {
-			echo "<p>{$lang['strnodata']}</p>\n";
+			$misc->printEmpty($lang['strnodata']);
 		}
 	}
 
@@ -580,11 +580,11 @@
 		$misc->printMsg($msg);
 
 		echo "<form action=\"fulltext.php\" method=\"post\">\n";
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
-		echo "\t\t<td class=\"data1\"><input name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+		echo "\t\t<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 			htmlspecialchars((string)$_POST['formName']), "\" />&nbsp;",
-			"<input type=\"checkbox\" name=\"formIsTemplate\" id=\"formIsTemplate\"", $_POST['formIsTemplate'] ? ' checked="checked" ' : '', " />\n",
+			"<input class=\"form-check-input\" type=\"checkbox\" name=\"formIsTemplate\" id=\"formIsTemplate\"", $_POST['formIsTemplate'] ? ' checked="checked" ' : '', " />\n",
 			"<label for=\"formIsTemplate\">{$lang['strftscreatedicttemplate']}</label></td>\n\t</tr>\n";
 
 		// Template
@@ -611,24 +611,24 @@
 		// TODO: what about maxlengths?
 		// Lexize
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strftslexize']}</th>\n";
-		echo "\t\t<td class=\"data1\"><input name=\"formLexize\" size=\"32\" maxlength=\"1000\" value=\"",
+		echo "\t\t<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formLexize\" size=\"32\" maxlength=\"1000\" value=\"",
 			htmlspecialchars((string)$_POST['formLexize']), "\" ", isset($_POST['formIsTemplate']) ? '' : ' disabled="disabled" ',
 			"/></td>\n\t</tr>\n";
 
 		// Init
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strftsinit']}</th>\n";
-		echo "\t\t<td class=\"data1\"><input name=\"formInit\" size=\"32\" maxlength=\"1000\" value=\"",
+		echo "\t\t<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formInit\" size=\"32\" maxlength=\"1000\" value=\"",
 			htmlspecialchars((string)$_POST['formInit']), "\"", @$_POST['formIsTemplate'] ? '' : ' disabled="disabled" ',
 			"/></td>\n\t</tr>\n";
 
 		// Option
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strftsoptionsvalues']}</th>\n";
-		echo "\t\t<td class=\"data1\"><input name=\"formOption\" size=\"32\" maxlength=\"1000\" value=\"",
+		echo "\t\t<td class=\"data1\"><input class=\"form-control form-control-sm\" name=\"formOption\" size=\"32\" maxlength=\"1000\" value=\"",
 			htmlspecialchars((string)$_POST['formOption']), "\" /></td>\n\t</tr>\n";
 
 		// Comment
 		echo "\t<tr>\n\t\t<th class=\"data left\">{$lang['strcomment']}</th>\n";
-		echo "\t\t<td class=\"data1\"><textarea name=\"formComment\" rows=\"3\" cols=\"32\">",
+		echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" name=\"formComment\" rows=\"3\" cols=\"32\">",
 			htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n\t</tr>\n";
 
 		echo "</table>\n";
@@ -636,8 +636,8 @@
 		echo "<input type=\"hidden\" name=\"action\" value=\"createdict\" />\n";
 		echo "<input type=\"hidden\" name=\"database\" value=\"", htmlspecialchars((string)$_REQUEST['database']), "\" />\n";
 		echo $misc->form;
-		echo "<input type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
-		echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"create\" value=\"{$lang['strcreate']}\" />\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 		echo "</p>\n";
 		echo "</form>\n",
 			"<script type=\"text/javascript\">				
@@ -705,12 +705,12 @@
 			if (!isset($_POST['formName'])) $_POST['formName'] = $_REQUEST['ftsdict'];
 
 			echo "<form action=\"fulltext.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data left required\">{$lang['strname']}</th>\n";
 			echo "\t\t<td class=\"data1\">";
-			echo "\t\t\t<input name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
+			echo "\t\t\t<input class=\"form-control form-control-sm\" name=\"formName\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" value=\"",
 				htmlspecialchars((string)$_POST['formName']), "\" />\n";
 			echo "\t\t</td>\n";
 			echo "\t</tr>\n";
@@ -718,18 +718,18 @@
 			// Comment
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data\">{$lang['strcomment']}</th>\n";
-			echo "\t\t<td class=\"data1\"><textarea cols=\"32\" rows=\"3\"name=\"formComment\">", htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n";
+			echo "\t\t<td class=\"data1\"><textarea class=\"form-control form-control-sm\" cols=\"32\" rows=\"3\"name=\"formComment\">", htmlspecialchars((string)$_POST['formComment']), "</textarea></td>\n";
 			echo "\t</tr>\n";
 			echo "</table>\n";
 			echo "<p><input type=\"hidden\" name=\"action\" value=\"alterdict\" />\n";
 			echo "<input type=\"hidden\" name=\"ftsdict\" value=\"", htmlspecialchars((string)$_POST['ftsdict']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"prev_action\" value=\"viewdicts\" /></p>\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		} else {
-			echo "<p>{$lang['strnodata']}</p>\n";
+			$misc->printEmpty($lang['strnodata']);
 		}
 	}
 
@@ -787,8 +787,8 @@
 			echo "<input type=\"hidden\" name=\"action\" value=\"dropmapping\" />\n";
             echo "<input type=\"hidden\" name=\"prev_action\" value=\"viewconfig\" /></p>\n";            
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"drop\" value=\"{$lang['strdrop']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			echo "</form>\n";
 		} else {
 			// Case of multiaction drop
@@ -825,7 +825,7 @@
 
 			echo "<form action=\"fulltext.php\" method=\"post\">\n";
 
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data left required\">{$lang['strftsmapping']}</th>\n";
 			echo "\t\t<td class=\"data1\">";
@@ -855,7 +855,7 @@
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data left required\">{$lang['strftsdict']}</th>\n";
 			echo "\t\t<td class=\"data1\">";
-			echo "\t\t\t<select name=\"formDictionary\">\n";
+			echo "\t\t\t<select class=\"form-select form-select-sm\" name=\"formDictionary\">\n";
 			while (!$ftsdicts->EOF) {
 				$ftsdict = htmlspecialchars((string)$ftsdicts->fields['name']);
 				echo "\t\t\t\t<option value=\"{$ftsdict}\"",
@@ -872,8 +872,8 @@
             echo "<input type=\"hidden\" name=\"prev_action\" value=\"viewconfig\" /></p>\n";
             
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"alter\" value=\"{$lang['stralter']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		} else {
 			echo "<p>{$lang['strftsnodictionaries']}</p>\n";
@@ -912,11 +912,11 @@
 			$mappings = $data->getFtsMappings($_POST['ftscfg']);
 
 			echo "<form action=\"fulltext.php\" method=\"post\">\n";
-			echo "<table>\n";
+			echo "<table class=\"table table-sm align-middle w-auto\">\n";
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data left required\">{$lang['strftsmapping']}</th>\n";
 			echo "\t\t<td class=\"data1\">";
-			echo "\t\t\t<select name=\"formMapping\">\n";
+			echo "\t\t\t<select class=\"form-select form-select-sm\" name=\"formMapping\">\n";
 			while (!$mappings->EOF) {
 				$mapping = htmlspecialchars((string)$mappings->fields['name']);
 				$mapping_desc = htmlspecialchars((string)$mappings->fields['description']);
@@ -932,7 +932,7 @@
 			echo "\t<tr>\n";
 			echo "\t\t<th class=\"data left required\">{$lang['strftsdict']}</th>\n";
 			echo "\t\t<td class=\"data1\">";
-			echo "\t\t\t<select name=\"formDictionary\">\n";
+			echo "\t\t\t<select class=\"form-select form-select-sm\" name=\"formDictionary\">\n";
 			while (!$ftsdicts->EOF) {
 				$ftsdict = htmlspecialchars((string)$ftsdicts->fields['name']);
 				echo "\t\t\t\t<option value=\"{$ftsdict}\"",
@@ -948,8 +948,8 @@
 			echo "<input type=\"hidden\" name=\"ftscfg\" value=\"", htmlspecialchars((string)$_POST['ftscfg']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"prev_action\" value=\"viewconfig\" /></p>\n";
 			echo $misc->form;
-			echo "<input type=\"submit\" name=\"add\" value=\"{$lang['stradd']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
+			echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"add\" value=\"{$lang['stradd']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" /></p>\n";
 			echo "</form>\n";
 		} else {
 			echo "<p>{$lang['strftsnodictionaries']}</p>\n";

@@ -923,4 +923,40 @@
 	$lang['strpluginnotfound'] = 'Error: plugin \'%s\' not found. Check if this plugin exists in the plugins/ directory, or if this plugins has a plugin.php file. Plugin\'s names are case sensitive';
 	$lang['stractionnotfound'] = 'Error: action \'%s\' not found in the \'%s\' plugin, or it was not specified as an action.';
 	$lang['strhooknotfound'] = 'Error: hook \'%s\' is not avaliable.';
+
+	// Inline copy and empty states
+	$lang['strcopy'] = 'Copy';
+	$lang['strcopied'] = 'Copied';
+	$lang['stremptyhint'] = 'Run this in the SQL editor to create one.';
+
+	// Date picker
+	$lang['strchoosedate'] = 'Choose date';
+	$lang['strprevmonth'] = 'Previous month';
+	$lang['strnextmonth'] = 'Next month';
+	$lang['strmonth'] = 'Month';
+	$lang['stryear'] = 'Year';
+	$lang['strtime'] = 'Time';
+	$lang['strtoday'] = 'Today';
+	$lang['strcleardate'] = 'Clear';
+
+	// Admin tasks
+	$lang['strvacuumdesc'] = 'Reclaims the space taken by deleted and outdated rows.';
+	$lang['stranalyzedesc'] = 'Refreshes the statistics the query planner relies on.';
+	$lang['strclusterdesc'] = 'Rewrites rows in the order of the clustering index.';
+	$lang['strreindexdesc'] = 'Rebuilds indexes that are bloated or damaged.';
+
+	// Export and statistics
+	$lang['strexportwhat'] = 'What to export';
+	$lang['strexportdatahint'] = 'The rows, without definitions.';
+	$lang['strexportstructurehint'] = 'Definitions only, no rows.';
+	$lang['strexportbothhint'] = 'A complete copy.';
+	$lang['stroutput'] = 'Output';
+	$lang['strhitrate'] = 'Cache hit rate';
+	$lang['strnoreads'] = 'No reads yet';
+
+	// Privileges
+	$lang['strgrantees'] = 'Who';
+	$lang['strpublichint'] = 'every role';
+	$lang['strcangrant'] = 'May grant this privilege to others.';
+	$lang['strprivilegesunreadable'] = 'The privileges of this object could not be read.';
 ?>

@@ -163,6 +163,7 @@ class XHTML_Button extends XHtmlElement {
 		parent::__construct();
 		
 		$this->set_attribute("name", $name);
+		$this->set_attribute("class", "btn btn-sm btn-outline-secondary");
 		
 		if ($text) $this->set_text($text);
 	}
@@ -184,6 +185,7 @@ class XHTML_Select extends XHTMLElement {
 		parent::__construct();					
 
 		$this->set_attribute("name", $name);
+		$this->set_attribute("class", "form-select form-select-sm");
 		if ($multiple) $this->set_attribute("multiple","multiple");
 		if ($size) $this->set_attribute("size",$size);
 		

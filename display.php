@@ -52,7 +52,7 @@
 			$elements = 0;
 			$error = true;			
 			if ($rs->recordCount() == 1 && $attrs->recordCount() > 0) {
-				echo "<table>\n";
+				echo "<table class=\"table table-sm align-middle w-auto\">\n";
 
 				// Output table header
 				echo "<tr><th class=\"data\">{$lang['strcolumn']}</th><th class=\"data\">{$lang['strtype']}</th>";
@@ -77,7 +77,7 @@
 						htmlspecialchars((string)$attrs->fields['type']), "\" /></td>";
 					$elements++;
 					echo "<td style=\"white-space:nowrap;\">\n";
-					echo "<select name=\"format[", htmlspecialchars((string)$attrs->fields['attname']), "]\">\n";
+					echo "<select class=\"form-select form-select-sm\" name=\"format[", htmlspecialchars((string)$attrs->fields['attname']), "]\">\n";
 					echo "<option value=\"VALUE\"", ($_REQUEST['format'][$attrs->fields['attname']] == 'VALUE') ? ' selected="selected"' : '', ">{$lang['strvalue']}</option>\n";
 					echo "<option value=\"EXPRESSION\"", ($_REQUEST['format'][$attrs->fields['attname']] == 'EXPRESSION') ? ' selected="selected"' : '', ">{$lang['strexpression']}</option>\n";
 					echo "</select>\n</td>\n";
@@ -89,7 +89,7 @@
 						if ($_REQUEST['action'] == 'confeditrow' && $rs->fields[$attrs->fields['attname']] === null) {
 							$_REQUEST['nulls'][$attrs->fields['attname']] = 'on';
 						}
-						echo "<label><span><input type=\"checkbox\" name=\"nulls[{$attrs->fields['attname']}]\"",
+						echo "<label><span><input class=\"form-check-input\" type=\"checkbox\" name=\"nulls[{$attrs->fields['attname']}]\"",
 							isset($_REQUEST['nulls'][$attrs->fields['attname']]) ? ' checked="checked"' : '', " /></span></label></td>\n";
 						$elements++;
 					}
@@ -150,14 +150,14 @@
 			echo "<input type=\"hidden\" name=\"strings\" value=\"", htmlspecialchars((string)$_REQUEST['strings']), "\" />\n";
 			echo "<input type=\"hidden\" name=\"key\" value=\"", htmlspecialchars(urlencode(serialize($key))), "\" />\n";
 			echo "<p>";
-			if (!$error) echo "<input type=\"submit\" name=\"save\" accesskey=\"r\" value=\"{$lang['strsave']}\" />\n";
-			echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+			if (!$error) echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"save\" accesskey=\"r\" value=\"{$lang['strsave']}\" />\n";
+			echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 
 			if($fksprops !== false) {
 				if ($conf['autocomplete'] != 'default off')
-					echo "<input type=\"checkbox\" id=\"no_ac\" value=\"1\" checked=\"checked\" /><label for=\"no_ac\">{$lang['strac']}</label>\n";
+					echo "<input class=\"form-check-input\" type=\"checkbox\" id=\"no_ac\" value=\"1\" checked=\"checked\" /><label for=\"no_ac\">{$lang['strac']}</label>\n";
 				else
-					echo "<input type=\"checkbox\" id=\"no_ac\" value=\"0\" /><label for=\"no_ac\">{$lang['strac']}</label>\n";
+					echo "<input class=\"form-check-input\" type=\"checkbox\" id=\"no_ac\" value=\"0\" /><label for=\"no_ac\">{$lang['strac']}</label>\n";
 			}
 
 			echo "</p>\n";
@@ -199,7 +199,7 @@
 				echo "<p>{$lang['strconfdeleterow']}</p>\n";
 
 				$fkinfo = array();
-				echo "<table><tr>";
+				echo "<table class=\"table table-sm align-middle w-auto\"><tr>";
 					printTableHeaderCells($rs, false, true);
 				echo "</tr>";
 				echo "<tr class=\"data1\">\n";
@@ -209,16 +209,16 @@
 				echo "<br />\n";
 
 				echo "<input type=\"hidden\" name=\"action\" value=\"delrow\" />\n";
-				echo "<input type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
-				echo "<input type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-danger\" type=\"submit\" name=\"yes\" value=\"{$lang['stryes']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"no\" value=\"{$lang['strno']}\" />\n";
 			}
 			elseif ($rs->recordCount() != 1) {
 				echo "<p>{$lang['strrownotunique']}</p>\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			}
 			else {
 				echo "<p>{$lang['strinvalidparam']}</p>\n";
-				echo "<input type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
+				echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"submit\" name=\"cancel\" value=\"{$lang['strcancel']}\" />\n";
 			}
 			if (isset($_REQUEST['table']))
 				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars((string)$_REQUEST['table']), "\" />\n";
@@ -369,9 +369,9 @@
 						echo "</a>";
 						echo "</div>";
 					}
-					echo $misc->printVal($v, $finfo->type, array('null' => true, 'clip' => ($_REQUEST['strings']=='collapsed'), 'class' => 'fk_value'));
+					echo $misc->copyable($misc->printVal($v, $finfo->type, array('null' => true, 'clip' => ($_REQUEST['strings']=='collapsed'), 'class' => 'fk_value')), $finfo->type == 'bytea' ? null : $v, false);
 				} else {
-					echo $misc->printVal($v, $finfo->type, array('null' => true, 'clip' => ($_REQUEST['strings']=='collapsed')));
+					echo $misc->copyable($misc->printVal($v, $finfo->type, array('null' => true, 'clip' => ($_REQUEST['strings']=='collapsed'))), $finfo->type == 'bytea' ? null : $v, false);
 				}
 				echo "</td>";
 			}
@@ -405,7 +405,7 @@
 			 * so we give true to withOid in functions below
 			 * as 3rd parameter */
 		
-			echo "<table><tr>";
+			echo "<table class=\"table table-sm align-middle w-auto\"><tr>";
 				printTableHeaderCells($rs, false, true);
 			echo "</tr>";
 			echo "<tr class=\"data1\">\n";
@@ -525,7 +525,8 @@
 		if ($save_history && is_object($rs) && ($type == 'QUERY')) //{
 			$misc->saveScriptHistory($_REQUEST['query']);
 
-		echo '<form method="POST" action="'.$_SERVER['REQUEST_URI'].'" data-loading=""><textarea width="90%" name="query" rows="5" cols="100" resizable="true">';
+		echo '<form method="POST" action="', htmlspecialchars($_SERVER['REQUEST_URI']), '" data-loading="" class="card ppa-query mb-3">';
+		echo '<textarea class="form-control form-control-sm" name="query" rows="3" spellcheck="false" aria-label="SQL">';
 		if (isset($_REQUEST['query'])) {
 			$query = $_REQUEST['query'];
 		} else {
@@ -538,139 +539,10 @@
 		}
 		//$query = isset($_REQUEST['query'])? $_REQUEST['query'] : "select * from {$_REQUEST['schema']}.{$_REQUEST['table']};";
 		echo htmlspecialchars($query);
-		echo '</textarea><br><input type="submit"/></form>';
-
-		if (is_object($rs) && $rs->recordCount() > 0) {
-			// Show page navigation
-			$misc->printPages($_REQUEST['page'], $max_pages, $_gets);
-
-			echo "<table id=\"data\">\n<tr>";
-
-			// Check that the key is actually in the result set.  This can occur for select
-			// operations where the key fields aren't part of the select.  XXX:  We should
-			// be able to support this, somehow.
-			foreach ($key as $v) {
-				// If a key column is not found in the record set, then we
-				// can't use the key.
-				if (!in_array($v, array_keys($rs->fields))) {
-					$key = array();
-					break;
-				}
-			}
-
-			$buttons = array(
-				'edit' => array (
-					'content' => $lang['stredit'],
-					'attr'=> array (
-						'href' => array (
-							'url' => 'display.php',
-							'urlvars' => array_merge(array (
-								'action' => 'confeditrow',
-								'strings' => $_REQUEST['strings'],
-								'page' => $_REQUEST['page'],
-							), $_gets)
-						)
-					)
-				),
-				'delete' => array (
-					'content' => $lang['strdelete'],
-					'attr'=> array (
-						'href' => array (
-							'url' => 'display.php',
-							'urlvars' => array_merge(array (
-								'action' => 'confdelrow',
-								'strings' => $_REQUEST['strings'],
-								'page' => $_REQUEST['page'],
-							), $_gets)
-						)
-					)
-				),
-			);
-			$actions = array(
-				'actionbuttons' => &$buttons,
-				'place' => 'display-browse'
-			);
-			$plugin_manager->do_hook('actionbuttons', $actions);
-
-			foreach (array_keys($actions['actionbuttons']) as $action) {
-				$actions['actionbuttons'][$action]['attr']['href']['urlvars'] = array_merge(
-					$actions['actionbuttons'][$action]['attr']['href']['urlvars'],
-					$_gets
-				);
-			}
-
-			$edit_params = isset($actions['actionbuttons']['edit'])?
-				$actions['actionbuttons']['edit']:array();
-			$delete_params = isset($actions['actionbuttons']['delete'])?
-				$actions['actionbuttons']['delete']:array();
-
-			// Display edit and delete actions if we have a key
-			$colspan = count($buttons);
-			if ($colspan > 0 and count($key) > 0)
-				echo "<th colspan=\"{$colspan}\" class=\"data\">{$lang['stractions']}</th>\n";
-
-			/* we show OIDs only if we are in TABLE or SELECT type browsing */
-			printTableHeaderCells($rs, $_gets, isset($object));
-
-			echo "</tr>\n";
-
-			$i = 0;		
-			reset($rs->fields);
-			while (!$rs->EOF) {
-				$id = (($i % 2) == 0 ? '1' : '2');
-				echo "<tr class=\"data{$id}\">\n";
-				// Display edit and delete links if we have a key
-				if ($colspan > 0 and count($key) > 0) {
-					$keys_array = array();
-					$has_nulls = false;
-					foreach ($key as $v) {
-						if ($rs->fields[$v] === null) {
-							$has_nulls = true;
-							break;
-						}
-						$keys_array["key[{$v}]"] = $rs->fields[$v];
-					}
-					if ($has_nulls) {
-						echo "<td colspan=\"{$colspan}\">&nbsp;</td>\n";
-					} else {
-
-						if (isset($actions['actionbuttons']['edit'])) {
-							$actions['actionbuttons']['edit'] = $edit_params;
-							$actions['actionbuttons']['edit']['attr']['href']['urlvars'] = array_merge(
-								$actions['actionbuttons']['edit']['attr']['href']['urlvars'],
-								$keys_array
-							);
-						}
-
-						if (isset($actions['actionbuttons']['delete'])) {
-							$actions['actionbuttons']['delete'] = $delete_params;
-							$actions['actionbuttons']['delete']['attr']['href']['urlvars'] = array_merge(
-								$actions['actionbuttons']['delete']['attr']['href']['urlvars'],
-								$keys_array
-							);
-						}
-
-						foreach ($actions['actionbuttons'] as $action) {
-							echo "<td class=\"opbutton{$id}\">";
-							$misc->printLink($action);
-							echo "</td>\n";
-						}
-					}
-				}
-
-				print printTableRowCells($rs, $fkey_information, isset($object));
-
-				echo "</tr>\n";
-				$rs->moveNext();
-				$i++;
-			}
-			echo "</table>\n";
-
-			echo "<p>", $rs->recordCount(), " {$lang['strrows']}</p>\n";
-			// Show page navigation
-			$misc->printPages($_REQUEST['page'], $max_pages, $_gets);
-		}
-		else echo "<p>{$lang['strnodata']}</p>\n";
+		echo '</textarea>';
+		echo '<div class="card-footer d-flex align-items-center justify-content-end gap-2">';
+		echo '<span class="text-body-secondary small">Ctrl+Enter</span>';
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strexecute']}\" /></div></form>\n";
 
 		// Navigation links
 		$navlinks = array();
@@ -812,7 +684,157 @@
 			'content' => $lang['strrefresh']
 		);
 
-		$misc->printNavLinks($navlinks, 'display-browse', get_defined_vars());
+		// Toolbar order: leave, add, then view options
+		$ordered = array();
+		$empty = !(is_object($rs) && $rs->recordCount() > 0);
+		foreach (array('back', 'insert', 'refresh', 'collapse', 'edit', 'createview', 'download') as $k)
+			if (isset($navlinks[$k]) && !($empty && $k == 'insert'))
+				$ordered[$k] = $misc->addLinkClass($navlinks[$k],
+					'btn btn-sm ' . ($k == 'insert' ? 'btn-outline-primary' : 'btn-outline-secondary'));
+
+		echo "<div class=\"card ppa-result\">\n";
+		echo "<div class=\"card-header d-flex flex-wrap align-items-center justify-content-between gap-2\">";
+		echo "<span class=\"fw-semibold\">", (is_object($rs) ? (int)$rs->recordCount() : 0), " {$lang['strrows']}</span>\n";
+		$misc->printNavLinks($ordered, 'display-browse', get_defined_vars());
+		echo "</div>\n";
+
+		if (is_object($rs) && $rs->recordCount() > 0) {
+			echo "<table class=\"table table-sm table-hover align-middle mb-0\" id=\"data\">\n<tr>";
+
+			// Check that the key is actually in the result set.  This can occur for select
+			// operations where the key fields aren't part of the select.  XXX:  We should
+			// be able to support this, somehow.
+			foreach ($key as $v) {
+				// If a key column is not found in the record set, then we
+				// can't use the key.
+				if (!in_array($v, array_keys($rs->fields))) {
+					$key = array();
+					break;
+				}
+			}
+
+			$buttons = array(
+				'edit' => array (
+					'content' => $lang['stredit'],
+					'attr'=> array (
+						'href' => array (
+							'url' => 'display.php',
+							'urlvars' => array_merge(array (
+								'action' => 'confeditrow',
+								'strings' => $_REQUEST['strings'],
+								'page' => $_REQUEST['page'],
+							), $_gets)
+						)
+					)
+				),
+				'delete' => array (
+					'content' => $lang['strdelete'],
+					'attr'=> array (
+						'href' => array (
+							'url' => 'display.php',
+							'urlvars' => array_merge(array (
+								'action' => 'confdelrow',
+								'strings' => $_REQUEST['strings'],
+								'page' => $_REQUEST['page'],
+							), $_gets)
+						)
+					)
+				),
+			);
+			$actions = array(
+				'actionbuttons' => &$buttons,
+				'place' => 'display-browse'
+			);
+			$plugin_manager->do_hook('actionbuttons', $actions);
+
+			foreach (array_keys($actions['actionbuttons']) as $action) {
+				$actions['actionbuttons'][$action]['attr']['href']['urlvars'] = array_merge(
+					$actions['actionbuttons'][$action]['attr']['href']['urlvars'],
+					$_gets
+				);
+			}
+
+			$edit_params = isset($actions['actionbuttons']['edit'])?
+				$actions['actionbuttons']['edit']:array();
+			$delete_params = isset($actions['actionbuttons']['delete'])?
+				$actions['actionbuttons']['delete']:array();
+
+			// Display edit and delete actions if we have a key
+			$colspan = count($buttons);
+			if ($colspan > 0 and count($key) > 0)
+				echo "<th colspan=\"{$colspan}\" class=\"data\">{$lang['stractions']}</th>\n";
+
+			/* we show OIDs only if we are in TABLE or SELECT type browsing */
+			printTableHeaderCells($rs, $_gets, isset($object));
+
+			echo "</tr>\n";
+
+			$i = 0;		
+			reset($rs->fields);
+			while (!$rs->EOF) {
+				$id = (($i % 2) == 0 ? '1' : '2');
+				echo "<tr class=\"data{$id}\">\n";
+				// Display edit and delete links if we have a key
+				if ($colspan > 0 and count($key) > 0) {
+					$keys_array = array();
+					$has_nulls = false;
+					foreach ($key as $v) {
+						if ($rs->fields[$v] === null) {
+							$has_nulls = true;
+							break;
+						}
+						$keys_array["key[{$v}]"] = $rs->fields[$v];
+					}
+					if ($has_nulls) {
+						echo "<td colspan=\"{$colspan}\">&nbsp;</td>\n";
+					} else {
+
+						if (isset($actions['actionbuttons']['edit'])) {
+							$actions['actionbuttons']['edit'] = $edit_params;
+							$actions['actionbuttons']['edit']['attr']['href']['urlvars'] = array_merge(
+								$actions['actionbuttons']['edit']['attr']['href']['urlvars'],
+								$keys_array
+							);
+						}
+
+						if (isset($actions['actionbuttons']['delete'])) {
+							$actions['actionbuttons']['delete'] = $delete_params;
+							$actions['actionbuttons']['delete']['attr']['href']['urlvars'] = array_merge(
+								$actions['actionbuttons']['delete']['attr']['href']['urlvars'],
+								$keys_array
+							);
+						}
+
+						foreach ($actions['actionbuttons'] as $action) {
+							echo "<td class=\"opbutton{$id}\">";
+							$misc->printLink($misc->addLinkClass($action,
+								'btn btn-sm ppa-action' . ($misc->isDestructiveLink($action) ? ' ppa-danger' : '')));
+							echo "</td>\n";
+						}
+					}
+				}
+
+				print printTableRowCells($rs, $fkey_information, isset($object));
+
+				echo "</tr>\n";
+				$rs->moveNext();
+				$i++;
+			}
+			echo "</table>\n";
+
+			if ($max_pages > 1) {
+				echo "<div class=\"card-footer\">";
+				$misc->printPages($_REQUEST['page'], $max_pages, $_gets);
+				echo "</div>\n";
+			}
+		}
+		else {
+			$misc->printEmpty($lang['strnodata'], array('actions' => isset($navlinks['insert'])
+				? array($misc->addLinkClass($navlinks['insert'], 'btn btn-sm btn-outline-primary'))
+				: array()));
+		}
+		echo "</div>\n";
+
 	}
 
 

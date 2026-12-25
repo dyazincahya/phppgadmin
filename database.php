@@ -45,10 +45,10 @@
 		$misc->printMsg($msg);
 		
 		echo "<form action=\"database.php\" method=\"post\">\n";
-		echo "<p><input name=\"term\" aria-label=\"{$lang['strfind']}\" placeholder=\"{$lang['strfind']}...\" value=\"", htmlspecialchars((string)$_REQUEST['term']), 
+		echo "<div class=\"input-group ppa-find mb-4\"><input class=\"form-control\" name=\"term\" aria-label=\"{$lang['strfind']}\" placeholder=\"{$lang['strfind']}...\" value=\"", htmlspecialchars((string)$_REQUEST['term']), 
 			"\" size=\"32\" maxlength=\"{$data->_maxNameLen}\" />\n";
 		// Output list of filters.  This is complex due to all the 'has' and 'conf' feature possibilities
-		echo "<select name=\"filter\">\n";
+		echo "<select class=\"form-select flex-grow-0 w-auto\" name=\"filter\">\n";
 		echo "\t<option value=\"\"", ($_REQUEST['filter'] == '') ? ' selected="selected"' : '', ">{$lang['strallobjects']}</option>\n";
 		echo "\t<option value=\"SCHEMA\"", ($_REQUEST['filter'] == 'SCHEMA') ? ' selected="selected"' : '', ">{$lang['strschemas']}</option>\n";
 		echo "\t<option value=\"TABLE\"", ($_REQUEST['filter'] == 'TABLE') ? ' selected="selected"' : '', ">{$lang['strtables']}</option>\n";
@@ -70,9 +70,9 @@
 			echo "\t<option value=\"LANGUAGE\"", ($_REQUEST['filter'] == 'LANGUAGE') ? ' selected="selected"' : '', ">{$lang['strlanguages']}</option>\n";
 		}
 		echo "</select>\n";
-		echo "<input type=\"submit\" value=\"{$lang['strfind']}\" />\n";
+		echo "<input class=\"btn btn-primary\" type=\"submit\" value=\"{$lang['strfind']}\" />\n";
 		echo $misc->form;
-		echo "<input type=\"hidden\" name=\"action\" value=\"find\" /></p>\n";
+		echo "<input type=\"hidden\" name=\"action\" value=\"find\" /></div>\n";
 		echo "</form>\n";
 		
 		// Default focus
@@ -294,7 +294,7 @@
 				
 				echo "<p>", $rs->recordCount(), " ", $lang['strobjects'], "</p>\n";
 			}
-			else echo "<p>{$lang['strnoobjects']}</p>\n";
+			else $misc->printEmpty($lang['strnoobjects']);
 		}		
 	}
 
@@ -309,50 +309,12 @@
 		$misc->printTabs('database','export');
 		$misc->printMsg($msg);
 
-		echo "<form action=\"dbexport.php\" method=\"post\" data-async=\"export\">\n";
-		echo "<table>\n";
-		echo "<tr><th class=\"data\">{$lang['strformat']}</th><th class=\"data\" colspan=\"2\">{$lang['stroptions']}</th></tr>\n";
-		// Data only
-		echo "<tr><th class=\"data left\" rowspan=\"". ($data->hasServerOids() ? 2 : 1) ."\">";
-		echo "<input type=\"radio\" id=\"what1\" name=\"what\" value=\"dataonly\" checked=\"checked\" /><label for=\"what1\">{$lang['strdataonly']}</label></th>\n";
-		echo "<td>{$lang['strformat']}</td>\n";
-		echo "<td><select name=\"d_format\">\n";
-		echo "<option value=\"copy\">COPY</option>\n";
-		echo "<option value=\"sql\">SQL</option>\n";
-		echo "</select>\n</td>\n</tr>\n";
-		if ($data->hasServerOids()) {
-			echo "<tr><td><label for=\"d_oids\">{$lang['stroids']}</label></td><td><input type=\"checkbox\" id=\"d_oids\" name=\"d_oids\" /></td>\n</tr>\n";
-		}
-		// Structure only
-		echo "<tr><th class=\"data left\"><input type=\"radio\" id=\"what2\" name=\"what\" value=\"structureonly\" /><label for=\"what2\">{$lang['strstructureonly']}</label></th>\n";
-		echo "<td><label for=\"s_clean\">{$lang['strdrop']}</label></td><td><input type=\"checkbox\" id=\"s_clean\" name=\"s_clean\" /></td>\n</tr>\n";
-		// Structure and data
-		echo "<tr><th class=\"data left\" rowspan=\"". ($data->hasServerOids() ? 3 : 2) ."\">";
-		echo "<input type=\"radio\" id=\"what3\" name=\"what\" value=\"structureanddata\" /><label for=\"what3\">{$lang['strstructureanddata']}</label></th>\n";
-		echo "<td>{$lang['strformat']}</td>\n";
-		echo "<td><select name=\"sd_format\">\n";
-		echo "<option value=\"copy\">COPY</option>\n";
-		echo "<option value=\"sql\">SQL</option>\n";
-		echo "</select>\n</td>\n</tr>\n";
-		echo "<tr><td><label for=\"sd_clean\">{$lang['strdrop']}</label></td><td><input type=\"checkbox\" id=\"sd_clean\" name=\"sd_clean\" /></td>\n</tr>\n";
-		if ($data->hasServerOids()) {
-			echo "<tr><td><label for=\"sd_oids\">{$lang['stroids']}</label></td><td><input type=\"checkbox\" id=\"sd_oids\" name=\"sd_oids\" /></td>\n</tr>\n";
-		}
-		echo "</table>\n";
-		
-		echo "<h3>{$lang['stroptions']}</h3>\n";
-		echo "<p><input type=\"radio\" id=\"output1\" name=\"output\" value=\"show\" checked=\"checked\" /><label for=\"output1\">{$lang['strshow']}</label>\n";
-		echo "<br/><input type=\"radio\" id=\"output2\" name=\"output\" value=\"download\" /><label for=\"output2\">{$lang['strdownload']}</label>\n";
-		// MSIE cannot download gzip in SSL mode - it's just broken
-		if (!(strstr($_SERVER['HTTP_USER_AGENT'], 'MSIE') && isset($_SERVER['HTTPS']))) {
-			echo "<br /><input type=\"radio\" id=\"output3\" name=\"output\" value=\"gzipped\" /><label for=\"output3\">{$lang['strdownloadgzipped']}</label>\n";
-		}
-		echo "</p>\n";
-		echo "<p><input type=\"hidden\" name=\"action\" value=\"export\" />\n";
-		echo "<input type=\"hidden\" name=\"subject\" value=\"database\" />\n";
-		echo $misc->form;
-		echo "<input type=\"submit\" value=\"{$lang['strexport']}\" /></p>\n";
-		echo "</form>\n";
+		$oids = $data->hasServerOids();
+		$misc->printExportForm('dbexport.php', array(
+			'data' => array('formats' => array('copy' => 'COPY', 'sql' => 'SQL'), 'oids' => $oids),
+			'structure' => array('clean' => true),
+			'both' => array('formats' => array('copy' => 'COPY', 'sql' => 'SQL'), 'clean' => true, 'oids' => $oids)
+		), array('subject' => 'database'), !(strstr($_SERVER['HTTP_USER_AGENT'], 'MSIE') && isset($_SERVER['HTTPS'])));
 	}
 	
 	/**
@@ -382,15 +344,15 @@
 		echo "<p>{$lang['strimportsqlhelp']}</p>\n";
 		echo "<p>", sprintf($lang['strmaxuploadsize'], htmlspecialchars($misc->formatBytes($max_size))), "</p>\n";
 		echo "<form action=\"dbimport.php\" method=\"post\" enctype=\"multipart/form-data\" data-async=\"import\" data-import-stream=\"true\">\n";
-		echo "<table>\n";
+		echo "<table class=\"table table-sm align-middle w-auto\">\n";
 		echo "\t<tr>\n\t\t<th class=\"data left required\">{$lang['strfile']}</th>\n";
 		echo "\t\t<td><input type=\"hidden\" name=\"MAX_FILE_SIZE\" value=\"{$max_size}\" />";
-		echo "<input type=\"file\" name=\"source\" required=\"required\" /></td>\n\t</tr>\n";
+		echo "<input class=\"form-control form-control-sm\" type=\"file\" name=\"source\" required=\"required\" /></td>\n\t</tr>\n";
 		echo "</table>\n";
 		echo "<p><input type=\"hidden\" name=\"action\" value=\"import\" />\n";
 		echo $misc->form;
 		echo "<input type=\"hidden\" name=\"subject\" value=\"database\" />\n";
-		echo "<input type=\"submit\" value=\"{$lang['strimport']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-primary\" type=\"submit\" value=\"{$lang['strimport']}\" /></p>\n";
 		echo "</form>\n";
 	}
 
@@ -628,7 +590,7 @@
 		echo "<p>{$lang['strentersql']}</p>\n";
 		echo "<form action=\"sql.php\" method=\"post\" enctype=\"multipart/form-data\" data-loading=\"\">\n";
 		echo "<p>{$lang['strsql']}<br />\n";
-		echo "<textarea style=\"width:100%;\" rows=\"20\" cols=\"50\" name=\"query\">",
+		echo "<textarea class=\"form-control form-control-sm\" style=\"width:100%;\" rows=\"20\" cols=\"50\" name=\"query\">",
 			htmlspecialchars($_SESSION['sqlquery']), "</textarea></p>\n";
 
 		// Check that file uploads are enabled
@@ -637,14 +599,14 @@
 			$max_size = $misc->inisizeToBytes(ini_get('upload_max_filesize'));
 			if (is_float($max_size) && $max_size > 0) {
 				echo "<p><input type=\"hidden\" name=\"MAX_FILE_SIZE\" value=\"{$max_size}\" />\n";
-				echo "<label for=\"script\">{$lang['struploadscript']}</label> <input id=\"script\" name=\"script\" type=\"file\" /></p>\n";
+				echo "<label for=\"script\">{$lang['struploadscript']}</label> <input class=\"form-control form-control-sm\" id=\"script\" name=\"script\" type=\"file\" /></p>\n";
 			}
 		}
 
-		echo "<p><input type=\"checkbox\" id=\"paginate\" name=\"paginate\"", (isset($_REQUEST['paginate']) ? ' checked="checked"' : ''), " /><label for=\"paginate\">{$lang['strpaginate']}</label></p>\n";
-		echo "<p><input type=\"submit\" name=\"execute\" accesskey=\"r\" value=\"{$lang['strexecute']}\" />\n";
+		echo "<p><input class=\"form-check-input\" type=\"checkbox\" id=\"paginate\" name=\"paginate\"", (isset($_REQUEST['paginate']) ? ' checked="checked"' : ''), " /><label for=\"paginate\">{$lang['strpaginate']}</label></p>\n";
+		echo "<p><input class=\"btn btn-sm btn-primary\" type=\"submit\" name=\"execute\" accesskey=\"r\" value=\"{$lang['strexecute']}\" />\n";
 		echo $misc->form;
-		echo "<input type=\"reset\" accesskey=\"q\" value=\"{$lang['strreset']}\" /></p>\n";
+		echo "<input class=\"btn btn-sm btn-outline-secondary\" type=\"reset\" accesskey=\"q\" value=\"{$lang['strreset']}\" /></p>\n";
 		echo "</form>\n";
 
 		// Default focus
