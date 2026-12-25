@@ -109,7 +109,7 @@
 					}
 	
 					echo "<td><input name=\"length\" id=\"lengths\" size=\"8\" value=\"",
-						htmlspecialchars($_REQUEST['length']), "\" /></td>\n";
+						htmlspecialchars((string)$_REQUEST['length']), "\" /></td>\n";
 				} else {
 					// Otherwise draw the read-only type name
 					echo "<td>", $misc->printVal($data->formatType($column->fields['type'], $column->fields['atttypmod'])), "</td>\n";
@@ -117,22 +117,22 @@
 				
 				echo "<td><input type=\"checkbox\" name=\"notnull\"", (isset($_REQUEST['notnull'])) ? ' checked="checked"' : '', " /></td>\n";
 				echo "<td><input name=\"default\" size=\"20\" value=\"", 
-					htmlspecialchars($_REQUEST['default']), "\" /></td>\n";
+					htmlspecialchars((string)$_REQUEST['default']), "\" /></td>\n";
 				echo "<td><input name=\"comment\" size=\"40\" value=\"", 
-					htmlspecialchars($_REQUEST['comment']), "\" /></td></tr>\n";
+					htmlspecialchars((string)$_REQUEST['comment']), "\" /></td></tr>\n";
 				echo "</table>\n";
 				echo "<p><input type=\"hidden\" name=\"action\" value=\"properties\" />\n";
 				echo "<input type=\"hidden\" name=\"stage\" value=\"2\" />\n";
 				echo $misc->form;
 				echo "<input type=\"hidden\" name=\"table\" value=\"", htmlspecialchars($_REQUEST['table']), "\" />\n";
 				echo "<input type=\"hidden\" name=\"column\" value=\"", htmlspecialchars($_REQUEST['column']), "\" />\n";
-				echo "<input type=\"hidden\" name=\"olddefault\" value=\"", htmlspecialchars($_REQUEST['olddefault']), "\" />\n";
+				echo "<input type=\"hidden\" name=\"olddefault\" value=\"", htmlspecialchars((string)$_REQUEST['olddefault']), "\" />\n";
 				if ($column->fields['attnotnull']) echo "<input type=\"hidden\" name=\"oldnotnull\" value=\"on\" />\n";
 				echo "<input type=\"hidden\" name=\"oldtype\" value=\"", htmlspecialchars($data->formatType($column->fields['type'], $column->fields['atttypmod'])), "\" />\n";
 				// Add hidden variables to suppress error notices if we don't support altering column type
 				if (!$data->hasAlterColumnType()) {
 					echo "<input type=\"hidden\" name=\"type\" value=\"", htmlspecialchars($_REQUEST['type']), "\" />\n";				
-					echo "<input type=\"hidden\" name=\"length\" value=\"", htmlspecialchars($_REQUEST['length']), "\" />\n";				
+					echo "<input type=\"hidden\" name=\"length\" value=\"", htmlspecialchars((string)$_REQUEST['length']), "\" />\n";				
 					echo "<input type=\"hidden\" name=\"array\" value=\"", htmlspecialchars($_REQUEST['array']), "\" />\n";				
 				}
 				echo "<input type=\"submit\" value=\"{$lang['stralter']}\" />\n";

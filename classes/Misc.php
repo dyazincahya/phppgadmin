@@ -539,8 +539,10 @@
 
 				echo "<head>\n";
 				echo "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n";
+				if ($conf['theme'] == 'bootstrap5')
+					echo "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n";
 				// Theme
-				echo "<link rel=\"stylesheet\" href=\"themes/{$conf['theme']}/global.css\" type=\"text/css\" id=\"csstheme\" />\n";
+				echo "<link rel=\"stylesheet\" href=\"themes/{$conf['theme']}/global.css?v=", filemtime(__DIR__ . "/../themes/{$conf['theme']}/global.css"), "\" type=\"text/css\" id=\"csstheme\" />\n";
 				echo "<link rel=\"shortcut icon\" href=\"images/themes/{$conf['theme']}/Favicon.ico\" type=\"image/vnd.microsoft.icon\" />\n";
 				echo "<link rel=\"icon\" type=\"image/png\" href=\"images/themes/{$conf['theme']}/Introduction.png\" />\n";
 				echo "<script type=\"text/javascript\" src=\"libraries/js/jquery.js\"></script>";

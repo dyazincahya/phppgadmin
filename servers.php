@@ -34,7 +34,7 @@
 		
 		$misc->printTabs('root','servers');
 		$misc->printMsg($msg);
-		echo '<div class="ppa-servers">';
+		echo '<div class="ppa-servers"><h1>', $lang['strservers'], '</h1>';
 		$group = isset($_GET['group']) ? $_GET['group'] : false;
 		
 		$groups = $misc->getServersGroups(true,$group);

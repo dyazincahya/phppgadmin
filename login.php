@@ -20,8 +20,12 @@
 	
 	$server_info = $misc->getServerInfo($_REQUEST['server']);
 	
+	echo "<div class=\"ppa-login\">\n<div class=\"ppa-login-head\">\n";
 	$misc->printTitle(sprintf($lang['strlogintitle'], $server_info['desc']));
-	
+	echo '<p class="ppa-address">', htmlspecialchars((empty($server_info['host']) ? 'localhost' : $server_info['host']) . ':' . $server_info['port']), "</p>\n";
+	echo '<p><a href="servers.php">', $lang['strservers'], "</a></p>\n";
+	echo "</div>\n<div class=\"ppa-login-body\">\n";
+
 	if (isset($msg)) $misc->printMsg($msg);
 
 	$md5_server = md5($_REQUEST['server']);
@@ -67,12 +71,12 @@
 	<input type="hidden" name="loginServer" value="<?php echo htmlspecialchars($_REQUEST['server']); ?>" />
 	<table class="navbar" border="0" cellpadding="5" cellspacing="3">
 		<tr>
-			<td><?php echo $lang['strusername']; ?></td>
-			<td><input type="text" name="loginUsername" value="<?php if (isset($_POST['loginUsername'])) echo htmlspecialchars($_POST['loginUsername']); ?>" size="24" /></td>
+			<td><label for="loginUsername"><?php echo $lang['strusername']; ?></label></td>
+			<td><input type="text" id="loginUsername" autocomplete="username" name="loginUsername" value="<?php if (isset($_POST['loginUsername'])) echo htmlspecialchars($_POST['loginUsername']); ?>" size="24" /></td>
 		</tr>
 		<tr>
-			<td><?php echo $lang['strpassword']; ?></td>
-			<td><input id="loginPassword" type="password" name="loginPassword_<?php echo $md5_server; ?>" size="24" /></td>
+			<td><label for="loginPassword"><?php echo $lang['strpassword']; ?></label></td>
+			<td><input id="loginPassword" autocomplete="current-password" type="password" name="loginPassword_<?php echo $md5_server; ?>" size="24" /></td>
 		</tr>
 	</table>
 <?php if (sizeof($conf['servers']) > 1) : ?>
@@ -86,6 +90,8 @@
 		</span>
 	</p>
 </form>
+</div>
+</div>
 
 <script type="text/javascript">
 	var uname = document.login_form.loginUsername;

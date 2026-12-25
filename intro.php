@@ -20,16 +20,18 @@
 
 <div class="ppa-intro">
 <div class="ppa-hero">
-<h1><?php echo "$appName $appVersion" ?> <span class="ppa-badge">(PHP <?php echo phpversion() ?>)</span></h1>
-<p><?php echo $lang['strintro'] ?></p>
+<h1><?php echo $appName ?> <span class="ppa-version"><?php echo $appVersion ?></span></h1>
+<p class="ppa-welcome"><?php echo $lang['strintro'] ?></p>
+<p><a class="ppa-primary" href="servers.php"><?php echo $lang['strservers'] ?></a></p>
+<p class="ppa-runtime">PHP <?php echo phpversion() ?></p>
 </div>
 
 <form class="ppa-settings" method="get" action="intro.php">
 <table>
 	<tr class="data1">
-		<th class="data"><?php echo $lang['strlanguage'] ?></th>
+		<th class="data"><label for="ppa-language"><?php echo $lang['strlanguage'] ?></label></th>
 		<td>
-			<select name="language" onchange="this.form.submit()">
+			<select id="ppa-language" name="language" onchange="this.form.submit()">
 			<?php
 			$language = isset($_SESSION['webdbLanguage']) ? $_SESSION['webdbLanguage'] : 'english';
 			foreach ($appLangFiles as $k => $v) {
@@ -42,9 +44,9 @@
 		</td>
 	</tr>
 	<tr class="data2">
-		<th class="data"><?php echo $lang['strtheme'] ?></th>
+		<th class="data"><label for="ppa-theme"><?php echo $lang['strtheme'] ?></label></th>
 		<td>
-			<select name="theme" onchange="this.form.submit()">
+			<select id="ppa-theme" name="theme" onchange="this.form.submit()">
 			<?php
 			foreach ($appThemes as $k => $v) {
 				echo "\t<option value=\"{$k}\"",
